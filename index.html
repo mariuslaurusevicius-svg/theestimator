@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remonto sąmatos patikra</title>
+<meta name="description" content="Patikriname rangovo remonto sąmatą arba sudarome naują iš brėžinių ir nuotraukų. Per 1–2 darbo dienas, nuo 49 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, exact, on the homeowner's side: a second opinion before signing
+   IDEA a contractor's quote sheet corrected with a red pen
+   PICTURE the quote sheet itself, lines struck through, red margin notes, a red circled saving
+   COLOUR white paper, graphite ink, correction red #d33a2c, warm grey rules; night graphite #17181b
+   TYPE Archivo 800 titles and figures + Inter
+   LAYOUT hero: promise and buttons beside the corrected sheet; steps, prices, sample, needs, limits, FAQ, order form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181b);--ink:light-dark(#1d1f22,#ecebe7);--mute:light-dark(#5c5f66,#a7aab0);--line:light-dark(#e2e0db,#34363b);--paper:light-dark(#fbfaf7,#202226);--field:light-dark(#ffffff,#141518);--red:light-dark(#c8321f,#ff6b57);--soft:light-dark(#f4f2ed,#1d1f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--soft)}
+h1,h2,h3,.price b,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--mute);max-width:34em}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font-family:Archivo,Inter,sans-serif;font-size:18px}
+nav div{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+a{color:inherit;text-underline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute);list-style:none;padding:0;margin:0}
+.facts li::before{content:"✓ ";color:var(--red);font-weight:700}
+.sheet{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 26px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);transform:rotate(-1.2deg)}
+.sheet .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.sheet .hd b{color:var(--ink);font-size:15px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;position:relative}
+.ln span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ln s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ln em{grid-column:1/-1;font-style:normal;color:var(--red);font-size:14px;font-weight:600;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+.ln.ok span:last-child::after{content:" ✓";color:var(--red);font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:12px}
+.tot span{font-size:14px;color:var(--mute)}
+.tot b{font-family:Archivo,Inter,sans-serif;font-size:22px;white-space:nowrap}
+.ring{position:absolute;right:-10px;bottom:-26px;border:3px solid var(--red);border-radius:50%;padding:16px 18px;color:var(--red);font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:22px;background:var(--bg);transform:rotate(-8deg);white-space:nowrap;line-height:1.1;text-align:center}
+.ring small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:12px}
+.mark{font-size:13px;color:var(--mute);margin-top:38px;text-align:right}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:14px}
+.steps div::before{counter-increment:s;content:counter(s);font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--red);display:block;margin-bottom:8px}
+.steps p{color:var(--mute);margin:0}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.price{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.price.main{border:2px solid var(--red)}
+.price b{font-size:40px;line-height:1;white-space:nowrap}
+.price b small{font-size:16px;font-family:Inter,sans-serif;font-weight:500;color:var(--mute)}
+.price ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.price li{margin:3px 0}
+.price .btn{margin-top:auto}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.bad{color:var(--red);font-weight:600}
+tfoot td{font-weight:700;border-bottom:0}
+.note{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.list{margin:0;padding-left:20px}
+.list li{margin:6px 0}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mute)}
+form{display:grid;gap:14px;max-width:680px}
+label{display:block;font-size:14px;font-weight:500}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:48px;margin-top:4px}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--red)}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+.done{border:2px solid var(--red);border-radius:10px;padding:20px;max-width:680px}
+.done[hidden]{display:none}
+.done pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);padding:12px;border-radius:6px;max-height:240px;overflow:auto}
+.done .cta{margin:12px 0 0}
+.mail{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.hero,.prices,.steps,.two{grid-template-columns:minmax(0,1fr)}.sheet{transform:none;margin:0 6px 30px}.ring{right:6px}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute)}.stack td:empty{display:none}.stack tfoot tr{border:0}}
+@media(prefers-reduced-motion:no-preference){.ring{animation:pop .6s .4s both}@keyframes pop{from{opacity:0;transform:rotate(-8deg) scale(.6)}to{opacity:1;transform:rotate(-8deg) scale(1)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav>
+  <b>Sąmatos patikra</b>
+  <div><a href="#kainos">Kainos</a><a href="#pavyzdys">Pavyzdys</a><a href="#duk">DUK</a><a href="#uzsakyti">Užsakyti</a></div>
+</nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Patikrinkite remonto sąmatą prieš pasirašydami</h1>
+    <p class="lead">Atsiųskite rangovo pasiūlymą, brėžinius ar nuotraukas. Patikrinsime kiekvieną eilutę: ar teisingi kiekiai, ar kainos atitinka rinką ir ar nieko nepamiršta. Jei pasiūlymo dar neturite, sąmatą sudarysime patys.</p>
+    <div class="cta"><a class="btn pri" href="#uzsakyti">Užsakyti patikrą</a><a class="btn" href="#kainos">Kainos nuo 49 €</a></div>
+    <ul class="facts"><li>Per 1–2 darbo dienas</li><li>Be apžiūros vietoje</li><li>Eilutė po eilutės</li></ul>
+  </div>
+  <div>
+    <div class="sheet" aria-label="Pavyzdys: pataisytas rangovo pasiūlymas">
+      <div class="hd"><b>Rangovo pasiūlymas</b><span>Butas, 52 m²</span></div>
+      <div class="ln"><span>Sienų glaistymas, 2 sl. · <s>210 m²</s></span><span><s>1 890 €</s></span><em>Pagal brėžinį 148 m² → 1 332 €</em></div>
+      <div class="ln ok"><span>Sienų dažymas, 2 sl. · 148 m²</span><span>888 €</span></div>
+      <div class="ln"><span>Plytelių klijavimas · 24 m² × <s>48 €</s></span><span><s>1 152 €</s></span><em>Rinkoje dažniausiai 30–38 €/m²</em></div>
+      <div class="ln"><span>Hidroizoliacija</span><span>—</span><em>Trūksta! Voniai būtina, ~200 €</em></div>
+      <div class="ln ok"><span>Laminato klojimas · 38 m²</span><span>342 €</span></div>
+      <div class="tot"><span>Pasiūlymo suma</span><b>5 940 €</b></div>
+      <div class="ring">−690 €<small>pagrįstai derėtis</small></div>
+    </div>
+    <p class="mark">Iliustracija, ne tikro kliento duomenys.</p>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Kaip tai veikia</h2>
+  <div class="steps">
+    <div><h3>Atsiunčiate medžiagą</h3><p>Užpildote formą ir el. paštu atsiunčiate rangovo pasiūlymą, brėžinius, nuotraukas ir trumpą aprašymą.</p></div>
+    <div><h3>Patvirtiname ir išrašome sąskaitą</h3><p>Per kelias valandas atsakome, ar medžiagos pakanka, ir atsiunčiame išankstinę sąskaitą. Nepakanka – pasakome, ko trūksta, ir nieko nemokate.</p></div>
+    <div><h3>Gaunate ataskaitą</h3><p>Per 1–2 darbo dienas nuo apmokėjimo gaunate ataskaitą: kiekiai, kainos, trūkstami darbai ir klausimai rangovui.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="kainos"><div class="wrap">
+  <h2>Kainos</h2>
+  <div class="prices">
+    <div class="price main">
+      <span class="tag">Turite rangovo pasiūlymą</span>
+      <h3>Pasiūlymo patikra</h3>
+      <b>49 €</b>
+      <ul>
+        <li>Butas ar patalpos iki 100 m²</li>
+        <li>Kiekiai sutikrinami su brėžiniu ar matmenimis</li>
+        <li>Kiekvienos eilutės kaina palyginama su rinka</li>
+        <li>Trūkstamų ir pasikartojančių darbų sąrašas</li>
+        <li>Klausimai, kuriuos verta užduoti rangovui</li>
+        <li>Per 1 darbo dieną</li>
+      </ul>
+      <a class="btn pri" href="#uzsakyti" data-pkg="patikra">Užsakyti patikrą</a>
+    </div>
+    <div class="price">
+      <span class="tag">Pasiūlymo dar neturite</span>
+      <h3>Sąmata iš brėžinių</h3>
+      <b>99 €</b>
+      <ul>
+        <li>Butas ar patalpos iki 100 m²</li>
+        <li>Darbai ir medžiagos kiekvienai patalpai atskirai</li>
+        <li>Kiekiai, darbo valandos, medžiagų atsarga</li>
+        <li>Rezervas nenumatytiems darbams</li>
+        <li>Lentelė, kurią galite duoti rangovams kainai</li>
+        <li>Per 2 darbo dienas</li>
+      </ul>
+      <a class="btn" href="#uzsakyti" data-pkg="samata">Užsakyti sąmatą</a>
+    </div>
+    <div class="price">
+      <span class="tag">Didesnis objektas</span>
+      <h3>Namas, komercinės patalpos</h3>
+      <b><small>nuo</small> 149 €</b>
+      <ul>
+        <li>Daugiau nei 100 m² arba keli aukštai</li>
+        <li>Patikra arba nauja sąmata</li>
+        <li>Kainą ir terminą pasakome gavę medžiagą</li>
+      </ul>
+      <a class="btn" href="#uzsakyti" data-pkg="didelis">Gauti kainą</a>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Mokate tik tada, kai patvirtiname, kad iš atsiųstos medžiagos darbą padaryti galime.</p>
+</div></section>
+
+<section class="band alt" id="pavyzdys"><div class="wrap">
+  <h2>Ką gaunate: patikros ištrauka</h2>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Darbas</th><th class="n">Kiekis pasiūlyme</th><th class="n">Kiekis pagal brėžinį</th><th class="n">Kaina pasiūlyme</th><th class="n">Rinkos kaina</th><th>Išvada</th></tr></thead>
+      <tbody>
+        <tr><td>Sienų glaistymas, 2 sl.</td><td class="n">210 m²</td><td class="n">148 m²</td><td class="n">9 €/m²</td><td class="n">7–10 €/m²</td><td class="bad">Kiekis per didelis 62 m², permoka ~560 €</td></tr>
+        <tr><td>Plytelių klijavimas, grindys</td><td class="n">24 m²</td><td class="n">23 m²</td><td class="n">48 €/m²</td><td class="n">30–38 €/m²</td><td class="bad">Kaina virš rinkos, paklauskite, kas įskaičiuota</td></tr>
+        <tr><td>Hidroizoliacija, vonia</td><td class="n">—</td><td class="n">9 m²</td><td class="n">—</td><td class="n">15–22 €/m²</td><td class="bad">Darbo pasiūlyme nėra</td></tr>
+        <tr><td>Laminato klojimas</td><td class="n">38 m²</td><td class="n">37 m²</td><td class="n">9 €/m²</td><td class="n">8–11 €/m²</td><td>Tvarkoje</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Pavyzdys sugalvotas, kad matytumėte formą. Tikroje ataskaitoje – visos pasiūlymo eilutės ir to miesto bei laikotarpio kainos.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Ko reikia iš jūsų</h2>
+    <ul class="list">
+      <li><b>Brėžinys ar planas</b> su matmenimis. Neturite – tiks ranka nupieštas planas su išmatuotais ilgiais ir aukščiu.</li>
+      <li><b>Nuotraukos</b> kiekvienos patalpos: sienos, grindys, lubos, vonia.</li>
+      <li><b>Rangovo pasiūlymas</b>, jei norite jį patikrinti (PDF, Excel ar nuotrauka).</li>
+      <li><b>Trumpas aprašymas:</b> kas lieka, kas keičiama, kokios medžiagos patinka.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ko nedarome</h2>
+    <ul class="list">
+      <li>Neapžiūrime objekto vietoje, todėl paslėptų defektų (drėgmės, supuvusių grindų, senos elektros instaliacijos) nematome. Juos įvertiname atskira rezervo eilute.</li>
+      <li>Nerengiame statybos techninio projekto sąmatos ir sąmatos, kurią pasirašo atestuotas specialistas.</li>
+      <li>Patys remonto nedarome ir rangovų nerekomenduojame už mokestį, todėl vertiname nešališkai.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="duk"><div class="wrap">
+  <h2>Dažni klausimai</h2>
+  <details><summary>Ar tikrai užtenka nuotraukų ir brėžinio?</summary><p>Kiekiams – taip: sienų, grindų, lubų plotai ir perimetrai skaičiuojami iš matmenų. Būklę matome nuotraukose. Ko iš nuotraukų nustatyti negalima, pažymime ataskaitoje kaip riziką.</p></details>
+  <details><summary>Iš kur rinkos kainos?</summary><p>Iš viešai skelbiamų meistrų ir rangovų įkainių, statybinių medžiagų parduotuvių kainų ir mūsų sukauptų įkainių. Ataskaitoje pateikiame intervalą, ne vieną skaičių.</p></details>
+  <details><summary>Ar dirbate ne Lietuvoje?</summary><p>Kol kas – Lietuva. Jei objektas kitoje šalyje, parašykite: pasakysime, ar galime ten įvertinti kainas.</p></details>
+  <details><summary>Kaip apmokėti?</summary><p>Pervedimu pagal išankstinę sąskaitą, kurią atsiunčiame patvirtinę, kad darbą padaryti galime.</p></details>
+  <details><summary>Ką daryti, jei rangovas nesutinka su išvadomis?</summary><p>Ataskaitoje kiekviena pastaba parašyta taip, kad galėtumėte ją parodyti rangovui. Dažniausiai skirtumai paaiškėja paklausus, kas įskaičiuota į kainą.</p></details>
+</div></section>
+
+<section class="band" id="uzsakyti"><div class="wrap">
+  <h2>Užsakyti</h2>
+  <form id="f" novalidate>
+    <label>Paslauga
+      <select id="pkg" required>
+        <option value="patikra">Pasiūlymo patikra – 49 €</option>
+        <option value="samata">Sąmata iš brėžinių – 99 €</option>
+        <option value="didelis">Didesnis objektas – kaina individuali</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>Vardas<input id="name" autocomplete="name" required></label>
+      <label>El. paštas<input id="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="row2">
+      <label>Telefonas <small>(nebūtina)</small><input id="phone" type="tel" autocomplete="tel"></label>
+      <label>Miestas<input id="city" autocomplete="address-level2" required></label>
+    </div>
+    <div class="row2">
+      <label>Objektas
+        <select id="type"><option>Butas</option><option>Namas</option><option>Vonios kambarys</option><option>Virtuvė</option><option>Komercinės patalpos</option><option>Kita</option></select>
+      </label>
+      <label>Plotas, m² <small>(apytiksliai)</small><input id="area" inputmode="decimal"></label>
+    </div>
+    <label>Aprašymas <small>(kas daroma, kas lieka, kas jums svarbu)</small><textarea id="desc" required></textarea></label>
+    <label class="chk"><input type="checkbox" id="ok" required><span>Sutinku, kad mano duomenys ir atsiųsti failai būtų naudojami tik šiam užsakymui įvykdyti ir ištrinti per 6 mėnesius nuo darbo pabaigos.</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn pri" type="submit">Paruošti užsakymą</button>
+  </form>
+  <div class="done" id="done" hidden>
+    <h3>Liko vienas žingsnis: atsiųskite laišką su failais</h3>
+    <p>Išsiųskite šį laišką adresu</p>
+    <p class="mail" id="to"></p>
+    <p>ir <b>prisekite</b> brėžinius, nuotraukas ir rangovo pasiūlymą. Dideliems failams tinka „Google Drive“ ar „WeTransfer“ nuoroda.</p>
+    <pre id="body"></pre>
+    <div class="cta"><a class="btn pri" id="mailto" href="#">Atidaryti el. laišką</a><button class="btn" id="copy" type="button">Kopijuoti tekstą</button></div>
+    <p class="note" id="copied" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span id="seller"></span>
+  <span>Kontaktai: <span id="mailtxt"></span></span>
+</div></footer>
+
+<script>
+{
+// Prieš skelbiant įrašyti užsakymų el. paštą ir pardavėją.
+const ORDER_EMAIL = 'theestimator.eu@gmail.com';
+const SELLER = 'Paslaugą teikia MB Tomeris, įm. k. 304221999, Marių g. 16-209a, 52250 Kaunas';
+const $ = s => document.querySelector(s);
+const PKG = {patikra:'Pasiūlymo patikra (49 €)', samata:'Sąmata iš brėžinių (99 €)', didelis:'Didesnis objektas (kaina individuali)'};
+$('#seller').textContent = SELLER;
+$('#mailtxt').textContent = ORDER_EMAIL;
+$('#to').textContent = ORDER_EMAIL;
+document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => { $('#pkg').value = a.dataset.pkg; }));
+let text = '';
+$('#f').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $('#' + id).value.trim();
+  const miss = [];
+  if (!v('name')) miss.push('vardą');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) miss.push('el. paštą');
+  if (!v('city')) miss.push('miestą');
+  if (!v('desc')) miss.push('aprašymą');
+  if (miss.length) { $('#err').textContent = 'Įrašykite ' + miss.join(', ') + '.'; return; }
+  if (!$('#ok').checked) { $('#err').textContent = 'Pažymėkite sutikimą dėl duomenų.'; return; }
+  $('#err').textContent = '';
+  const subj = 'Užsakymas: ' + PKG[v('pkg')] + ' – ' + v('city');
+  text = [
+    'Paslauga: ' + PKG[v('pkg')],
+    'Vardas: ' + v('name'),
+    'El. paštas: ' + v('email'),
+    'Telefonas: ' + (v('phone') || '—'),
+    'Miestas: ' + v('city'),
+    'Objektas: ' + v('type') + (v('area') ? ', ~' + v('area') + ' m²' : ''),
+    '',
+    'Aprašymas:',
+    v('desc'),
+    '',
+    'Prisegu: brėžinius / nuotraukas / rangovo pasiūlymą.'
+  ].join('\n');
+  $('#body').textContent = text;
+  $('#mailto').href = 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+  $('#f').hidden = true;
+  $('#done').hidden = false;
+  $('#done').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(text); $('#copied').textContent = 'Nukopijuota. Įklijuokite į laišką.'; }
+  catch (e) { $('#copied').textContent = 'Nepavyko nukopijuoti – pažymėkite tekstą ir nukopijuokite ranka.'; }
+});
+}
+</script>
+</body>
+</html>
