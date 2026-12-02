@@ -5,32 +5,32 @@ const LANG = document.documentElement.lang;
 const T = {
   lt: {
     seller: 'Paslaugą teikia MB Tomeris, įm. k. 304221999, Marių g. 16-209a, 52250 Kaunas, Lietuva',
-    pkg: {patikra: 'Pasiūlymo patikra (49 €)', samata: 'Sąmata iš brėžinių (99 €)', didelis: 'Didesnis objektas (kaina individuali)'},
-    f: {name: 'vardą', email: 'el. paštą', city: 'miestą', desc: 'aprašymą'},
+    pkg: {patikra: 'Patalpos sąmata (49 €)', samata: 'Buto sąmata (99 €)', didelis: 'Namas, komercinės patalpos, konkursas (kaina individuali)', tikrinti: 'Mano sąmatos patikra (49 €)'},
+    f: {name: 'vardą', email: 'el. paštą', city: 'miestą', desc: 'darbų apimtį'},
     missing: 'Įrašykite ', consent: 'Pažymėkite sutikimą dėl duomenų.',
     subj: 'Užsakymas: ',
-    l: ['Paslauga', 'Vardas', 'El. paštas', 'Telefonas', 'Miestas', 'Objektas', 'Aprašymas'],
-    attach: 'Prisegu: brėžinius / nuotraukas / rangovo pasiūlymą.',
+    l: ['Paslauga', 'Vardas', 'El. paštas', 'Įmonė', 'Objekto miestas', 'Objektas', 'Darbų apimtis'],
+    attach: 'Prisegu: brėžinius / nuotraukas / savo įkainius (jei turiu).',
     copied: 'Nukopijuota. Įklijuokite į laišką.', copyFail: 'Nepavyko nukopijuoti – pažymėkite tekstą ir nukopijuokite ranka.'
   },
   en: {
     seller: 'Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania',
-    pkg: {patikra: 'Quote check (€49)', samata: 'Estimate from drawings (€99)', didelis: 'Larger project (custom price)'},
-    f: {name: 'your name', email: 'your email', city: 'the city', desc: 'a description'},
+    pkg: {patikra: 'Room estimate (€49)', samata: 'Apartment estimate (€99)', didelis: 'House, commercial, tender (custom price)', tikrinti: 'Check of my own estimate (€49)'},
+    f: {name: 'your name', email: 'your email', city: 'the city', desc: 'the scope'},
     missing: 'Please enter ', consent: 'Please tick the data consent box.',
     subj: 'Order: ',
-    l: ['Service', 'Name', 'Email', 'Phone', 'City / country', 'Property', 'Description'],
-    attach: 'Attached: drawings / photos / contractor quote.',
+    l: ['Service', 'Name', 'Email', 'Company', 'Job city / country', 'Job', 'Scope'],
+    attach: 'Attached: drawings / photos / my price list (if any).',
     copied: 'Copied. Paste it into your email.', copyFail: 'Could not copy – select the text and copy it manually.'
   },
   ru: {
     seller: 'Услугу предоставляет MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва',
-    pkg: {patikra: 'Проверка сметы (49 €)', samata: 'Смета по чертежам (99 €)', didelis: 'Крупный объект (цена индивидуально)'},
-    f: {name: 'имя', email: 'эл. почту', city: 'город', desc: 'описание'},
+    pkg: {patikra: 'Смета на помещение (49 €)', samata: 'Смета на квартиру (99 €)', didelis: 'Дом, коммерческое помещение, тендер (цена индивидуально)', tikrinti: 'Проверка моей сметы (49 €)'},
+    f: {name: 'имя', email: 'эл. почту', city: 'город', desc: 'объём работ'},
     missing: 'Укажите ', consent: 'Отметьте согласие на обработку данных.',
     subj: 'Заказ: ',
-    l: ['Услуга', 'Имя', 'Эл. почта', 'Телефон', 'Город / страна', 'Объект', 'Описание'],
-    attach: 'Прикладываю: чертежи / фото / смету подрядчика.',
+    l: ['Услуга', 'Имя', 'Эл. почта', 'Компания', 'Город / страна объекта', 'Объект', 'Объём работ'],
+    attach: 'Прикладываю: чертежи / фото / свои расценки (если есть).',
     copied: 'Скопировано. Вставьте в письмо.', copyFail: 'Не удалось скопировать — выделите текст и скопируйте вручную.'
   }
 }[LANG] || null;
@@ -59,7 +59,7 @@ $('#f').addEventListener('submit', e => {
     T.l[0] + ': ' + T.pkg[v('pkg')],
     T.l[1] + ': ' + v('name'),
     T.l[2] + ': ' + v('email'),
-    T.l[3] + ': ' + (v('phone') || '—'),
+    T.l[3] + ': ' + (v('company') || '—'),
     T.l[4] + ': ' + v('city'),
     T.l[5] + ': ' + typeText + (v('area') ? ', ~' + v('area') + ' m²' : ''),
     '',
