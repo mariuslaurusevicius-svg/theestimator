@@ -37,13 +37,13 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div>
     <div class="sheet" aria-label="Example: an estimate prepared for a contractor">
       <div class="hd"><b>Estimate · Your Company Ltd</b><span>Apartment, 52 m²</span></div>
-      <div class="ln ok"><span>Wall skim coat, 2 layers · 148 m² × €9</span><span>€1,332</span></div>
-      <div class="ln ok"><span>Wall painting, 2 coats · 148 m² × €6</span><span>€888</span></div>
-      <div class="ln ok"><span>Floor tiling · 23 m² × €34</span><span>€782</span></div>
-      <div class="ln"><span>Bathroom waterproofing · 9 m² × €18</span><span>€162</span><em>Often forgotten – then you pay for it yourself</em></div>
-      <div class="ln ok"><span>Laminate flooring · 37 m² × €9</span><span>€333</span></div>
-      <div class="ln"><span>Materials (with 10% waste)</span><span>€2,410</span><em>Itemised on a separate sheet</em></div>
-      <div class="tot"><span>Total excl. VAT</span><b>€5,907</b></div>
+      <div class="ln ok"><span>Wall skim coat, 2 layers · 148 m²</span><span>per m²</span></div>
+      <div class="ln ok"><span>Wall painting, 2 coats · 148 m²</span><span>per m²</span></div>
+      <div class="ln ok"><span>Floor tiling · 23 m²</span><span>per m²</span></div>
+      <div class="ln"><span>Bathroom waterproofing · 9 m²</span><span>per m²</span><em>Often forgotten – then you pay for it yourself</em></div>
+      <div class="ln ok"><span>Moving electrical points · 6 pcs</span><span>per item</span></div>
+      <div class="ln ok"><span>Plumbing connections · 8 h</span><span>per hour</span></div>
+      <div class="ln"><span>Materials with 10% waste</span><span>list</span><em>Itemised on a separate sheet</em></div>
       <div class="ring">Every m²<small>counted from drawings</small></div>
     </div>
     <p class="mark">Illustration, not real client data.</p>
@@ -109,16 +109,17 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <h2>What you get: an extract from an estimate</h2>
   <div class="scroll">
     <table class="stack">
-      <thead><tr><th>Work</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Labour</th><th class="n">Materials</th><th>Note</th></tr></thead>
+      <thead><tr><th>Work</th><th class="n">Qty</th><th>Unit</th><th>Rate type</th><th>Note</th></tr></thead>
       <tbody>
-        <tr><td>Wall skim coat, 2 layers</td><td class="n">148 m²</td><td class="n">€9/m²</td><td class="n">€1,332</td><td class="n">€310</td><td>Area net of openings, from drawing A-02</td></tr>
-        <tr><td>Floor tiling</td><td class="n">23 m²</td><td class="n">€34/m²</td><td class="n">€782</td><td class="n">€690</td><td>Tiles +10% waste, adhesive, grout</td></tr>
-        <tr><td>Bathroom waterproofing</td><td class="n">9 m²</td><td class="n">€18/m²</td><td class="n">€162</td><td class="n">€95</td><td>Floor + shower walls to 2 m</td></tr>
-        <tr><td>Laminate flooring</td><td class="n">37 m²</td><td class="n">€9/m²</td><td class="n">€333</td><td class="n">€520</td><td>Underlay and skirting included</td></tr>
+        <tr><td>Wall skim coat, 2 layers</td><td class="n">148</td><td>m²</td><td>per m²</td><td>Area net of openings, from drawing A-02</td></tr>
+        <tr><td>Floor tiling</td><td class="n">23</td><td>m²</td><td>per m²</td><td>Tiles +10% waste, adhesive, grout</td></tr>
+        <tr><td>Bathroom waterproofing</td><td class="n">9</td><td>m²</td><td>per m²</td><td>Floor + shower walls to 2 m</td></tr>
+        <tr><td>Moving electrical points</td><td class="n">6</td><td>pcs</td><td>per item</td><td>From the client's plan</td></tr>
+        <tr><td>Plumbing connections</td><td class="n">8</td><td>h</td><td>per hour</td><td>Toilet, basin, shower, washing machine</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">A made-up example to show the format. Your estimate covers every room of the job, with your rates or current prices for the client's city.</p>
+  <p class="note">A made-up example to show the format. Prices go in at your rates – per m², per hour or per item – or at current market rates for the client's city.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -144,7 +145,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <section class="band alt" id="faq"><div class="wrap">
   <h2>FAQ</h2>
   <details><summary>Will my client see that someone else made the estimate?</summary><p>No. You get Excel and PDF without our name or logo. Add your company details and send it as your own.</p></details>
-  <details><summary>Can you use my own rates?</summary><p>Yes. Send your price list once and we'll use it for every estimate. Without one we use current market rates for the client's city and mark them as such.</p></details>
+  <details><summary>Can you use my own rates?</summary><p>Yes – per m², per hour or per item, however you charge. Send your price list once and we'll use it for every estimate. Without one we use current market rates for the client's city and mark them as such.</p></details>
   <details><summary>Are photos and a drawing really enough?</summary><p>For quantities, yes: wall, floor and ceiling areas and perimeters are calculated from the dimensions. We see the condition in the photos. Anything photos can't show is flagged as a risk with a contingency line.</p></details>
   <details><summary>How do I pay?</summary><p>By bank transfer against a prepayment invoice, sent once we've confirmed we can do the job. Companies get a VAT invoice.</p></details>
 </div></section>
