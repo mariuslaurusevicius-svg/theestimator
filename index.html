@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=3">
 <script>
 // Pirmas apsilankymas: lietuviška ar rusiška naršyklė – į savo kalbą (pasirinkta kalba įsimenama).
 try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase();if(!s&&!location.search.includes('lang=en')){if(n.startsWith('lt'))location.replace('/lt/'+location.search+location.hash);else if(n.startsWith('ru'))location.replace('/ru/'+location.search+location.hash)}}catch(e){}
@@ -37,13 +37,13 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div>
     <div class="sheet" aria-label="Example: an estimate prepared for a contractor">
       <div class="hd"><b>Estimate · Your Company Ltd</b><span>Apartment, 52 m²</span></div>
-      <div class="ln ok"><span>Wall skim coat, 2 layers · 148 m²</span><span>per m²</span></div>
-      <div class="ln ok"><span>Wall painting, 2 coats · 148 m²</span><span>per m²</span></div>
-      <div class="ln ok"><span>Floor tiling · 23 m²</span><span>per m²</span></div>
-      <div class="ln"><span>Bathroom waterproofing · 9 m²</span><span>per m²</span><em>Often forgotten – then you pay for it yourself</em></div>
-      <div class="ln ok"><span>Moving electrical points · 6 pcs</span><span>per item</span></div>
-      <div class="ln ok"><span>Plumbing connections · 8 h</span><span>per hour</span></div>
-      <div class="ln"><span>Materials with 10% waste</span><span>list</span><em>Itemised on a separate sheet</em></div>
+      <div class="ln"><span>Wall priming · 148 m²</span><span>work</span></div>
+      <div class="ln"><span>Skim coat, layer 1 · 148 m²</span><span>work</span></div>
+      <div class="ln mat"><span>Base filler · 8 bags of 25 kg</span><span>material</span></div>
+      <div class="ln"><span>Skim coat, layer 2 · 148 m²</span><span>work</span></div>
+      <div class="ln mat"><span>Finishing filler · 5 bags of 25 kg</span><span>material</span></div>
+      <div class="ln"><span>Sanding · 148 m²</span><span>work</span></div>
+      <div class="ln"><span>Bathroom waterproofing, 2 coats · 9 m²</span><span>work</span><em>Often forgotten – then you pay for it yourself</em></div>
       <div class="ring">Every m²<small>counted from drawings</small></div>
     </div>
     <p class="mark">Illustration, not real client data.</p>
@@ -69,7 +69,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <ul>
         <li>Bathroom, kitchen or one room up to ~30 m²</li>
         <li>Quantities from drawings or measurements</li>
-        <li>Work items, materials with waste allowance</li>
+        <li>Every layer as a separate work and material line</li>
         <li>Your rates or local market rates</li>
         <li>Excel + PDF in your company's name</li>
         <li>Within 1 business day</li>
@@ -109,17 +109,40 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <h2>What you get: an extract from an estimate</h2>
   <div class="scroll">
     <table class="stack">
-      <thead><tr><th>Work</th><th class="n">Qty</th><th>Unit</th><th>Rate type</th><th>Note</th></tr></thead>
+      <thead><tr><th>No.</th><th>Item</th><th>Type</th><th class="n">Qty</th><th>Unit</th><th>Note</th></tr></thead>
       <tbody>
-        <tr><td>Wall skim coat, 2 layers</td><td class="n">148</td><td>m²</td><td>per m²</td><td>Area net of openings, from drawing A-02</td></tr>
-        <tr><td>Floor tiling</td><td class="n">23</td><td>m²</td><td>per m²</td><td>Tiles +10% waste, adhesive, grout</td></tr>
-        <tr><td>Bathroom waterproofing</td><td class="n">9</td><td>m²</td><td>per m²</td><td>Floor + shower walls to 2 m</td></tr>
-        <tr><td>Moving electrical points</td><td class="n">6</td><td>pcs</td><td>per item</td><td>From the client's plan</td></tr>
-        <tr><td>Plumbing connections</td><td class="n">8</td><td>h</td><td>per hour</td><td>Toilet, basin, shower, washing machine</td></tr>
+        <tr class="sec"><td colspan="6">1. Wall skim coat and painting – 148 m² (net of openings, drawing A-02)</td></tr>
+        <tr class="wrk"><td>1.1</td><td>Wall priming before skim coat</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.2</td><td>Deep-penetrating primer</td><td>Material</td><td class="n">15</td><td>l</td><td>~0.1 l/m²</td></tr>
+        <tr class="wrk"><td>1.3</td><td>Skim coat, layer 1 (base)</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.4</td><td>Base filler</td><td>Material</td><td class="n">200</td><td>kg</td><td>~1.2 kg/m² → 8 bags of 25 kg</td></tr>
+        <tr class="wrk"><td>1.5</td><td>Skim coat, layer 2 (finish)</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.6</td><td>Finishing filler</td><td>Material</td><td class="n">125</td><td>kg</td><td>~0.8 kg/m² → 5 bags of 25 kg</td></tr>
+        <tr class="wrk"><td>1.7</td><td>Sanding</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.8</td><td>Sanding mesh</td><td>Material</td><td class="n">10</td><td>pcs</td><td></td></tr>
+        <tr class="wrk"><td>1.9</td><td>Priming before painting</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.10</td><td>Paint primer</td><td>Material</td><td class="n">15</td><td>l</td><td>~0.1 l/m²</td></tr>
+        <tr class="wrk"><td>1.11</td><td>Painting, coat 1</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="wrk"><td>1.12</td><td>Painting, coat 2</td><td>Work</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.13</td><td>Interior paint</td><td>Material</td><td class="n">30</td><td>l</td><td>2 coats × ~0.1 l/m²</td></tr>
+        <tr class="sec"><td colspan="6">2. Bathroom and hallway: floor tiling – 23 m²</td></tr>
+        <tr class="wrk"><td>2.1</td><td>Substrate priming</td><td>Work</td><td class="n">23</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.2</td><td>Primer</td><td>Material</td><td class="n">3</td><td>l</td><td></td></tr>
+        <tr class="wrk"><td>2.3</td><td>Bathroom waterproofing, coat 1</td><td>Work</td><td class="n">9</td><td>m²</td><td>floor + shower walls to 2 m</td></tr>
+        <tr class="wrk"><td>2.4</td><td>Bathroom waterproofing, coat 2</td><td>Work</td><td class="n">9</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.5</td><td>Waterproofing membrane</td><td>Material</td><td class="n">12</td><td>kg</td><td>2 coats × ~0.65 kg/m²</td></tr>
+        <tr class="mat"><td>2.6</td><td>Waterproofing corner tape</td><td>Material</td><td class="n">14</td><td>m</td><td></td></tr>
+        <tr class="wrk"><td>2.7</td><td>Tile laying</td><td>Work</td><td class="n">23</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.8</td><td>Tiles</td><td>Material</td><td class="n">25.3</td><td>m²</td><td>+10% for cutting</td></tr>
+        <tr class="mat"><td>2.9</td><td>Tile adhesive</td><td>Material</td><td class="n">125</td><td>kg</td><td>~5 kg/m² → 5 bags of 25 kg</td></tr>
+        <tr class="wrk"><td>2.10</td><td>Grouting</td><td>Work</td><td class="n">23</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.11</td><td>Grout</td><td>Material</td><td class="n">10</td><td>kg</td><td></td></tr>
+        <tr class="wrk"><td>2.12</td><td>Silicone sealing of corners</td><td>Work</td><td class="n">14</td><td>m</td><td></td></tr>
+        <tr class="mat"><td>2.13</td><td>Sanitary silicone</td><td>Material</td><td class="n">3</td><td>tubes</td><td></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">A made-up example to show the format. Prices go in at your rates – per m², per hour or per item – or at current market rates for the client's city.</p>
+  <p class="note">A made-up example to show the format. Every layer is a separate work item, followed by the material it uses, with consumption rate and packs. Prices go in at your rates – per m², per hour or per item – or at current market rates for the client's city.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -195,6 +218,6 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <span id="seller"></span>
   <span>Contact: <span id="mailtxt"></span></span>
 </div></footer>
-<script src="/app.js"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=3">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -33,13 +33,13 @@
   <div>
     <div class="sheet" aria-label="Пример: смета, подготовленная для подрядчика">
       <div class="hd"><b>Смета · Ваша компания</b><span>Квартира, 52 м²</span></div>
-      <div class="ln ok"><span>Шпаклёвка стен, 2 слоя · 148 м²</span><span>за м²</span></div>
-      <div class="ln ok"><span>Покраска стен, 2 раза · 148 м²</span><span>за м²</span></div>
-      <div class="ln ok"><span>Укладка плитки на пол · 23 м²</span><span>за м²</span></div>
-      <div class="ln"><span>Гидроизоляция ванной · 9 м²</span><span>за м²</span><em>Часто забывают — и платят из своего кармана</em></div>
-      <div class="ln ok"><span>Перенос электроточек · 6 шт.</span><span>за шт.</span></div>
-      <div class="ln ok"><span>Подключение сантехники · 8 ч</span><span>за час</span></div>
-      <div class="ln"><span>Материалы с запасом 10 %</span><span>список</span><em>Подробно на отдельном листе</em></div>
+      <div class="ln"><span>Грунтовка стен · 148 м²</span><span>работа</span></div>
+      <div class="ln"><span>Шпаклёвка, 1 слой · 148 м²</span><span>работа</span></div>
+      <div class="ln mat"><span>Стартовая шпаклёвка · 8 мешков по 25 кг</span><span>материал</span></div>
+      <div class="ln"><span>Шпаклёвка, 2 слой · 148 м²</span><span>работа</span></div>
+      <div class="ln mat"><span>Финишная шпаклёвка · 5 мешков по 25 кг</span><span>материал</span></div>
+      <div class="ln"><span>Шлифовка · 148 м²</span><span>работа</span></div>
+      <div class="ln"><span>Гидроизоляция ванной, 2 слоя · 9 м²</span><span>работа</span><em>Часто забывают — и платят из своего кармана</em></div>
       <div class="ring">Каждый м²<small>посчитан по чертежам</small></div>
     </div>
     <p class="mark">Иллюстрация, не реальные данные клиента.</p>
@@ -65,7 +65,7 @@
       <ul>
         <li>Ванная, кухня или одна комната до ~30 м²</li>
         <li>Объёмы по чертежам или замерам</li>
-        <li>Работы, материалы с запасом</li>
+        <li>Каждый слой — отдельная работа и материал</li>
         <li>Ваши или местные рыночные расценки</li>
         <li>Excel + PDF от имени вашей компании</li>
         <li>За 1 рабочий день</li>
@@ -105,17 +105,40 @@
   <h2>Что вы получаете: фрагмент сметы</h2>
   <div class="scroll">
     <table class="stack">
-      <thead><tr><th>Работа</th><th class="n">Объём</th><th>Ед. изм.</th><th>Расценка</th><th>Примечание</th></tr></thead>
+      <thead><tr><th>№</th><th>Позиция</th><th>Тип</th><th class="n">Объём</th><th>Ед.</th><th>Примечание</th></tr></thead>
       <tbody>
-        <tr><td>Шпаклёвка стен, 2 слоя</td><td class="n">148</td><td>м²</td><td>за м²</td><td>Площадь без проёмов, по чертежу A-02</td></tr>
-        <tr><td>Укладка плитки на пол</td><td class="n">23</td><td>м²</td><td>за м²</td><td>Плитка +10 %, клей, затирка</td></tr>
-        <tr><td>Гидроизоляция ванной</td><td class="n">9</td><td>м²</td><td>за м²</td><td>Пол + стены душа до 2 м</td></tr>
-        <tr><td>Перенос электроточек</td><td class="n">6</td><td>шт.</td><td>за шт.</td><td>По плану клиента</td></tr>
-        <tr><td>Подключение сантехники</td><td class="n">8</td><td>ч</td><td>за час</td><td>Унитаз, раковина, душ, стиральная машина</td></tr>
+        <tr class="sec"><td colspan="6">1. Шпаклёвка и покраска стен — 148 м² (без проёмов, чертёж A-02)</td></tr>
+        <tr class="wrk"><td>1.1</td><td>Грунтовка стен перед шпаклёвкой</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>1.2</td><td>Грунтовка глубокого проникновения</td><td>Материал</td><td class="n">15</td><td>л</td><td>~0,1 л/м²</td></tr>
+        <tr class="wrk"><td>1.3</td><td>Шпаклёвка, 1 слой (стартовая)</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>1.4</td><td>Стартовая шпаклёвка</td><td>Материал</td><td class="n">200</td><td>кг</td><td>~1,2 кг/м² → 8 мешков по 25 кг</td></tr>
+        <tr class="wrk"><td>1.5</td><td>Шпаклёвка, 2 слой (финишная)</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>1.6</td><td>Финишная шпаклёвка</td><td>Материал</td><td class="n">125</td><td>кг</td><td>~0,8 кг/м² → 5 мешков по 25 кг</td></tr>
+        <tr class="wrk"><td>1.7</td><td>Шлифовка</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>1.8</td><td>Шлифовальная сетка</td><td>Материал</td><td class="n">10</td><td>шт.</td><td></td></tr>
+        <tr class="wrk"><td>1.9</td><td>Грунтовка перед покраской</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>1.10</td><td>Грунтовка под покраску</td><td>Материал</td><td class="n">15</td><td>л</td><td>~0,1 л/м²</td></tr>
+        <tr class="wrk"><td>1.11</td><td>Покраска, 1 слой</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="wrk"><td>1.12</td><td>Покраска, 2 слой</td><td>Работа</td><td class="n">148</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>1.13</td><td>Интерьерная краска</td><td>Материал</td><td class="n">30</td><td>л</td><td>2 слоя × ~0,1 л/м²</td></tr>
+        <tr class="sec"><td colspan="6">2. Ванная и коридор: плитка на пол — 23 м²</td></tr>
+        <tr class="wrk"><td>2.1</td><td>Грунтовка основания</td><td>Работа</td><td class="n">23</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>2.2</td><td>Грунтовка</td><td>Материал</td><td class="n">3</td><td>л</td><td></td></tr>
+        <tr class="wrk"><td>2.3</td><td>Гидроизоляция ванной, 1 слой</td><td>Работа</td><td class="n">9</td><td>м²</td><td>пол + стены душа до 2 м</td></tr>
+        <tr class="wrk"><td>2.4</td><td>Гидроизоляция ванной, 2 слой</td><td>Работа</td><td class="n">9</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>2.5</td><td>Гидроизоляционная мастика</td><td>Материал</td><td class="n">12</td><td>кг</td><td>2 слоя × ~0,65 кг/м²</td></tr>
+        <tr class="mat"><td>2.6</td><td>Гидроизоляционная лента для углов</td><td>Материал</td><td class="n">14</td><td>м</td><td></td></tr>
+        <tr class="wrk"><td>2.7</td><td>Укладка плитки</td><td>Работа</td><td class="n">23</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>2.8</td><td>Плитка</td><td>Материал</td><td class="n">25,3</td><td>м²</td><td>+10 % на подрезку</td></tr>
+        <tr class="mat"><td>2.9</td><td>Плиточный клей</td><td>Материал</td><td class="n">125</td><td>кг</td><td>~5 кг/м² → 5 мешков по 25 кг</td></tr>
+        <tr class="wrk"><td>2.10</td><td>Затирка швов</td><td>Работа</td><td class="n">23</td><td>м²</td><td></td></tr>
+        <tr class="mat"><td>2.11</td><td>Затирка</td><td>Материал</td><td class="n">10</td><td>кг</td><td></td></tr>
+        <tr class="wrk"><td>2.12</td><td>Герметизация углов силиконом</td><td>Работа</td><td class="n">14</td><td>м</td><td></td></tr>
+        <tr class="mat"><td>2.13</td><td>Санитарный силикон</td><td>Материал</td><td class="n">3</td><td>тюбика</td><td></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">Придуманный пример, чтобы показать формат. Цены ставятся по вашим расценкам — за м², за час или за штуку — или по текущим рыночным ценам города клиента.</p>
+  <p class="note">Придуманный пример, чтобы показать формат. Каждый слой — отдельная работа, за ней — израсходованный материал с нормой и упаковками. Цены ставятся по вашим расценкам — за м², за час или за штуку — или по текущим рыночным ценам города клиента.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -191,6 +214,6 @@
   <span id="seller"></span>
   <span>Контакты: <span id="mailtxt"></span></span>
 </div></footer>
-<script src="/app.js"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

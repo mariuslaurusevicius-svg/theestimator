@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=3">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -33,13 +33,13 @@
   <div>
     <div class="sheet" aria-label="Pavyzdys: rangovui paruošta sąmata">
       <div class="hd"><b>Sąmata · Jūsų įmonė, UAB</b><span>Butas, 52 m²</span></div>
-      <div class="ln ok"><span>Sienų glaistymas, 2 sl. · 148 m²</span><span>už m²</span></div>
-      <div class="ln ok"><span>Sienų dažymas, 2 k. · 148 m²</span><span>už m²</span></div>
-      <div class="ln ok"><span>Grindų plytelės · 23 m²</span><span>už m²</span></div>
-      <div class="ln"><span>Vonios hidroizoliacija · 9 m²</span><span>už m²</span><em>Dažnai pamirštama – tada mokate patys</em></div>
-      <div class="ln ok"><span>Elektros taškų perkėlimas · 6 vnt.</span><span>už vnt.</span></div>
-      <div class="ln ok"><span>Santechnikos pajungimai · 8 val.</span><span>už val.</span></div>
-      <div class="ln"><span>Medžiagos su 10 % atsarga</span><span>sąrašas</span><em>Išskaidyta atskirame lape</em></div>
+      <div class="ln"><span>Sienų gruntavimas · 148 m²</span><span>darbas</span></div>
+      <div class="ln"><span>Glaistymas, 1 sluoksnis · 148 m²</span><span>darbas</span></div>
+      <div class="ln mat"><span>Starto glaistas · 8 maišai po 25 kg</span><span>medžiaga</span></div>
+      <div class="ln"><span>Glaistymas, 2 sluoksnis · 148 m²</span><span>darbas</span></div>
+      <div class="ln mat"><span>Finišo glaistas · 5 maišai po 25 kg</span><span>medžiaga</span></div>
+      <div class="ln"><span>Šlifavimas · 148 m²</span><span>darbas</span></div>
+      <div class="ln"><span>Vonios hidroizoliacija, 2 sl. · 9 m²</span><span>darbas</span><em>Dažnai pamirštama – tada mokate patys</em></div>
       <div class="ring">Kiekvienas m²<small>suskaičiuotas iš brėžinių</small></div>
     </div>
     <p class="mark">Iliustracija, ne tikri kliento duomenys.</p>
@@ -65,7 +65,7 @@
       <ul>
         <li>Vonia, virtuvė ar viena patalpa iki ~30 m²</li>
         <li>Kiekiai iš brėžinių ar matavimų</li>
-        <li>Darbai, medžiagos su atsarga</li>
+        <li>Kiekvienas sluoksnis – atskiras darbas ir medžiaga</li>
         <li>Jūsų arba vietos rinkos įkainiai</li>
         <li>Excel + PDF jūsų įmonės vardu</li>
         <li>Per 1 darbo dieną</li>
@@ -105,17 +105,40 @@
   <h2>Ką gaunate: sąmatos ištrauka</h2>
   <div class="scroll">
     <table class="stack">
-      <thead><tr><th>Darbas</th><th class="n">Kiekis</th><th>Mato vnt.</th><th>Įkainis</th><th>Pastaba</th></tr></thead>
+      <thead><tr><th>Nr.</th><th>Pozicija</th><th>Tipas</th><th class="n">Kiekis</th><th>Vnt.</th><th>Pastaba</th></tr></thead>
       <tbody>
-        <tr><td>Sienų glaistymas, 2 sl.</td><td class="n">148</td><td>m²</td><td>už m²</td><td>Plotas be angų, pagal brėžinį A-02</td></tr>
-        <tr><td>Grindų plytelės</td><td class="n">23</td><td>m²</td><td>už m²</td><td>Plytelės +10 %, klijai, glaistas</td></tr>
-        <tr><td>Vonios hidroizoliacija</td><td class="n">9</td><td>m²</td><td>už m²</td><td>Grindys + dušo sienos iki 2 m</td></tr>
-        <tr><td>Elektros taškų perkėlimas</td><td class="n">6</td><td>vnt.</td><td>už vnt.</td><td>Pagal kliento planą</td></tr>
-        <tr><td>Santechnikos pajungimai</td><td class="n">8</td><td>val.</td><td>už val.</td><td>Unitazas, praustuvas, dušas, skalbyklė</td></tr>
+        <tr class="sec"><td colspan="6">1. Sienų glaistymas ir dažymas – 148 m² (be angų, brėžinys A-02)</td></tr>
+        <tr class="wrk"><td>1.1</td><td>Sienų gruntavimas prieš glaistymą</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.2</td><td>Gilaus įsiskverbimo gruntas</td><td>Medžiaga</td><td class="n">15</td><td>l</td><td>~0,1 l/m²</td></tr>
+        <tr class="wrk"><td>1.3</td><td>Glaistymas, 1 sluoksnis (starto)</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.4</td><td>Starto glaistas</td><td>Medžiaga</td><td class="n">200</td><td>kg</td><td>~1,2 kg/m² → 8 maišai po 25 kg</td></tr>
+        <tr class="wrk"><td>1.5</td><td>Glaistymas, 2 sluoksnis (finišo)</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.6</td><td>Finišo glaistas</td><td>Medžiaga</td><td class="n">125</td><td>kg</td><td>~0,8 kg/m² → 5 maišai po 25 kg</td></tr>
+        <tr class="wrk"><td>1.7</td><td>Šlifavimas</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.8</td><td>Šlifavimo tinkleliai</td><td>Medžiaga</td><td class="n">10</td><td>vnt.</td><td></td></tr>
+        <tr class="wrk"><td>1.9</td><td>Gruntavimas prieš dažymą</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.10</td><td>Gruntas dažymui</td><td>Medžiaga</td><td class="n">15</td><td>l</td><td>~0,1 l/m²</td></tr>
+        <tr class="wrk"><td>1.11</td><td>Dažymas, 1 sluoksnis</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="wrk"><td>1.12</td><td>Dažymas, 2 sluoksnis</td><td>Darbas</td><td class="n">148</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>1.13</td><td>Interjero dažai</td><td>Medžiaga</td><td class="n">30</td><td>l</td><td>2 sl. × ~0,1 l/m²</td></tr>
+        <tr class="sec"><td colspan="6">2. Vonia ir koridorius: grindų plytelės – 23 m²</td></tr>
+        <tr class="wrk"><td>2.1</td><td>Pagrindo gruntavimas</td><td>Darbas</td><td class="n">23</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.2</td><td>Gruntas</td><td>Medžiaga</td><td class="n">3</td><td>l</td><td></td></tr>
+        <tr class="wrk"><td>2.3</td><td>Hidroizoliacija vonioje, 1 sluoksnis</td><td>Darbas</td><td class="n">9</td><td>m²</td><td>grindys + dušo sienos iki 2 m</td></tr>
+        <tr class="wrk"><td>2.4</td><td>Hidroizoliacija vonioje, 2 sluoksnis</td><td>Darbas</td><td class="n">9</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.5</td><td>Hidroizoliacinė mastika</td><td>Medžiaga</td><td class="n">12</td><td>kg</td><td>2 sl. × ~0,65 kg/m²</td></tr>
+        <tr class="mat"><td>2.6</td><td>Hidroizoliacinė juosta kampams</td><td>Medžiaga</td><td class="n">14</td><td>m</td><td></td></tr>
+        <tr class="wrk"><td>2.7</td><td>Plytelių klijavimas</td><td>Darbas</td><td class="n">23</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.8</td><td>Plytelės</td><td>Medžiaga</td><td class="n">25,3</td><td>m²</td><td>+10 % pjaustymui</td></tr>
+        <tr class="mat"><td>2.9</td><td>Plytelių klijai</td><td>Medžiaga</td><td class="n">125</td><td>kg</td><td>~5 kg/m² → 5 maišai po 25 kg</td></tr>
+        <tr class="wrk"><td>2.10</td><td>Siūlių glaistymas</td><td>Darbas</td><td class="n">23</td><td>m²</td><td></td></tr>
+        <tr class="mat"><td>2.11</td><td>Siūlių glaistas</td><td>Medžiaga</td><td class="n">10</td><td>kg</td><td></td></tr>
+        <tr class="wrk"><td>2.12</td><td>Kampų hermetizavimas silikonu</td><td>Darbas</td><td class="n">14</td><td>m</td><td></td></tr>
+        <tr class="mat"><td>2.13</td><td>Sanitarinis silikonas</td><td>Medžiaga</td><td class="n">3</td><td>tūbelės</td><td></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">Išgalvotas pavyzdys formatui parodyti. Kainos įrašomos jūsų įkainiais – už m², už valandą ar už vienetą – arba dabartinėmis kliento miesto rinkos kainomis.</p>
+  <p class="note">Išgalvotas pavyzdys formatui parodyti. Kiekvienas sluoksnis – atskiras darbas, po jo – sunaudota medžiaga su norma ir pakuotėmis. Kainos įrašomos jūsų įkainiais – už m², už valandą ar už vienetą – arba dabartinėmis kliento miesto rinkos kainomis.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -191,6 +214,6 @@
   <span id="seller"></span>
   <span>Kontaktai: <span id="mailtxt"></span></span>
 </div></footer>
-<script src="/app.js"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>
