@@ -49,7 +49,7 @@
 <section class="band alt"><div class="wrap">
   <h2>Kaip tai vyksta</h2>
   <div class="steps">
-    <div><h3>Atsiunčiate darbą</h3><p>Užpildote formą ir el. paštu atsiunčiate kliento brėžinius, nuotraukas ir ką reikia padaryti. Jei norite savo įkainių – pridėkite kainoraštį.</p></div>
+    <div><h3>Atsiunčiate darbą</h3><p>Užpildote formą ir el. paštu atsiunčiate kliento brėžinius, nuotraukas ir darbų sąrašą – kokius darbus reikia atlikti (pvz. glaistymas ir dažymas, plytelės vonioje, grindys). Jei norite savo įkainių – pridėkite kainoraštį.</p></div>
     <div><h3>Patvirtiname ir išrašome sąskaitą</h3><p>Per kelias valandas atsakome, ar medžiagos pakanka, ir atsiunčiame išankstinę sąskaitą. Jei nepakanka – pasakome, ko trūksta, kad galėtumėte papildyti.</p></div>
     <div><h3>Gaunate sąmatą</h3><p>Per 1–2 darbo dienas nuo apmokėjimo: Excel ir PDF be mūsų vardo – siųskite klientui arba taisykite patys.</p></div>
   </div>
@@ -148,7 +148,7 @@
     <ul class="list">
       <li><b>Brėžinys ar planas</b> su matmenimis. Nėra? Tinka ranka nupieštas planas su išmatuotais ilgiais ir lubų aukščiu.</li>
       <li><b>Nuotraukos</b> kiekvienos patalpos: sienos, grindys, lubos, vonia.</li>
-      <li><b>Darbų apimtis:</b> ką daryti, kas lieka, kokios medžiagos.</li>
+      <li><b>Darbų sąrašas:</b> kokius darbus atlikti (pvz. sienų glaistymas ir dažymas, plytelės, grindys), kas lieka nekeičiama, kokios medžiagos.</li>
       <li><b>Jūsų kainoraštis</b> (nebūtina) – kitaip naudojame vietos rinkos įkainius.</li>
     </ul>
   </div>
@@ -195,7 +195,7 @@
       </label>
       <label>Plotas, m² <small>(apytiksliai)</small><input id="area" inputmode="decimal"></label>
     </div>
-    <label>Darbų apimtis <small>(ką daryti, medžiagos, jūsų ar rinkos įkainiai, terminas)</small><textarea id="desc" required></textarea></label>
+    <label>Darbų sąrašas <small>(kokius darbus atlikti, medžiagos, jūsų ar rinkos įkainiai, terminas)</small><textarea id="desc" required></textarea></label>
     <label class="chk"><input type="checkbox" id="ok" required><span>Sutinku, kad mano duomenys ir failai būtų naudojami tik šiam užsakymui įvykdyti ir ištrinti per 6 mėnesius nuo darbo pabaigos.</span></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn pri" type="submit">Paruošti užsakymą</button>
@@ -215,6 +215,6 @@
   <span id="seller"></span>
   <span>Kontaktai: <span id="mailtxt"></span></span>
 </div></footer>
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>

@@ -9,17 +9,17 @@ const T = {
     f: {name: 'vardą', email: 'el. paštą', city: 'miestą', desc: 'darbų apimtį'},
     missing: 'Įrašykite ', consent: 'Pažymėkite sutikimą dėl duomenų.',
     subj: 'Užsakymas: ',
-    l: ['Paslauga', 'Vardas', 'El. paštas', 'Įmonė', 'Objekto miestas', 'Objektas', 'Darbų apimtis'],
+    l: ['Paslauga', 'Vardas', 'El. paštas', 'Įmonė', 'Objekto miestas', 'Objektas', 'Darbų sąrašas'],
     attach: 'Prisegu: brėžinius / nuotraukas / savo įkainius (jei turiu).',
     copied: 'Nukopijuota. Įklijuokite į laišką.', copyFail: 'Nepavyko nukopijuoti – pažymėkite tekstą ir nukopijuokite ranka.'
   },
   en: {
     seller: 'Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania',
     pkg: {patikra: 'Room estimate (€49)', samata: 'Apartment estimate (€99)', didelis: 'House, commercial, tender (custom price)', tikrinti: 'Check of my own estimate (€49)'},
-    f: {name: 'your name', email: 'your email', city: 'the city', desc: 'the scope'},
+    f: {name: 'your name', email: 'your email', city: 'the city', desc: 'the list of works'},
     missing: 'Please enter ', consent: 'Please tick the data consent box.',
     subj: 'Order: ',
-    l: ['Service', 'Name', 'Email', 'Company', 'Job city / country', 'Job', 'Scope'],
+    l: ['Service', 'Name', 'Email', 'Company', 'Job city / country', 'Job', 'List of works'],
     attach: 'Attached: drawings / photos / my price list (if any).',
     copied: 'Copied. Paste it into your email.', copyFail: 'Could not copy – select the text and copy it manually.'
   },
@@ -29,7 +29,7 @@ const T = {
     f: {name: 'имя', email: 'эл. почту', city: 'город', desc: 'объём работ'},
     missing: 'Укажите ', consent: 'Отметьте согласие на обработку данных.',
     subj: 'Заказ: ',
-    l: ['Услуга', 'Имя', 'Эл. почта', 'Компания', 'Город / страна объекта', 'Объект', 'Объём работ'],
+    l: ['Услуга', 'Имя', 'Эл. почта', 'Компания', 'Город / страна объекта', 'Объект', 'Перечень работ'],
     attach: 'Прикладываю: чертежи / фото / свои расценки (если есть).',
     copied: 'Скопировано. Вставьте в письмо.', copyFail: 'Не удалось скопировать — выделите текст и скопируйте вручную.'
   }

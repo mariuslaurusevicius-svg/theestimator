@@ -53,7 +53,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <section class="band alt"><div class="wrap">
   <h2>How it works</h2>
   <div class="steps">
-    <div><h3>You send the job</h3><p>Fill in the form and email us the client's drawings, photos and what's to be done. Add your price list if you want your own rates used.</p></div>
+    <div><h3>You send the job</h3><p>Fill in the form and email us the client's drawings, photos and the list of works – which jobs need doing (e.g. skimming and painting, bathroom tiling, flooring). Add your price list if you want your own rates used.</p></div>
     <div><h3>We confirm and invoice</h3><p>Within a few hours we tell you whether the material is enough and send a prepayment invoice. If it isn't, we tell you what's missing so you can send it.</p></div>
     <div><h3>You get the estimate</h3><p>Within 1–2 business days of payment: Excel and PDF without our name, ready to send to your client or adjust yourself.</p></div>
   </div>
@@ -152,7 +152,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <ul class="list">
       <li><b>A drawing or floor plan</b> with dimensions. None? A hand-drawn plan with measured lengths and ceiling height works.</li>
       <li><b>Photos</b> of every room: walls, floors, ceilings, bathroom.</li>
-      <li><b>The scope:</b> what's to be done, what stays, which materials.</li>
+      <li><b>List of works:</b> which jobs to do (e.g. wall skimming and painting, tiling, flooring), what stays as is, which materials.</li>
       <li><b>Your price list</b> (optional) – otherwise we use local market rates.</li>
     </ul>
   </div>
@@ -199,7 +199,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       </label>
       <label>Area, m² <small>(approx.)</small><input id="area" inputmode="decimal"></label>
     </div>
-    <label>Scope <small>(what's to be done, materials, your rates or market rates, deadline)</small><textarea id="desc" required></textarea></label>
+    <label>List of works <small>(which jobs to do, materials, your rates or market rates, deadline)</small><textarea id="desc" required></textarea></label>
     <label class="chk"><input type="checkbox" id="ok" required><span>I agree that my data and files are used only to complete this order and deleted within 6 months after the work is finished.</span></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn pri" type="submit">Prepare my order</button>
@@ -219,6 +219,6 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <span id="seller"></span>
   <span>Contact: <span id="mailtxt"></span></span>
 </div></footer>
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>
