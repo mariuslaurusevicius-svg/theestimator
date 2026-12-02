@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body>
 <nav>
@@ -60,7 +60,7 @@
 <section class="band alt"><div class="wrap">
   <h2>Как это работает</h2>
   <div class="steps">
-    <div><h3>Вы присылаете объект</h3><p>Заполните форму и пришлите по эл. почте чертежи, фото клиента и перечень работ — какие работы нужно выполнить (например, шпаклёвка и покраска, плитка в ванной, полы). Если нужны ваши расценки — приложите прайс-лист.</p></div>
+    <div><h3>Вы присылаете объект</h3><p>Заполните форму и приложите чертежи, фото клиента и перечень работ — какие работы нужно выполнить (например, шпаклёвка и покраска, плитка в ванной, полы). Если нужны ваши расценки — приложите прайс-лист.</p></div>
     <div><h3>Подтверждаем и выставляем счёт</h3><p>В течение нескольких часов ответим, достаточно ли материалов, и пришлём счёт на предоплату. Если недостаточно — скажем, чего не хватает, чтобы вы могли дослать.</p></div>
     <div><h3>Вы получаете смету</h3><p>За 1–2 рабочих дня после оплаты: Excel и PDF без нашего имени — от имени вашей компании или на ваше имя, можно сразу отправлять клиенту.</p></div>
   </div>
@@ -223,11 +223,20 @@
       <label>Площадь, м² <small>(примерно)</small><input id="area" inputmode="decimal"></label>
     </div>
     <label>Перечень работ <small>(какие работы выполнить, материалы, ваши или рыночные расценки, срок)</small><textarea id="desc" required></textarea></label>
+    <label>Чертежи, фото, прайс-лист <small>(до 10 файлов, всего до 15 МБ; для файлов большего размера вставьте ссылку Google Drive или WeTransfer в перечень работ)</small><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.gif,.dwg,.dxf,.xls,.xlsx,.doc,.docx,.ods,.odt,.csv,.txt,.zip"></label>
+    <p class="note" id="filelist" aria-live="polite"></p>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="chk"><input type="checkbox" id="ok" required><span>Я согласен(-на), чтобы мои данные и файлы использовались только для выполнения этого заказа и были удалены в течение 6 месяцев после окончания работы. <a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия оказания услуг</a></span></label>
     <p class="err" id="err" role="alert"></p>
-    <button class="btn pri" type="submit">Подготовить заказ</button>
+    <button class="btn pri" type="submit" id="send">Отправить заказ</button>
   </form>
+  <div class="done ok" id="sent" hidden>
+    <h3>Заказ отправлен</h3>
+    <p>Спасибо. В течение нескольких часов мы ответим на адрес <b id="sentmail"></b>: достаточно ли материалов, и пришлём счёт на предоплату.</p>
+    <p class="note">Забыли файл? Пришлите его на <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a>.</p>
+  </div>
   <div class="done" id="done" hidden>
+    <p class="err" id="fallback"></p>
     <h3>Остался один шаг: отправьте нам письмо с файлами</h3>
     <p>Отправьте это письмо на адрес</p>
     <p class="mail" id="to"></p>
@@ -244,6 +253,6 @@
   <span>Контакты: <span id="mailtxt"></span></span>
   <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия оказания услуг</a></span>
 </div></footer>
-<script src="/app.js?v=5"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>

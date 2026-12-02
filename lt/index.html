@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body>
 <nav>
@@ -60,7 +60,7 @@
 <section class="band alt"><div class="wrap">
   <h2>Kaip tai vyksta</h2>
   <div class="steps">
-    <div><h3>Atsiunčiate darbą</h3><p>Užpildote formą ir el. paštu atsiunčiate kliento brėžinius, nuotraukas ir darbų sąrašą – kokius darbus reikia atlikti (pvz. glaistymas ir dažymas, plytelės vonioje, grindys). Jei norite savo įkainių – pridėkite kainoraštį.</p></div>
+    <div><h3>Atsiunčiate darbą</h3><p>Užpildote formą ir prisegate kliento brėžinius, nuotraukas ir darbų sąrašą – kokius darbus reikia atlikti (pvz. glaistymas ir dažymas, plytelės vonioje, grindys). Jei norite savo įkainių – pridėkite kainoraštį.</p></div>
     <div><h3>Patvirtiname ir išrašome sąskaitą</h3><p>Per kelias valandas atsakome, ar medžiagos pakanka, ir atsiunčiame išankstinę sąskaitą. Jei nepakanka – pasakome, ko trūksta, kad galėtumėte papildyti.</p></div>
     <div><h3>Gaunate sąmatą</h3><p>Per 1–2 darbo dienas nuo apmokėjimo: Excel ir PDF be mūsų vardo – jūsų įmonės arba jūsų vardu, galite iš karto siųsti klientui.</p></div>
   </div>
@@ -223,11 +223,20 @@
       <label>Plotas, m² <small>(apytiksliai)</small><input id="area" inputmode="decimal"></label>
     </div>
     <label>Darbų sąrašas <small>(kokius darbus atlikti, medžiagos, jūsų ar rinkos įkainiai, terminas)</small><textarea id="desc" required></textarea></label>
+    <label>Brėžiniai, nuotraukos, kainoraštis <small>(iki 10 failų, iš viso iki 15 MB; didesniems – įklijuokite „Google Drive“ ar „WeTransfer“ nuorodą į darbų sąrašą)</small><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.gif,.dwg,.dxf,.xls,.xlsx,.doc,.docx,.ods,.odt,.csv,.txt,.zip"></label>
+    <p class="note" id="filelist" aria-live="polite"></p>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="chk"><input type="checkbox" id="ok" required><span>Sutinku, kad mano duomenys ir failai būtų naudojami tik šiam užsakymui įvykdyti ir ištrinti per 6 mėnesius nuo darbo pabaigos. <a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span></label>
     <p class="err" id="err" role="alert"></p>
-    <button class="btn pri" type="submit">Paruošti užsakymą</button>
+    <button class="btn pri" type="submit" id="send">Siųsti užsakymą</button>
   </form>
+  <div class="done ok" id="sent" hidden>
+    <h3>Užsakymas išsiųstas</h3>
+    <p>Ačiū. Per kelias valandas atsakysime adresu <b id="sentmail"></b>: ar medžiagos pakanka, ir atsiųsime išankstinę sąskaitą.</p>
+    <p class="note">Pamiršote failą? Atsiųskite jį adresu <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a>.</p>
+  </div>
   <div class="done" id="done" hidden>
+    <p class="err" id="fallback"></p>
     <h3>Liko vienas žingsnis: atsiųskite laišką su failais</h3>
     <p>Šį laišką siųskite adresu</p>
     <p class="mail" id="to"></p>
@@ -244,6 +253,6 @@
   <span>Kontaktai: <span id="mailtxt"></span></span>
   <span><a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span>
 </div></footer>
-<script src="/app.js?v=5"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>

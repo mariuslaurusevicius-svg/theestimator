@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Estimator","url":"https://theestimator.eu/","image":"https://theestimator.eu/img/og.png","email":"theestimator.eu@gmail.com","description":"Construction and renovation estimates for builders and contractors: quantities from drawings, work and materials.","priceRange":"€49–€149+","address":{"@type":"PostalAddress","streetAddress":"Marių g. 16-209a","postalCode":"52250","addressLocality":"Kaunas","addressCountry":"LT"},"makesOffer":[{"@type":"Offer","name":"Room estimate","price":"49","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 100 m²)","price":"99","priceCurrency":"EUR"},{"@type":"Offer","name":"Check of your own estimate","price":"49","priceCurrency":"EUR"}]}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <script>
 // Pirmas apsilankymas: lietuviška ar rusiška naršyklė – į savo kalbą (pasirinkta kalba įsimenama).
 try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase().slice(0,2),H={lt:{trades:'darbai',prices:'kainos',sample:'pavyzdys',faq:'duk',order:'uzsakyti'},ru:{trades:'raboty',prices:'ceny',sample:'primer',faq:'voprosy',order:'zakaz'}}[n];if(!s&&H&&!location.search.includes('lang=en')){const a=location.hash.slice(1);location.replace('/'+n+'/'+location.search+(a?'#'+(H[a]||a):''))}}catch(e){}
@@ -65,7 +65,7 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
 <section class="band alt"><div class="wrap">
   <h2>How it works</h2>
   <div class="steps">
-    <div><h3>You send the job</h3><p>Fill in the form and email us the client's drawings, photos and the list of works – which jobs need doing (e.g. skimming and painting, bathroom tiling, flooring). Add your price list if you want your own rates used.</p></div>
+    <div><h3>You send the job</h3><p>Fill in the form and attach the client's drawings, photos and the list of works – which jobs need doing (e.g. skimming and painting, bathroom tiling, flooring). Add your price list if you want your own rates used.</p></div>
     <div><h3>We confirm and invoice</h3><p>Within a few hours we tell you whether the material is enough and send a prepayment invoice. If it isn't, we tell you what's missing so you can send it.</p></div>
     <div><h3>You get the estimate</h3><p>Within 1–2 business days of payment: Excel and PDF without our name – in your company's name or your own, ready to send to your client.</p></div>
   </div>
@@ -228,11 +228,20 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
       <label>Area, m² <small>(approx.)</small><input id="area" inputmode="decimal"></label>
     </div>
     <label>List of works <small>(which jobs to do, materials, your rates or market rates, deadline)</small><textarea id="desc" required></textarea></label>
+    <label>Drawings, photos, price list <small>(up to 10 files, 15 MB in total; for larger files paste a Google Drive or WeTransfer link into the list of works)</small><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.gif,.dwg,.dxf,.xls,.xlsx,.doc,.docx,.ods,.odt,.csv,.txt,.zip"></label>
+    <p class="note" id="filelist" aria-live="polite"></p>
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="chk"><input type="checkbox" id="ok" required><span>I agree that my data and files are used only to complete this order and deleted within 6 months after the work is finished. <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span></label>
     <p class="err" id="err" role="alert"></p>
-    <button class="btn pri" type="submit">Prepare my order</button>
+    <button class="btn pri" type="submit" id="send">Send order</button>
   </form>
+  <div class="done ok" id="sent" hidden>
+    <h3>Order sent</h3>
+    <p>Thank you. We'll reply to <b id="sentmail"></b> within a few hours: whether the material is enough, and the prepayment invoice.</p>
+    <p class="note">Forgot a file? Email it to <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a>.</p>
+  </div>
   <div class="done" id="done" hidden>
+    <p class="err" id="fallback"></p>
     <h3>One step left: send us an email with your files</h3>
     <p>Send this email to</p>
     <p class="mail" id="to"></p>
@@ -249,6 +258,6 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
   <span>Contact: <span id="mailtxt"></span></span>
   <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
 </div></footer>
-<script src="/app.js?v=5"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>
