@@ -107,3 +107,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .chk a,footer a{text-underline-offset:3px}
 .legal{max-width:760px}.legal h1{font-size:clamp(30px,4vw,40px)}.legal h2{font-size:22px;margin:32px 0 10px}.legal ul{margin:0 0 12px;padding-left:20px}.legal li{margin:5px 0}.legal p,.legal li{color:var(--mute)}.legal b{color:var(--ink)}
 .nf{min-height:70vh;display:grid;place-content:center;text-align:center;gap:6px}.nf .cta{justify-content:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+input[type=file]{padding:11px 12px}
+.done.ok{border-color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress}
