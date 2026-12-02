@@ -24,4 +24,52 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/"/>
   </url>
+  <url>
+    <loc>https://theestimator.eu/privacy/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/privacy/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/privacy/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/privacy/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/privacy/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/privacy/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/terms/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/terms/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/terms/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/terms/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/terms/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/terms/"/>
+  </url>
 </urlset>
