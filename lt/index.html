@@ -10,11 +10,22 @@
 <link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/">
 <link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/">
 <link rel="alternate" hreflang="x-default" href="https://theestimator.eu/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:locale" content="lt_LT">
+<meta property="og:url" content="https://theestimator.eu/lt/">
+<meta property="og:title" content="The Estimator – sąmatos rangovams">
+<meta property="og:description" content="Atsiųskite kliento brėžinius ir nuotraukas – per 1–2 darbo dienas gausite išsamią sąmatą savo įmonės vardu. Nuo 49 €.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=5">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav>
@@ -32,7 +43,7 @@
   </div>
   <div>
     <div class="sheet" aria-label="Pavyzdys: rangovui paruošta sąmata">
-      <div class="hd"><b>Sąmata · Jūsų įmonė, UAB</b><span>Butas, 52 m²</span></div>
+      <div class="hd"><b>Sąmata · Jūsų įmonė, UAB</b><span>Butas, 62 m²</span></div>
       <div class="ln"><span>Sienų gruntavimas · 148 m²</span><span>darbas</span></div>
       <div class="ln"><span>Glaistymas, 1 sluoksnis · 148 m²</span><span>darbas</span></div>
       <div class="ln mat"><span>Starto glaistas · 8 maišai po 25 kg</span><span>medžiaga</span></div>
@@ -118,7 +129,7 @@
 
 <section class="band alt" id="pavyzdys"><div class="wrap">
   <h2>Ką gaunate: sąmatos ištrauka</h2>
-  <div class="scroll">
+  <div class="scroll clip" id="clip">
     <table class="stack">
       <thead><tr><th>Nr.</th><th>Pozicija</th><th>Tipas</th><th class="n">Kiekis</th><th>Vnt.</th><th>Pastaba</th></tr></thead>
       <tbody>
@@ -147,12 +158,13 @@
         <tr class="mat"><td>2.8</td><td>Plytelės</td><td>Medžiaga</td><td class="n">25,3</td><td>m²</td><td>+10 % pjaustymui</td></tr>
         <tr class="mat"><td>2.9</td><td>Plytelių klijai</td><td>Medžiaga</td><td class="n">125</td><td>kg</td><td>~5 kg/m² → 5 maišai po 25 kg</td></tr>
         <tr class="wrk"><td>2.10</td><td>Siūlių glaistymas</td><td>Darbas</td><td class="n">23</td><td>m²</td><td></td></tr>
-        <tr class="mat"><td>2.11</td><td>Siūlių glaistas</td><td>Medžiaga</td><td class="n">10</td><td>kg</td><td></td></tr>
+        <tr class="mat"><td>2.11</td><td>Siūlių glaistas</td><td>Medžiaga</td><td class="n">9</td><td>kg</td><td></td></tr>
         <tr class="wrk"><td>2.12</td><td>Kampų hermetizavimas silikonu</td><td>Darbas</td><td class="n">14</td><td>m</td><td></td></tr>
         <tr class="mat"><td>2.13</td><td>Sanitarinis silikonas</td><td>Medžiaga</td><td class="n">3</td><td>tūbelės</td><td></td></tr>
       </tbody>
     </table>
   </div>
+  <p class="more"><button class="btn" type="button" id="more">Rodyti visą ištrauką</button></p>
   <p class="note">Išgalvotas pavyzdys formatui parodyti. Kiekvienas sluoksnis – atskiras darbas, po jo – sunaudota medžiaga su norma ir pakuotėmis. Kainos įrašomos jūsų įkainiais – už m², už valandą ar už vienetą – arba dabartinėmis kliento miesto rinkos kainomis.</p>
   <p style="margin-top:14px"><a class="btn" href="/pavyzdys/samata-lt.pdf" target="_blank" rel="noopener">Atsisiųsti pavyzdinę sąmatą (PDF)</a></p>
 </div></section>
@@ -211,7 +223,7 @@
       <label>Plotas, m² <small>(apytiksliai)</small><input id="area" inputmode="decimal"></label>
     </div>
     <label>Darbų sąrašas <small>(kokius darbus atlikti, medžiagos, jūsų ar rinkos įkainiai, terminas)</small><textarea id="desc" required></textarea></label>
-    <label class="chk"><input type="checkbox" id="ok" required><span>Sutinku, kad mano duomenys ir failai būtų naudojami tik šiam užsakymui įvykdyti ir ištrinti per 6 mėnesius nuo darbo pabaigos.</span></label>
+    <label class="chk"><input type="checkbox" id="ok" required><span>Sutinku, kad mano duomenys ir failai būtų naudojami tik šiam užsakymui įvykdyti ir ištrinti per 6 mėnesius nuo darbo pabaigos. <a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn pri" type="submit">Paruošti užsakymą</button>
   </form>
@@ -221,15 +233,17 @@
     <p class="mail" id="to"></p>
     <p>ir <b>prisekite</b> brėžinius, nuotraukas ir savo kainoraštį, jei turite. Dideliems failams tinka Google Drive ar WeTransfer nuoroda.</p>
     <pre id="body"></pre>
-    <div class="cta"><a class="btn pri" id="mailto" href="#">Atidaryti laišką</a><button class="btn" id="copy" type="button">Kopijuoti tekstą</button></div>
+    <div class="cta"><a class="btn pri" id="mailto" href="#">Atidaryti pašto programą</a><a class="btn" id="gmail" href="#" target="_blank" rel="noopener">Atidaryti „Gmail“</a><a class="btn" id="outlook" href="#" target="_blank" rel="noopener">Atidaryti „Outlook“</a><button class="btn" id="copy" type="button">Kopijuoti tekstą</button></div>
     <p class="note" id="copied" aria-live="polite"></p>
+    <p><button class="link" id="edit" type="button">← Taisyti užsakymą</button></p>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <span id="seller"></span>
   <span>Kontaktai: <span id="mailtxt"></span></span>
+  <span><a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span>
 </div></footer>
-<script src="/app.js?v=4"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>

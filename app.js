@@ -7,7 +7,7 @@ const T = {
     seller: 'Paslaugą teikia MB Tomeris, įm. k. 304221999, Marių g. 16-209a, 52250 Kaunas, Lietuva',
     pkg: {patikra: 'Patalpos sąmata (49 €)', samata: 'Buto sąmata (99 €)', didelis: 'Namas, komercinės patalpos, konkursas (kaina individuali)', tikrinti: 'Mano sąmatos patikra (49 €)'},
     f: {name: 'vardą', email: 'el. paštą', city: 'miestą', desc: 'darbų apimtį'},
-    missing: 'Įrašykite ', consent: 'Pažymėkite sutikimą dėl duomenų.',
+    missing: 'Įrašykite ', area: 'Plotą įrašykite skaičiumi.', consent: 'Pažymėkite sutikimą dėl duomenų.',
     subj: 'Užsakymas: ',
     l: ['Paslauga', 'Vardas', 'El. paštas', 'Įmonė', 'Objekto miestas', 'Objektas', 'Darbų sąrašas'],
     attach: 'Prisegu: brėžinius / nuotraukas / savo įkainius (jei turiu).',
@@ -17,7 +17,7 @@ const T = {
     seller: 'Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania',
     pkg: {patikra: 'Room estimate (€49)', samata: 'Apartment estimate (€99)', didelis: 'House, commercial, tender (custom price)', tikrinti: 'Check of my own estimate (€49)'},
     f: {name: 'your name', email: 'your email', city: 'the city', desc: 'the list of works'},
-    missing: 'Please enter ', consent: 'Please tick the data consent box.',
+    missing: 'Please enter ', area: 'Please enter the area as a number.', consent: 'Please tick the data consent box.',
     subj: 'Order: ',
     l: ['Service', 'Name', 'Email', 'Company', 'Job city / country', 'Job', 'List of works'],
     attach: 'Attached: drawings / photos / my price list (if any).',
@@ -27,7 +27,7 @@ const T = {
     seller: 'Услугу предоставляет MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва',
     pkg: {patikra: 'Смета на помещение (49 €)', samata: 'Смета на квартиру (99 €)', didelis: 'Дом, коммерческое помещение, тендер (цена индивидуально)', tikrinti: 'Проверка моей сметы (49 €)'},
     f: {name: 'имя', email: 'эл. почту', city: 'город', desc: 'объём работ'},
-    missing: 'Укажите ', consent: 'Отметьте согласие на обработку данных.',
+    missing: 'Укажите ', area: 'Укажите площадь числом.', consent: 'Отметьте согласие на обработку данных.',
     subj: 'Заказ: ',
     l: ['Услуга', 'Имя', 'Эл. почта', 'Компания', 'Город / страна объекта', 'Объект', 'Перечень работ'],
     attach: 'Прикладываю: чертежи / фото / свои расценки (если есть).',
@@ -51,6 +51,8 @@ $('#f').addEventListener('submit', e => {
   if (!v('city')) miss.push(T.f.city);
   if (!v('desc')) miss.push(T.f.desc);
   if (miss.length) { $('#err').textContent = T.missing + miss.join(', ') + '.'; return; }
+  const area = (v('area').match(/[0-9]+([.,][0-9]+)?/) || [''])[0];
+  if (v('area') && !area) { $('#err').textContent = T.area; return; }
   if (!$('#ok').checked) { $('#err').textContent = T.consent; return; }
   $('#err').textContent = '';
   const src = new URLSearchParams(location.search).get('s');
@@ -61,7 +63,7 @@ $('#f').addEventListener('submit', e => {
     T.l[2] + ': ' + v('email'),
     T.l[3] + ': ' + (v('company') || '—'),
     T.l[4] + ': ' + v('city'),
-    T.l[5] + ': ' + typeText + (v('area') ? ', ~' + v('area') + ' m²' : ''),
+    T.l[5] + ': ' + typeText + (area ? ', ~' + area + ' m²' : ''),
     '',
     T.l[6] + ':',
     v('desc'),
@@ -71,11 +73,22 @@ $('#f').addEventListener('submit', e => {
     '[' + LANG + (src ? ' · ' + src : '') + ']'
   ].join('\n');
   $('#body').textContent = text;
-  $('#mailto').href = 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent(T.subj + T.pkg[v('pkg')] + ' – ' + v('city')) + '&body=' + encodeURIComponent(text);
+  const to = encodeURIComponent(ORDER_EMAIL), su = encodeURIComponent(T.subj + T.pkg[v('pkg')] + ' – ' + v('city')), bd = encodeURIComponent(text);
+  $('#mailto').href = 'mailto:' + ORDER_EMAIL + '?subject=' + su + '&body=' + bd;
+  // Kas neturi pašto programos kompiuteryje – laiškas atsidaro naršyklėje.
+  $('#gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + bd;
+  $('#outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + bd;
+  $('#copied').textContent = '';
   $('#f').hidden = true;
   $('#done').hidden = false;
   $('#done').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 });
+$('#edit').addEventListener('click', () => {
+  $('#done').hidden = true;
+  $('#f').hidden = false;
+  $('#f').scrollIntoView();
+});
+$('#more').addEventListener('click', () => { $('#clip').classList.add('open'); });
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(text); $('#copied').textContent = T.copied; }
   catch (e) { $('#copied').textContent = T.copyFail; }

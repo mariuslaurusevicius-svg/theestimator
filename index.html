@@ -10,14 +10,26 @@
 <link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/">
 <link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/">
 <link rel="alternate" hreflang="x-default" href="https://theestimator.eu/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://theestimator.eu/">
+<meta property="og:title" content="The Estimator – estimates for contractors">
+<meta property="og:description" content="Send the client's drawings and photos – get a full estimate in your company's name within 1–2 business days. From €49.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Estimator","url":"https://theestimator.eu/","image":"https://theestimator.eu/img/og.png","email":"theestimator.eu@gmail.com","description":"Construction and renovation estimates for builders and contractors: quantities from drawings, work and materials.","priceRange":"€49–€149+","address":{"@type":"PostalAddress","streetAddress":"Marių g. 16-209a","postalCode":"52250","addressLocality":"Kaunas","addressCountry":"LT"},"makesOffer":[{"@type":"Offer","name":"Room estimate","price":"49","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 100 m²)","price":"99","priceCurrency":"EUR"},{"@type":"Offer","name":"Check of your own estimate","price":"49","priceCurrency":"EUR"}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=5">
 <script>
 // Pirmas apsilankymas: lietuviška ar rusiška naršyklė – į savo kalbą (pasirinkta kalba įsimenama).
-try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase();if(!s&&!location.search.includes('lang=en')){if(n.startsWith('lt'))location.replace('/lt/'+location.search+location.hash);else if(n.startsWith('ru'))location.replace('/ru/'+location.search+location.hash)}}catch(e){}
-new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
+try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase().slice(0,2),H={lt:{trades:'darbai',prices:'kainos',sample:'pavyzdys',faq:'duk',order:'uzsakyti'},ru:{trades:'raboty',prices:'ceny',sample:'primer',faq:'voprosy',order:'zakaz'}}[n];if(!s&&H&&!location.search.includes('lang=en')){const a=location.hash.slice(1);location.replace('/'+n+'/'+location.search+(a?'#'+(H[a]||a):''))}}catch(e){}
 </script>
 </head>
 <body>
@@ -36,7 +48,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   </div>
   <div>
     <div class="sheet" aria-label="Example: an estimate prepared for a contractor">
-      <div class="hd"><b>Estimate · Your Company Ltd</b><span>Apartment, 52 m²</span></div>
+      <div class="hd"><b>Estimate · Your Company Ltd</b><span>Apartment, 62 m²</span></div>
       <div class="ln"><span>Wall priming · 148 m²</span><span>work</span></div>
       <div class="ln"><span>Skim coat, layer 1 · 148 m²</span><span>work</span></div>
       <div class="ln mat"><span>Base filler · 8 bags of 25 kg</span><span>material</span></div>
@@ -122,7 +134,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 <section class="band alt" id="sample"><div class="wrap">
   <h2>What you get: an extract from an estimate</h2>
-  <div class="scroll">
+  <div class="scroll clip" id="clip">
     <table class="stack">
       <thead><tr><th>No.</th><th>Item</th><th>Type</th><th class="n">Qty</th><th>Unit</th><th>Note</th></tr></thead>
       <tbody>
@@ -151,12 +163,13 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
         <tr class="mat"><td>2.8</td><td>Tiles</td><td>Material</td><td class="n">25.3</td><td>m²</td><td>+10% for cutting</td></tr>
         <tr class="mat"><td>2.9</td><td>Tile adhesive</td><td>Material</td><td class="n">125</td><td>kg</td><td>~5 kg/m² → 5 bags of 25 kg</td></tr>
         <tr class="wrk"><td>2.10</td><td>Grouting</td><td>Work</td><td class="n">23</td><td>m²</td><td></td></tr>
-        <tr class="mat"><td>2.11</td><td>Grout</td><td>Material</td><td class="n">10</td><td>kg</td><td></td></tr>
+        <tr class="mat"><td>2.11</td><td>Grout</td><td>Material</td><td class="n">9</td><td>kg</td><td></td></tr>
         <tr class="wrk"><td>2.12</td><td>Silicone sealing of corners</td><td>Work</td><td class="n">14</td><td>m</td><td></td></tr>
         <tr class="mat"><td>2.13</td><td>Sanitary silicone</td><td>Material</td><td class="n">3</td><td>tubes</td><td></td></tr>
       </tbody>
     </table>
   </div>
+  <p class="more"><button class="btn" type="button" id="more">Show the whole extract</button></p>
   <p class="note">A made-up example to show the format. Every layer is a separate work item, followed by the material it uses, with consumption rate and packs. Prices go in at your rates – per m², per hour or per item – or at current market rates for the client's city.</p>
   <p style="margin-top:14px"><a class="btn" href="/pavyzdys/samata-en.pdf" target="_blank" rel="noopener">Download a sample estimate (PDF)</a></p>
 </div></section>
@@ -215,7 +228,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <label>Area, m² <small>(approx.)</small><input id="area" inputmode="decimal"></label>
     </div>
     <label>List of works <small>(which jobs to do, materials, your rates or market rates, deadline)</small><textarea id="desc" required></textarea></label>
-    <label class="chk"><input type="checkbox" id="ok" required><span>I agree that my data and files are used only to complete this order and deleted within 6 months after the work is finished.</span></label>
+    <label class="chk"><input type="checkbox" id="ok" required><span>I agree that my data and files are used only to complete this order and deleted within 6 months after the work is finished. <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span></label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn pri" type="submit">Prepare my order</button>
   </form>
@@ -225,15 +238,17 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <p class="mail" id="to"></p>
     <p>and <b>attach</b> the drawings, photos and your price list if you have one. For large files a Google Drive or WeTransfer link works.</p>
     <pre id="body"></pre>
-    <div class="cta"><a class="btn pri" id="mailto" href="#">Open email</a><button class="btn" id="copy" type="button">Copy text</button></div>
+    <div class="cta"><a class="btn pri" id="mailto" href="#">Open email app</a><a class="btn" id="gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a><a class="btn" id="outlook" href="#" target="_blank" rel="noopener">Open in Outlook</a><button class="btn" id="copy" type="button">Copy text</button></div>
     <p class="note" id="copied" aria-live="polite"></p>
+    <p><button class="link" id="edit" type="button">← Edit order</button></p>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <span id="seller"></span>
   <span>Contact: <span id="mailtxt"></span></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
 </div></footer>
-<script src="/app.js?v=4"></script>
+<script src="/app.js?v=5"></script>
 </body>
 </html>
