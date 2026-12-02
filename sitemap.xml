@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://theestimator.eu/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/"/>
+  </url>
+</urlset>
