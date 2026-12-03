@@ -9,7 +9,7 @@ const LANG = document.documentElement.lang;
 const T = {
   lt: {
     seller: 'Paslaugą teikia MB Tomeris, įm. k. 304221999, Marių g. 16-209a, 52250 Kaunas, Lietuva',
-    pkg: {patikra: 'Patalpos sąmata (49 €)', samata: 'Buto sąmata (99 €)', didelis: 'Namas, komercinės patalpos, konkursas (kaina individuali)', tikrinti: 'Mano sąmatos patikra (49 €)'},
+    pkg: {patikra: 'Patalpos sąmata (49 €)', samata70: 'Buto sąmata iki 70 m² (79 €)', samata: 'Buto sąmata iki 100 m² (99 €)', didelis: 'Namas, komercinės patalpos, konkursas (kaina individuali)', tikrinti: 'Mano sąmatos patikra (49 €)'},
     f: {name: 'vardą', email: 'el. paštą', city: 'miestą', desc: 'darbų apimtį'},
     missing: 'Įrašykite ', sending: 'Siunčiama…', tooMany: 'Daugiausia 10 failų.', tooBig: 'Failai kartu didesni nei 15 MB. Pašalinkite dalį arba įklijuokite nuorodą į darbų sąrašą.', badType: 'Šio tipo failas nepriimamas: ', failed: 'Automatiškai išsiųsti nepavyko. Išsiųskite užsakymą el. laišku:', filesN: 'Failų: ', area: 'Plotą įrašykite skaičiumi.', consent: 'Pažymėkite sutikimą dėl duomenų.',
     subj: 'Užsakymas: ',
@@ -19,7 +19,7 @@ const T = {
   },
   en: {
     seller: 'Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania',
-    pkg: {patikra: 'Room estimate (€49)', samata: 'Apartment estimate (€99)', didelis: 'House, commercial, tender (custom price)', tikrinti: 'Check of my own estimate (€49)'},
+    pkg: {patikra: 'Room estimate (€49)', samata70: 'Apartment estimate up to 70 m² (€79)', samata: 'Apartment estimate up to 100 m² (€99)', didelis: 'House, commercial, tender (custom price)', tikrinti: 'Check of my own estimate (€49)'},
     f: {name: 'your name', email: 'your email', city: 'the city', desc: 'the list of works'},
     missing: 'Please enter ', sending: 'Sending…', tooMany: 'No more than 10 files.', tooBig: 'The files are larger than 15 MB in total. Remove some or paste a link into the list of works.', badType: 'This file type is not accepted: ', failed: 'We could not send the order automatically. Please send it by email:', filesN: 'Files: ', area: 'Please enter the area as a number.', consent: 'Please tick the data consent box.',
     subj: 'Order: ',
@@ -29,7 +29,7 @@ const T = {
   },
   ru: {
     seller: 'Услугу предоставляет MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва',
-    pkg: {patikra: 'Смета на помещение (49 €)', samata: 'Смета на квартиру (99 €)', didelis: 'Дом, коммерческое помещение, тендер (цена индивидуально)', tikrinti: 'Проверка моей сметы (49 €)'},
+    pkg: {patikra: 'Смета на помещение (49 €)', samata70: 'Смета на квартиру до 70 м² (79 €)', samata: 'Смета на квартиру до 100 м² (99 €)', didelis: 'Дом, коммерческое помещение, тендер (цена индивидуально)', tikrinti: 'Проверка моей сметы (49 €)'},
     f: {name: 'имя', email: 'эл. почту', city: 'город', desc: 'объём работ'},
     missing: 'Укажите ', sending: 'Отправляем…', tooMany: 'Не более 10 файлов.', tooBig: 'Общий размер файлов больше 15 МБ. Уберите часть или вставьте ссылку в перечень работ.', badType: 'Файл этого типа не принимается: ', failed: 'Автоматически отправить не удалось. Отправьте заказ по электронной почте:', filesN: 'Файлов: ', area: 'Укажите площадь числом.', consent: 'Отметьте согласие на обработку данных.',
     subj: 'Заказ: ',
