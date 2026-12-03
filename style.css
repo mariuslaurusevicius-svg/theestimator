@@ -60,7 +60,7 @@ a{color:inherit;text-underline-offset:3px}
 .price b{font-size:40px;line-height:1;white-space:nowrap}
 .price b small{font-size:16px;font-family:Inter,sans-serif;font-weight:500;color:var(--mute)}
 .price ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
-.price li{margin:3px 0}
+.price li{margin:3px 0}.price li:first-child{font-weight:600;color:var(--ink);font-size:16px}
 .price .btn{margin-top:auto}
 .tag{font-size:13px;font-weight:600;color:var(--red)}
 .scroll{overflow-x:auto}
