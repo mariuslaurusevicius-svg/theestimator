@@ -24,7 +24,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Estimator","url":"https://theestimator.eu/","image":"https://theestimator.eu/img/og.png","email":"theestimator.eu@gmail.com","description":"Construction and renovation estimates for builders and contractors: quantities from drawings, work and materials.","priceRange":"€49–€149+","address":{"@type":"PostalAddress","streetAddress":"Marių g. 16-209a","postalCode":"52250","addressLocality":"Kaunas","addressCountry":"LT"},"makesOffer":[{"@type":"Offer","name":"Room estimate","price":"49","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 100 m²)","price":"99","priceCurrency":"EUR"},{"@type":"Offer","name":"Check of your own estimate","price":"49","priceCurrency":"EUR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Estimator","url":"https://theestimator.eu/","image":"https://theestimator.eu/img/og.png","email":"theestimator.eu@gmail.com","description":"Construction and renovation estimates for builders and contractors: quantities from drawings, work and materials.","priceRange":"€49–€149+","address":{"@type":"PostalAddress","streetAddress":"Marių g. 16-209a","postalCode":"52250","addressLocality":"Kaunas","addressCountry":"LT"},"makesOffer":[{"@type":"Offer","name":"Room estimate","price":"49","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 70 m²)","price":"79","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 100 m²)","price":"99","priceCurrency":"EUR"},{"@type":"Offer","name":"Check of your own estimate","price":"49","priceCurrency":"EUR"}]}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=6">
 <script>
@@ -105,9 +105,9 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
     <div class="price">
       <span class="tag">Whole apartment</span>
       <h3>Apartment estimate</h3>
-      <b>€99</b>
+      <b><small>from</small> €79</b>
       <ul>
-        <li>Apartment or premises up to 100 m²</li>
+        <li>Up to 70 m² – €79, up to 100 m² – €99</li>
         <li>Every room: walls, floors, ceilings, openings</li>
         <li>Work, labour hours and materials</li>
         <li>Contingency line for hidden work</li>
@@ -208,7 +208,8 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
     <label>Service
       <select id="pkg" required>
         <option value="patikra">Room estimate – €49</option>
-        <option value="samata">Apartment estimate – €99</option>
+        <option value="samata70">Apartment estimate up to 70 m² – €79</option>
+        <option value="samata">Apartment estimate up to 100 m² – €99</option>
         <option value="didelis">House, commercial, tender – custom price</option>
         <option value="tikrinti">Check of my own estimate – €49</option>
       </select>
@@ -258,7 +259,7 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
   <span>Contact: <span id="mailtxt"></span></span>
   <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
 </div></footer>
-<script src="/app.js?v=6"></script>
+<script src="/app.js?v=7"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
