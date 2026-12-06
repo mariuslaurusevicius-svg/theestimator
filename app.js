@@ -40,8 +40,6 @@ const T = {
 }[LANG] || null;
 if (!T) return;
 const $ = s => document.querySelector(s);
-$('#seller').textContent = T.seller;
-$('#mailtxt').textContent = ORDER_EMAIL;
 $('#to').textContent = ORDER_EMAIL;
 document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => { $('#pkg').value = a.dataset.pkg; }));
 document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.hreflang); } catch (e) {} }));
