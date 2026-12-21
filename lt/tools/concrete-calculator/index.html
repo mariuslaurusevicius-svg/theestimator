@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Betono skaičiuoklė – m³ ir maišai plokštei, pamatams, stulpams</title>
+<meta name="description" content="Nemokama betono skaičiuoklė: kiek m³ betono reikia plokštei, juostiniams pamatams ar apvaliems stulpams, kiek maišų sauso mišinio ir koks svoris.">
+<link rel="canonical" href="https://theestimator.eu/lt/tools/concrete-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/concrete-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/concrete-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/concrete-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/concrete-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/lt/tools/concrete-calculator/">
+<meta property="og:title" content="Betono skaičiuoklė – m³ ir maišai plokštei, pamatams, stulpams">
+<meta property="og:description" content="Nemokama betono skaičiuoklė: kiek m³ betono reikia plokštei, juostiniams pamatams ar apvaliems stulpams, kiek maišų sauso mišinio ir koks svoris.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Betono skaičiuoklė","url":"https://theestimator.eu/lt/tools/concrete-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"lt","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koks turi būti betoninės plokštės storis?","acceptedAnswer":{"@type":"Answer","text":"Dažniausiai 10 cm takams ir sandėliuko pagrindui, 15 cm ir daugiau – įvažiavimams ir garažo grindims. Laikančios plokštės – pagal konstruktoriaus brėžinius."}},{"@type":"Question","name":"Kiek betono užsakyti atsargai?","acceptedAnswer":{"@type":"Answer","text":"Apie 5–10 %. Gruntas ir klojiniai niekada nebūna visiškai lygūs, o pritrūkti betonuojant – daug blogiau nei truputį likti."}},{"@type":"Question","name":"Ar įskaičiuota armatūra ir pagrindas?","acceptedAnswer":{"@type":"Answer","text":"Ne – tik betonas. Mūsų sąmatoje – žemės darbai, pagrindas, klojiniai, armatūra (pagal brėžinius), betonas ir kiekvienas darbas."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pradžia","item":"https://theestimator.eu/lt/"},{"@type":"ListItem","position":2,"name":"Skaičiuoklės","item":"https://theestimator.eu/lt/tools/"},{"@type":"ListItem","position":3,"name":"Betono skaičiuoklė","item":"https://theestimator.eu/lt/tools/concrete-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/lt/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/lt/">Grįžti į svetainę</a><a href="/lt/tools/">Skaičiuoklės</a><a href="/lt/#uzsakyti">Užsakyti sąmatą</a></div>
+  <div class="lang"><a href="/tools/concrete-calculator/" hreflang="en">EN</a><a href="/lt/tools/concrete-calculator/" hreflang="lt" aria-current="page">LT</a><a href="/ru/tools/concrete-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/lt/">Pradžia</a> › <a href="/lt/tools/">Skaičiuoklės</a></p>
+  <h1>Betono skaičiuoklė</h1>
+  <p class="lead">Kiek betono reikia plokštei, juostiniams pamatams ar apvaliems stulpams – kubiniais metrais ir sauso mišinio maišais.</p>
+  <div class="tool" data-calc="concrete">
+    <form class="tool-in" onsubmit="return false">
+      <label>Forma<select id="mode"><option value="slab">Plokštė ar aikštelė</option><option value="foot">Juostiniai pamatai</option><option value="col">Apvalūs stulpai ar duobės</option></select></label>
+      <label data-modes="slab,foot">Ilgis <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="5" data-dim="len"></label>
+      <label data-modes="slab,foot">Plotis <span data-u="len"></span><input id="W" inputmode="decimal" autocomplete="off" value="4" data-dim="len"></label>
+      <label data-modes="slab,foot">Storis ar gylis <span data-u="size"></span><input id="T" inputmode="decimal" autocomplete="off" value="10" data-dim="size"></label>
+      <label data-modes="col">Skersmuo <span data-u="size"></span><input id="D" inputmode="decimal" autocomplete="off" value="30" data-dim="size"></label>
+      <label data-modes="col">Aukštis ar gylis <span data-u="len"></span><input id="CH" inputmode="decimal" autocomplete="off" value="1" data-dim="len"></label>
+      <label data-modes="col">Stulpų ar duobių<input id="count" inputmode="decimal" autocomplete="off" value="4"></label>
+      <label>Atsarga, % <small>(išsiliejimas, nelygus gruntas)</small><input id="waste" inputmode="decimal" autocomplete="off" value="5"></label>
+      <label>Mišinio maišas<select id="bag"><option value="25">25 kg</option><option value="30">30 kg</option><option value="40">40 kg</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Rezultatas</h2>
+      <div class="res-row"><span>Betono tūris</span><b><output id="o_vol">0</output> <span data-u="cuyd"></span></b></div>
+      <div class="res-row"><span>Tūris su atsarga</span><b><output id="o_volw">0</output> <span data-u="cuyd"></span></b></div>
+      <div class="res-row"><span>Sauso mišinio maišų</span><b><output id="o_bags">0</output></b></div>
+      <div class="res-row"><span>Svoris, apytiksliai</span><b><output id="o_mass">0</output> <span data-u="mass"></span></b></div>
+      <p class="note">Viskas skaičiuojama jūsų naršyklėje – įvesti duomenys niekur nesiunčiami.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Reikia viso darbo sąmatos?</h2>
+  <p class="lead">Atsiųskite brėžinius ir nuotraukas – suskaičiuosime kiekvieną m², darbą ir medžiagą ir atsiųsime visą sąmatą Excel ir PDF formatu jūsų įmonės vardu. Per 1 darbo dieną, nuo 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/lt/#uzsakyti">Užsakyti sąmatą</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Kaip skaičiuojama</h2>
+    <ul class="list"><li><b>Plokštė ar pamatai</b> = ilgis × plotis × storis.</li><li><b>Apvalus stulpas</b> = π × (skersmuo ÷ 2)² × aukštis × stulpų skaičius.</li><li><b>Maišai</b>: sausas betono mišinys duoda apie 0,47 l betono iš kilogramo – apie 11,7 l iš 25 kg maišo. Tikrinkite ant maišo.</li><li><b>Svoris</b> ≈ 2 400 kg/m³.</li><li>Kai reikia daugiau nei ~1 m³, betonas iš maišyklės dažniausiai pigesnis ir greitesnis nei maišai.</li></ul>
+    <h2 style="margin-top:32px">Kitos skaičiuoklės</h2>
+    <ul class="list"><li><a href="/lt/tools/tile-calculator/">Plytelių skaičiuoklė</a></li><li><a href="/lt/tools/drywall-calculator/">Gipso kartono skaičiuoklė</a></li><li><a href="/lt/tools/paint-calculator/">Dažų skaičiuoklė</a></li><li><a href="/lt/tools/plaster-calculator/">Glaisto ir tinko skaičiuoklė</a></li><li><a href="/lt/tools/flooring-calculator/">Grindų skaičiuoklė</a></li><li><a href="/lt/tools/brick-block-calculator/">Plytų ir blokelių skaičiuoklė</a></li><li><a href="/lt/tools/wallpaper-calculator/">Tapetų skaičiuoklė</a></li></ul>
+  </div>
+  <div>
+    <h2>DUK</h2>
+    <details><summary>Koks turi būti betoninės plokštės storis?</summary><p>Dažniausiai 10 cm takams ir sandėliuko pagrindui, 15 cm ir daugiau – įvažiavimams ir garažo grindims. Laikančios plokštės – pagal konstruktoriaus brėžinius.</p></details>
+    <details><summary>Kiek betono užsakyti atsargai?</summary><p>Apie 5–10 %. Gruntas ir klojiniai niekada nebūna visiškai lygūs, o pritrūkti betonuojant – daug blogiau nei truputį likti.</p></details>
+    <details><summary>Ar įskaičiuota armatūra ir pagrindas?</summary><p>Ne – tik betonas. Mūsų sąmatoje – žemės darbai, pagrindas, klojiniai, armatūra (pagal brėžinius), betonas ir kiekvienas darbas.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Paslaugą teikia MB Tomeris, įmonės kodas 304221999, Marių g. 16-209a, 52250 Kaunas</span>
+  <span>Kontaktai: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=2"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

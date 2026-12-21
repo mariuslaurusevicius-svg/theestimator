@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grindų skaičiuoklė – laminatas, vinilas, parketlentės</title>
+<meta name="description" content="Nemokama grindų skaičiuoklė: kiek pakuočių laminato, vinilo ar parketlenčių reikia kambariui su atraižomis, kiek pagrindo ir grindjuosčių.">
+<link rel="canonical" href="https://theestimator.eu/lt/tools/flooring-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/flooring-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/flooring-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/flooring-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/flooring-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/lt/tools/flooring-calculator/">
+<meta property="og:title" content="Grindų skaičiuoklė – laminatas, vinilas, parketlentės">
+<meta property="og:description" content="Nemokama grindų skaičiuoklė: kiek pakuočių laminato, vinilo ar parketlenčių reikia kambariui su atraižomis, kiek pagrindo ir grindjuosčių.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Grindų skaičiuoklė","url":"https://theestimator.eu/lt/tools/flooring-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"lt","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kiek grindų pirkti atsargai?","acceptedAnswer":{"@type":"Answer","text":"Apie 5–7 % klojant tiesiai paprastame kambaryje, 10 % – kai daug kampų ir durų, 15 % – įstrižai ar eglute."}},{"@type":"Question","name":"Ar skaičiuoti plotą po virtuvės baldais?","acceptedAnswer":{"@type":"Answer","text":"Plaukiojančios grindys po įmontuotais baldais dažniausiai neklojamos – matuokite tik matomas grindis. Po spintomis, kurias gali tekti perkelti, dažniausiai klojama."}},{"@type":"Question","name":"Ar įskaičiuotas išlyginimas ir slenksčiai?","acceptedAnswer":{"@type":"Answer","text":"Ne. Mūsų sąmatoje – senų grindų išardymas, išlyginamasis mišinys, pagrindas, slenksčiai, grindjuostės ir darbai."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pradžia","item":"https://theestimator.eu/lt/"},{"@type":"ListItem","position":2,"name":"Skaičiuoklės","item":"https://theestimator.eu/lt/tools/"},{"@type":"ListItem","position":3,"name":"Grindų skaičiuoklė","item":"https://theestimator.eu/lt/tools/flooring-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/lt/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/lt/">Grįžti į svetainę</a><a href="/lt/tools/">Skaičiuoklės</a><a href="/lt/#uzsakyti">Užsakyti sąmatą</a></div>
+  <div class="lang"><a href="/tools/flooring-calculator/" hreflang="en">EN</a><a href="/lt/tools/flooring-calculator/" hreflang="lt" aria-current="page">LT</a><a href="/ru/tools/flooring-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/lt/">Pradžia</a> › <a href="/lt/tools/">Skaičiuoklės</a></p>
+  <h1>Grindų skaičiuoklė</h1>
+  <p class="lead">Kiek pakuočių laminato, vinilo ar parketlenčių reikia kambariui, kiek pagrindo ir grindjuosčių. Įveskite kambarį, atraižas ir pakuotės plotą.</p>
+  <div class="tool" data-calc="floor">
+    <form class="tool-in" onsubmit="return false">
+      <label>Kambario ilgis <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="5" data-dim="len"></label>
+      <label>Kambario plotis <span data-u="len"></span><input id="W" inputmode="decimal" autocomplete="off" value="4" data-dim="len"></label>
+      <label>Atraižos, % <small>(5–7 % tiesiai, 10–15 % įstrižai ar eglute)</small><input id="waste" inputmode="decimal" autocomplete="off" value="7"></label>
+      <label>Plotas vienoje pakuotėje <span data-u="area"></span> <small>(nurodyta ant pakuotės)</small><input id="pack" inputmode="decimal" autocomplete="off" value="2" data-dim="area"></label>
+      <label>Durų angų <small>(kiekvienoje be grindjuostės apie 0,9 m)</small><input id="doors" inputmode="decimal" autocomplete="off" value="1"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Rezultatas</h2>
+      <div class="res-row"><span>Grindų plotas</span><b><output id="o_area">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Plotas su atraižomis (ir pagrindas)</span><b><output id="o_areaw">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Pakuočių</span><b><output id="o_packs">0</output></b></div>
+      <div class="res-row"><span>Grindjuostės</span><b><output id="o_skirt">0</output> <span data-u="tape"></span></b></div>
+      <p class="note">Viskas skaičiuojama jūsų naršyklėje – įvesti duomenys niekur nesiunčiami.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Reikia viso darbo sąmatos?</h2>
+  <p class="lead">Atsiųskite brėžinius ir nuotraukas – suskaičiuosime kiekvieną m², darbą ir medžiagą ir atsiųsime visą sąmatą Excel ir PDF formatu jūsų įmonės vardu. Per 1 darbo dieną, nuo 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/lt/#uzsakyti">Užsakyti sąmatą</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Kaip skaičiuojama</h2>
+    <ul class="list"><li><b>Plotas</b> = ilgis × plotis. L formos kambarį padalinkite į stačiakampius ir sudėkite plotus.</li><li><b>Pakuotės</b> = plotas × (1 + atraižų %) ÷ pakuotės plotas, apvalinama į didesnę pusę.</li><li><b>Pagrindas</b> – tas pats plotas su atraižomis.</li><li><b>Grindjuostės</b> = kambario perimetras − 0,9 m kiekvienai durų angai. Pridėkite ~10 % kampų pjūviams.</li></ul>
+    <h2 style="margin-top:32px">Kitos skaičiuoklės</h2>
+    <ul class="list"><li><a href="/lt/tools/tile-calculator/">Plytelių skaičiuoklė</a></li><li><a href="/lt/tools/drywall-calculator/">Gipso kartono skaičiuoklė</a></li><li><a href="/lt/tools/paint-calculator/">Dažų skaičiuoklė</a></li><li><a href="/lt/tools/plaster-calculator/">Glaisto ir tinko skaičiuoklė</a></li><li><a href="/lt/tools/concrete-calculator/">Betono skaičiuoklė</a></li><li><a href="/lt/tools/brick-block-calculator/">Plytų ir blokelių skaičiuoklė</a></li><li><a href="/lt/tools/wallpaper-calculator/">Tapetų skaičiuoklė</a></li></ul>
+  </div>
+  <div>
+    <h2>DUK</h2>
+    <details><summary>Kiek grindų pirkti atsargai?</summary><p>Apie 5–7 % klojant tiesiai paprastame kambaryje, 10 % – kai daug kampų ir durų, 15 % – įstrižai ar eglute.</p></details>
+    <details><summary>Ar skaičiuoti plotą po virtuvės baldais?</summary><p>Plaukiojančios grindys po įmontuotais baldais dažniausiai neklojamos – matuokite tik matomas grindis. Po spintomis, kurias gali tekti perkelti, dažniausiai klojama.</p></details>
+    <details><summary>Ar įskaičiuotas išlyginimas ir slenksčiai?</summary><p>Ne. Mūsų sąmatoje – senų grindų išardymas, išlyginamasis mišinys, pagrindas, slenksčiai, grindjuostės ir darbai.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Paslaugą teikia MB Tomeris, įmonės kodas 304221999, Marių g. 16-209a, 52250 Kaunas</span>
+  <span>Kontaktai: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=2"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

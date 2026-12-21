@@ -192,4 +192,100 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/plaster-calculator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/plaster-calculator/"/>
   </url>
+  <url>
+    <loc>https://theestimator.eu/tools/concrete-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/concrete-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/tools/concrete-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/concrete-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/tools/concrete-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/concrete-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/concrete-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/tools/flooring-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/flooring-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/tools/flooring-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/flooring-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/tools/flooring-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/flooring-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/flooring-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/tools/brick-block-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/brick-block-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/tools/brick-block-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/brick-block-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/tools/brick-block-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/brick-block-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/brick-block-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/tools/wallpaper-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/wallpaper-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/tools/wallpaper-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/wallpaper-calculator/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/tools/wallpaper-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/wallpaper-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/wallpaper-calculator/"/>
+  </url>
 </urlset>

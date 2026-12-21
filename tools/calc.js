@@ -7,16 +7,16 @@
   const unitSel = document.getElementById('units');
   const lang = document.documentElement.lang;
   const METRIC = {
-    en: { len: 'm', area: 'm²', size: 'cm', cov: 'm²/L', mass: 'kg', vol: 'L', tape: 'm' },
-    lt: { len: 'm', area: 'm²', size: 'cm', cov: 'm²/l', mass: 'kg', vol: 'l', tape: 'm' },
-    ru: { len: 'м', area: 'м²', size: 'см', cov: 'м²/л', mass: 'кг', vol: 'л', tape: 'м' }
+    en: { len: 'm', area: 'm²', size: 'cm', cov: 'm²/L', mass: 'kg', vol: 'L', tape: 'm', cuyd: 'm³', cuft: 'm³', per: '/m²' },
+    lt: { len: 'm', area: 'm²', size: 'cm', cov: 'm²/l', mass: 'kg', vol: 'l', tape: 'm', cuyd: 'm³', cuft: 'm³', per: '/m²' },
+    ru: { len: 'м', area: 'м²', size: 'см', cov: 'м²/л', mass: 'кг', vol: 'л', tape: 'м', cuyd: 'м³', cuft: 'м³', per: '/м²' }
   };
   const LBL = {
     m: METRIC[lang] || METRIC.en,
-    ft: { len: 'ft', area: 'ft²', size: 'in', cov: 'ft²/gal', mass: 'lb', vol: 'US gal', tape: 'ft' }
+    ft: { len: 'ft', area: 'ft²', size: 'in', cov: 'ft²/gal', mass: 'lb', vol: 'US gal', tape: 'ft', cuyd: 'yd³', cuft: 'ft³', per: '/ft²' }
   };
   // Kiek metrinių vienetų viename imperiniame.
-  const F = { len: 0.3048, area: 0.09290304, size: 2.54, cov: 0.09290304 / 3.785411784, mass: 1 / 2.20462262, vol: 3.785411784, tape: 0.3048 };
+  const F = { len: 0.3048, area: 0.09290304, size: 2.54, cov: 0.09290304 / 3.785411784, mass: 1 / 2.20462262, vol: 3.785411784, tape: 0.3048, cuyd: 0.764554858, cuft: 0.028316847, per: 1 / 0.09290304 };
   const NICE = { len: 0.5, size: 1, area: 1, cov: 10 };
   let sys = 'm';
   if (unitSel) {
@@ -121,6 +121,53 @@
       out('o_track', mode === 'part' ? 2 * v('L') : 0, 'tape', 1);
       root.querySelectorAll('[data-mode]').forEach(el => { el.hidden = el.dataset.mode !== (mode === 'ceil' ? 'ceil' : 'wall'); });
     },
+    concrete() {
+      const mode = document.getElementById('mode').value;
+      let vol = 0;
+      if (mode === 'col') { const r = v('D') / 200; vol = Math.PI * r * r * v('CH') * num(document.getElementById('count').value); }
+      else vol = v('L') * v('W') * v('T') / 100;
+      const waste = num(document.getElementById('waste').value) / 100;
+      const vw = vol * (1 + waste);
+      const bag = num(document.getElementById('bag').value);
+      out('o_vol', vol, 'cuyd', 2);
+      out('o_volw', vw, 'cuyd', 2);
+      document.getElementById('o_bags').textContent = bag > 0 && vw > 0 ? fmt.format(Math.ceil(vw / (bag * 0.000468))) : '0';
+      out('o_mass', vw * 2400, 'mass', 0);
+    },
+    floor() {
+      const L = v('L'), W = v('W');
+      const area = L * W;
+      const waste = num(document.getElementById('waste').value) / 100;
+      const pack = v('pack');
+      out('o_area', area, 'area', 2);
+      out('o_areaw', area * (1 + waste), 'area', 2);
+      document.getElementById('o_packs').textContent = pack > 0 && area > 0 ? fmt.format(Math.ceil(area * (1 + waste) / pack)) : '0';
+      out('o_skirt', Math.max(0, 2 * (L + W) - num(document.getElementById('doors').value) * 0.9), 'tape', 1);
+    },
+    brick() {
+      const area = Math.max(0, v('L') * v('H') - v('open'));
+      const ul = num(document.getElementById('ul').value), uh = num(document.getElementById('uh').value), uw = num(document.getElementById('uw').value);
+      const j = num(document.getElementById('joint').value);
+      const waste = num(document.getElementById('waste').value) / 100;
+      const face = (ul + j) * (uh + j) / 1e6;
+      const net = face > 0 ? area / face : 0;
+      out('o_area', area, 'area', 2);
+      out('o_perm2', face > 0 ? 1 / face : 0, 'per', 1);
+      out('o_units', Math.ceil(net * (1 + waste)), null, 0);
+      out('o_mortar', Math.max(0, area * uw / 1000 - net * ul * uh * uw / 1e9), 'cuft', 3);
+    },
+    wallpaper() {
+      const L = v('L'), W = v('W'), H = v('H');
+      const [rw, rl] = document.getElementById('roll').value.split('|').map(Number);
+      const strip = H + v('rep') / 100 + 0.1;
+      const perRoll = strip > 0 ? Math.floor(rl / strip) : 0;
+      const run = Math.max(0, 2 * (L + W) - num(document.getElementById('doors').value) * 0.9);
+      const strips = rw > 0 ? Math.ceil(run / rw) : 0;
+      out('o_perim', run, 'len', 2);
+      out('o_strips', strips, null, 0);
+      out('o_perroll', perRoll, null, 0);
+      document.getElementById('o_rolls').textContent = perRoll > 0 && strips > 0 ? fmt.format(Math.ceil(strips / perRoll)) : '0';
+    },
     plaster() {
       const area = v('A');
       const t = num(document.getElementById('thick').value);
@@ -136,13 +183,24 @@
   // Medžiagos pasirinkimas užpildo tipinį sunaudojimą ir storį.
   const preset = document.getElementById('preset');
   if (preset) preset.addEventListener('change', () => {
-    const [c, t] = preset.value.split('|');
+    const p = preset.value.split('|');
+    if (p.length === 4) {
+      ['ul', 'uh', 'uw', 'joint'].forEach((id, i) => { document.getElementById(id).value = p[i]; });
+      run();
+      return;
+    }
+    const [c, t] = p;
     document.getElementById('cons').value = c;
     document.getElementById('thick').value = t;
     run();
   });
 
-  function run() { units(); try { CALC[kind](); } catch (e) {} }
+  function modes() {
+    const m = document.getElementById('mode');
+    if (!m) return;
+    root.querySelectorAll('[data-modes]').forEach(el => { el.hidden = !el.dataset.modes.split(',').includes(m.value); });
+  }
+  function run() { units(); modes(); try { CALC[kind](); } catch (e) {} }
   root.addEventListener('input', run);
   root.addEventListener('change', run);
   run();
