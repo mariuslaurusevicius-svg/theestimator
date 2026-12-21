@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор гипсокартона — листы, саморезы, профили</title>
+<meta name="description" content="Бесплатный калькулятор гипсокартона: сколько листов нужно на стену, перегородку или потолок, сколько саморезов, ленты, шпаклёвки и профилей.">
+<link rel="canonical" href="https://theestimator.eu/ru/tools/drywall-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/drywall-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/drywall-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/drywall-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/drywall-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/ru/tools/drywall-calculator/">
+<meta property="og:title" content="Калькулятор гипсокартона — листы, саморезы, профили">
+<meta property="og:description" content="Бесплатный калькулятор гипсокартона: сколько листов нужно на стену, перегородку или потолок, сколько саморезов, ленты, шпаклёвки и профилей.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Калькулятор гипсокартона","url":"https://theestimator.eu/ru/tools/drywall-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какой размер листа выбрать?","acceptedAnswer":{"@type":"Answer","text":"Ближайший к высоте стены — тогда не будет горизонтальных швов: чаще всего листы длиной 2,5–3,0 м и шириной 1200 мм."}},{"@type":"Question","name":"Какой запас закладывать?","acceptedAnswer":{"@type":"Answer","text":"Около 10 % для простых стен, 15 % — при многих проёмах, скатных потолках или коротких обрезках."}},{"@type":"Question","name":"Учтены ли утеплитель и уголки?","acceptedAnswer":{"@type":"Answer","text":"Нет — только листы, крепёж, швы и каркас. В нашей смете — и утеплитель, уголки, грунт и каждая работа."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://theestimator.eu/ru/"},{"@type":"ListItem","position":2,"name":"Калькуляторы","item":"https://theestimator.eu/ru/tools/"},{"@type":"ListItem","position":3,"name":"Калькулятор гипсокартона","item":"https://theestimator.eu/ru/tools/drywall-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/ru/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/ru/">Вернуться на сайт</a><a href="/ru/tools/">Калькуляторы</a><a href="/ru/#zakaz">Заказать смету</a></div>
+  <div class="lang"><a href="/tools/drywall-calculator/" hreflang="en">EN</a><a href="/lt/tools/drywall-calculator/" hreflang="lt">LT</a><a href="/ru/tools/drywall-calculator/" hreflang="ru" aria-current="page">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/ru/">Главная</a> › <a href="/ru/tools/">Калькуляторы</a></p>
+  <h1>Калькулятор гипсокартона</h1>
+  <p class="lead">Сколько листов, саморезов, ленты и шпаклёвки — а для перегородки и сколько профилей. Выберите работу, размер листа и количество слоёв.</p>
+  <div class="tool" data-calc="drywall">
+    <form class="tool-in" onsubmit="return false">
+      <label>Работа<select id="mode"><option value="wall">Обшивка стены (одна сторона)</option><option value="part">Перегородка (обшивка с двух сторон)</option><option value="ceil">Потолок</option></select></label>
+      <label><span data-mode="wall">Длина стены</span><span data-mode="ceil" hidden>Длина потолка</span> <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="5" data-dim="len"></label>
+      <label><span data-mode="wall">Высота стены</span><span data-mode="ceil" hidden>Ширина потолка</span> <span data-u="len"></span><input id="H" inputmode="decimal" autocomplete="off" value="2,7" data-dim="len"></label>
+      <label>Минус проёмы <span data-u="area"></span><input id="open" inputmode="decimal" autocomplete="off" value="0" data-dim="area"></label>
+      <label>Запас, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Размер листа<select id="board"><option value="1.2x2.5">1200 × 2500 мм</option><option value="1.2x2.6">1200 × 2600 мм</option><option value="1.2x2.7">1200 × 2700 мм</option><option value="1.2x3">1200 × 3000 мм</option><option value="1.2192x2.4384">4 × 8 ft</option><option value="1.2192x3.048">4 × 10 ft</option><option value="1.2192x3.6576">4 × 12 ft</option></select></label>
+      <label>Слоёв листа с одной стороны<select id="layers"><option value="1">1 слой</option><option value="2">2 слоя</option></select></label>
+      <label id="f_spacing" hidden>Шаг стоек<select id="spacing"><option value="0.6">600 мм</option><option value="0.4">400 мм</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Результат</h2>
+      <div class="res-row"><span>Площадь обшивки</span><b><output id="o_area">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Листов с запасом</span><b><output id="o_boards">0</output></b></div>
+      <div class="res-row"><span>Саморезов, примерно</span><b><output id="o_screws">0</output></b></div>
+      <div class="res-row"><span>Ленты для швов, примерно</span><b><output id="o_tape">0</output> <span data-u="tape"></span></b></div>
+      <div class="res-row"><span>Шпаклёвки для швов, примерно</span><b><output id="o_comp">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row" id="r_studs"><span>Стоечных профилей (CW)</span><b><output id="o_studs">0</output></b></div>
+      <div class="res-row" id="r_studs2"><span>Длина стоек всего</span><b><output id="o_studlen">0</output> <span data-u="tape"></span></b></div>
+      <div class="res-row" id="r_track"><span>Направляющий профиль (UW)</span><b><output id="o_track">0</output> <span data-u="tape"></span></b></div>
+      <p class="note">Всё считается в вашем браузере — введённые данные никуда не отправляются.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Нужна смета на всю работу?</h2>
+  <p class="lead">Пришлите чертежи и фото — посчитаем каждый м², работу и материал и пришлём полную смету в Excel и PDF от имени вашей компании. За 1 рабочий день, от 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/ru/#zakaz">Заказать смету</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Как считается</h2>
+    <ul class="list"><li><b>Площадь</b> = длина × высота − проёмы (для перегородки — обе стороны).</li><li><b>Листы</b> = площадь × слои × (1 + запас %) ÷ площадь одного листа, с округлением вверх.</li><li><b>Саморезы</b> ≈ 11 шт. на м² листа при шаге 250 мм.</li><li><b>Лента</b> ≈ 1,2 м/м² и <b>готовая шпаклёвка</b> ≈ 0,7 кг/м² готовой поверхности — проверьте свой продукт.</li><li><b>Стойки</b> = длина ÷ шаг + 1; <b>направляющие</b> = 2 × длина стены (пол и потолок).</li></ul>
+    <h2 style="margin-top:32px">Другие калькуляторы</h2>
+    <ul class="list"><li><a href="/ru/tools/tile-calculator/">Калькулятор плитки</a></li><li><a href="/ru/tools/paint-calculator/">Калькулятор краски</a></li><li><a href="/ru/tools/plaster-calculator/">Калькулятор штукатурки и шпаклёвки</a></li></ul>
+  </div>
+  <div>
+    <h2>Вопросы</h2>
+    <details><summary>Какой размер листа выбрать?</summary><p>Ближайший к высоте стены — тогда не будет горизонтальных швов: чаще всего листы длиной 2,5–3,0 м и шириной 1200 мм.</p></details>
+    <details><summary>Какой запас закладывать?</summary><p>Около 10 % для простых стен, 15 % — при многих проёмах, скатных потолках или коротких обрезках.</p></details>
+    <details><summary>Учтены ли утеплитель и уголки?</summary><p>Нет — только листы, крепёж, швы и каркас. В нашей смете — и утеплитель, уголки, грунт и каждая работа.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Услугу оказывает MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва</span>
+  <span>Контакты: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия услуги</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

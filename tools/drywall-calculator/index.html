@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drywall Calculator – plasterboard sheets, screws, studs, tape</title>
+<meta name="description" content="Free drywall (plasterboard) calculator: number of boards for walls, partitions and ceilings, plus screws, joint tape, compound, studs and track. Metric and imperial sheets.">
+<link rel="canonical" href="https://theestimator.eu/tools/drywall-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/drywall-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/drywall-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/drywall-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/drywall-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/tools/drywall-calculator/">
+<meta property="og:title" content="Drywall Calculator – plasterboard sheets, screws, studs, tape">
+<meta property="og:description" content="Free drywall (plasterboard) calculator: number of boards for walls, partitions and ceilings, plus screws, joint tape, compound, studs and track. Metric and imperial sheets.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Drywall (plasterboard) calculator","url":"https://theestimator.eu/tools/drywall-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What size drywall sheet should I use?","acceptedAnswer":{"@type":"Answer","text":"The one closest to your wall height avoids horizontal joints: 2.5–3.0 m (8–12 ft) boards for most rooms. In the UK and EU boards are 1200 mm wide, in the US 4 ft."}},{"@type":"Question","name":"How much waste should I allow?","acceptedAnswer":{"@type":"Answer","text":"About 10% for simple walls, 15% for many openings, sloped ceilings or short offcuts."}},{"@type":"Question","name":"Does it include insulation and corner beads?","acceptedAnswer":{"@type":"Answer","text":"No – only boards, fixings, jointing and framing. A full estimate from us includes insulation, beads, primer and every work item."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://theestimator.eu/tools/"},{"@type":"ListItem","position":3,"name":"Drywall (plasterboard) calculator","item":"https://theestimator.eu/tools/drywall-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/tools/drywall-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/tools/drywall-calculator/" hreflang="lt">LT</a><a href="/ru/tools/drywall-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/tools/">Calculators</a></p>
+  <h1>Drywall (plasterboard) calculator</h1>
+  <p class="lead">How many boards, screws, how much tape and joint compound – and for a stud partition, how many studs and track. Pick the job, the board size and the number of layers.</p>
+  <div class="tool" data-calc="drywall">
+    <form class="tool-in" onsubmit="return false">
+      <label>Units<select id="units"><option value="m">Metric (m, cm, kg, L)</option><option value="ft">Imperial (ft, in, lb, gal)</option></select></label>
+      <label>Job<select id="mode"><option value="wall">Wall lining (one side)</option><option value="part">Stud partition (boards both sides)</option><option value="ceil">Ceiling</option></select></label>
+      <label><span data-mode="wall">Wall length</span><span data-mode="ceil" hidden>Ceiling length</span> <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="5" data-dim="len"></label>
+      <label><span data-mode="wall">Wall height</span><span data-mode="ceil" hidden>Ceiling width</span> <span data-u="len"></span><input id="H" inputmode="decimal" autocomplete="off" value="2.7" data-dim="len"></label>
+      <label>Minus openings <span data-u="area"></span><input id="open" inputmode="decimal" autocomplete="off" value="0" data-dim="area"></label>
+      <label>Waste, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Board size<select id="board"><option value="1.2x2.5">1200 × 2500 mm</option><option value="1.2x2.6">1200 × 2600 mm</option><option value="1.2x2.7">1200 × 2700 mm</option><option value="1.2x3">1200 × 3000 mm</option><option value="1.2192x2.4384">4 × 8 ft</option><option value="1.2192x3.048">4 × 10 ft</option><option value="1.2192x3.6576">4 × 12 ft</option></select></label>
+      <label>Layers of board per side<select id="layers"><option value="1">1 layer</option><option value="2">2 layers</option></select></label>
+      <label id="f_spacing" hidden>Stud spacing<select id="spacing"><option value="0.6">600 mm (24 in)</option><option value="0.4">400 mm (16 in)</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Area to board</span><b><output id="o_area">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Boards, incl. waste</span><b><output id="o_boards">0</output></b></div>
+      <div class="res-row"><span>Drywall screws, approx.</span><b><output id="o_screws">0</output></b></div>
+      <div class="res-row"><span>Joint tape, approx.</span><b><output id="o_tape">0</output> <span data-u="tape"></span></b></div>
+      <div class="res-row"><span>Joint compound, approx.</span><b><output id="o_comp">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row" id="r_studs"><span>Studs</span><b><output id="o_studs">0</output></b></div>
+      <div class="res-row" id="r_studs2"><span>Studs, total length</span><b><output id="o_studlen">0</output> <span data-u="tape"></span></b></div>
+      <div class="res-row" id="r_track"><span>Floor and ceiling track</span><b><output id="o_track">0</output> <span data-u="tape"></span></b></div>
+      <p class="note">Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How it is calculated</h2>
+    <ul class="list"><li><b>Area</b> = length × height − openings (both sides for a partition).</li><li><b>Boards</b> = area × layers × (1 + waste %) ÷ area of one board, rounded up.</li><li><b>Screws</b> ≈ 11 per m² of board (about 1 per ft²) at 250 mm (10 in) spacing.</li><li><b>Tape</b> ≈ 1.2 m per m² and <b>ready-mixed compound</b> ≈ 0.7 kg per m² of finished surface – check your product.</li><li><b>Studs</b> = length ÷ spacing + 1; <b>track</b> = 2 × wall length (floor and ceiling).</li></ul>
+    <h2 style="margin-top:32px">Other calculators</h2>
+    <ul class="list"><li><a href="/tools/tile-calculator/">Tile calculator</a></li><li><a href="/tools/paint-calculator/">Paint calculator</a></li><li><a href="/tools/plaster-calculator/">Plaster and skim coat calculator</a></li></ul>
+  </div>
+  <div>
+    <h2>FAQ</h2>
+    <details><summary>What size drywall sheet should I use?</summary><p>The one closest to your wall height avoids horizontal joints: 2.5–3.0 m (8–12 ft) boards for most rooms. In the UK and EU boards are 1200 mm wide, in the US 4 ft.</p></details>
+    <details><summary>How much waste should I allow?</summary><p>About 10% for simple walls, 15% for many openings, sloped ceilings or short offcuts.</p></details>
+    <details><summary>Does it include insulation and corner beads?</summary><p>No – only boards, fixings, jointing and framing. A full estimate from us includes insulation, beads, primer and every work item.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

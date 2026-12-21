@@ -1,0 +1,149 @@
+// Skaičiuoklės (plytelės, dažai, gipso kartonas, tinkas ir glaistas). Skaičiuoja tik naršyklėje, nieko nesiunčia.
+// Viduje viskas metrine sistema; anglų puslapyje galima perjungti į pėdas (#units).
+(function () {
+  const root = document.querySelector('[data-calc]');
+  if (!root) return;
+  const kind = root.dataset.calc;
+  const unitSel = document.getElementById('units');
+  const lang = document.documentElement.lang;
+  const METRIC = {
+    en: { len: 'm', area: 'm²', size: 'cm', cov: 'm²/L', mass: 'kg', vol: 'L', tape: 'm' },
+    lt: { len: 'm', area: 'm²', size: 'cm', cov: 'm²/l', mass: 'kg', vol: 'l', tape: 'm' },
+    ru: { len: 'м', area: 'м²', size: 'см', cov: 'м²/л', mass: 'кг', vol: 'л', tape: 'м' }
+  };
+  const LBL = {
+    m: METRIC[lang] || METRIC.en,
+    ft: { len: 'ft', area: 'ft²', size: 'in', cov: 'ft²/gal', mass: 'lb', vol: 'US gal', tape: 'ft' }
+  };
+  // Kiek metrinių vienetų viename imperiniame.
+  const F = { len: 0.3048, area: 0.09290304, size: 2.54, cov: 0.09290304 / 3.785411784, mass: 1 / 2.20462262, vol: 3.785411784, tape: 0.3048 };
+  const NICE = { len: 0.5, size: 1, area: 1, cov: 10 };
+  let sys = 'm';
+  if (unitSel) {
+    try { sys = localStorage.getItem('units') || ((navigator.language || '') === 'en-US' ? 'ft' : 'm'); } catch (e) {}
+    if (sys === 'ft') {
+      convertInputs('m', 'ft', true);
+      // JAV: 4 × 8 ft plokštė ir 16 in statramsčių žingsnis
+      const b = document.getElementById('board'), sp = document.getElementById('spacing');
+      if (b) b.value = '1.2192x2.4384';
+      if (sp) sp.value = '0.4';
+    }
+    unitSel.value = sys;
+    unitSel.addEventListener('change', () => {
+      const next = unitSel.value;
+      convertInputs(sys, next);
+      sys = next;
+      try { localStorage.setItem('units', sys); } catch (e) {}
+      run();
+    });
+  }
+
+  function num(s) { const n = parseFloat(String(s).replace(',', '.').replace(/\s/g, '')); return isFinite(n) ? n : 0; }
+  function round(n, d) { const p = Math.pow(10, d); return Math.round(n * p) / p; }
+  // nice – pirmas įkėlimas pėdomis: numatytos reikšmės suapvalinamos (13,12 ft → 13 ft).
+  function convertInputs(from, to, nice) {
+    if (from === to) return;
+    root.querySelectorAll('input[data-dim]').forEach(el => {
+      if (el.value === '') return;
+      const f = F[el.dataset.dim];
+      const v = num(el.value);
+      const out = to === 'ft' ? v / f : v * f;
+      const d = el.dataset.dim === 'cov' ? 0 : 2;
+      const step = NICE[el.dataset.dim];
+      el.value = String(nice && step ? Math.round(out / step) * step : round(out, d));
+    });
+  }
+  // Įvesties reikšmė metrine sistema.
+  function v(id) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const n = num(el.value);
+    const dim = el.dataset.dim;
+    return sys === 'ft' && dim ? n * F[dim] : n;
+  }
+  const fmt = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 });
+  function out(id, metric, dim, digits) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let n = metric;
+    if (dim && sys === 'ft') n = metric / F[dim];
+    el.textContent = isFinite(n) && n > 0 ? new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: digits == null ? 1 : digits }).format(n) : '0';
+  }
+  function show(id, on) { const el = document.getElementById(id); if (el) el.hidden = !on; }
+  function units() { root.querySelectorAll('[data-u]').forEach(el => { el.textContent = LBL[sys][el.dataset.u]; }); }
+
+  const CALC = {
+    tile() {
+      const area = Math.max(0, v('L') * v('W') - v('open'));
+      const a = v('tl') * 10, b = v('tw') * 10; // mm
+      const j = num(document.getElementById('joint').value), t = num(document.getElementById('thick').value);
+      const waste = num(document.getElementById('waste').value) / 100;
+      const per = num(document.getElementById('perbox').value);
+      const tileArea = (a + j) * (b + j) / 1e6;
+      const tiles = tileArea > 0 ? Math.ceil(area * (1 + waste) / tileArea) : 0;
+      out('o_area', area, 'area', 2);
+      out('o_tiles', tiles, null, 0);
+      document.getElementById('o_boxes').textContent = per > 0 && tiles > 0 ? fmt.format(Math.ceil(tiles / per)) : '–';
+      out('o_adh', area * num(document.getElementById('adh').value), 'mass', 1);
+      const grout = a > 0 && b > 0 ? area * ((a + b) / (a * b)) * t * j * 1.6 : 0;
+      out('o_grout', grout, 'mass', 1);
+    },
+    paint() {
+      const L = v('L'), W = v('W'), H = v('H');
+      const walls = Math.max(0, 2 * (L + W) * H - num(document.getElementById('doors').value) * 1.9 - num(document.getElementById('windows').value) * 1.5);
+      const ceil = document.getElementById('ceil').checked ? L * W : 0;
+      const coats = num(document.getElementById('coats').value);
+      const cov = v('cov');
+      out('o_walls', walls, 'area', 1);
+      out('o_ceil', ceil, 'area', 1);
+      out('o_total', walls + ceil, 'area', 1);
+      out('o_paint', cov > 0 ? (walls + ceil) * coats / cov : 0, 'vol', 1);
+    },
+    drywall() {
+      const mode = document.getElementById('mode').value;
+      const sides = mode === 'part' ? 2 : 1;
+      const area = Math.max(0, v('L') * v('H') - v('open'));
+      const [bw, bh] = document.getElementById('board').value.split('x').map(Number);
+      const layers = num(document.getElementById('layers').value) || 1;
+      const waste = num(document.getElementById('waste').value) / 100;
+      const sheet = area * sides * layers;
+      const boards = bw * bh > 0 ? Math.ceil(sheet * (1 + waste) / (bw * bh)) : 0;
+      out('o_area', area * sides, 'area', 1);
+      out('o_boards', boards, null, 0);
+      out('o_screws', Math.ceil(sheet * 11), null, 0);
+      out('o_tape', area * sides * 1.2, 'tape', 0);
+      out('o_comp', area * sides * 0.7, 'mass', 1);
+      const sp = num(document.getElementById('spacing').value);
+      const studs = mode === 'part' && sp > 0 && v('L') > 0 ? Math.ceil(v('L') / sp) + 1 : 0;
+      show('r_studs', mode === 'part'); show('r_studs2', mode === 'part'); show('r_track', mode === 'part'); show('f_spacing', mode === 'part');
+      out('o_studs', studs, null, 0);
+      out('o_studlen', studs * v('H'), 'tape', 1);
+      out('o_track', mode === 'part' ? 2 * v('L') : 0, 'tape', 1);
+      root.querySelectorAll('[data-mode]').forEach(el => { el.hidden = el.dataset.mode !== (mode === 'ceil' ? 'ceil' : 'wall'); });
+    },
+    plaster() {
+      const area = v('A');
+      const t = num(document.getElementById('thick').value);
+      const cons = num(document.getElementById('cons').value);
+      const waste = num(document.getElementById('waste').value) / 100;
+      const bag = num(document.getElementById('bag').value);
+      const kg = area * t * cons * (1 + waste);
+      out('o_kg', kg, 'mass', 1);
+      document.getElementById('o_bags').textContent = bag > 0 && kg > 0 ? fmt.format(Math.ceil(kg / bag)) : '0';
+    }
+  };
+
+  // Medžiagos pasirinkimas užpildo tipinį sunaudojimą ir storį.
+  const preset = document.getElementById('preset');
+  if (preset) preset.addEventListener('change', () => {
+    const [c, t] = preset.value.split('|');
+    document.getElementById('cons').value = c;
+    document.getElementById('thick').value = t;
+    run();
+  });
+
+  function run() { units(); try { CALC[kind](); } catch (e) {} }
+  root.addEventListener('input', run);
+  root.addEventListener('change', run);
+  run();
+})();

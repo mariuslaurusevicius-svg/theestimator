@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор штукатурки и шпаклёвки — кг и мешки на м²</title>
+<meta name="description" content="Бесплатный калькулятор штукатурки и шпаклёвки: сколько килограммов и мешков гипсовой штукатурки, шпаклёвки или цементной штукатурки нужно на площадь и толщину.">
+<link rel="canonical" href="https://theestimator.eu/ru/tools/plaster-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/plaster-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/plaster-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/plaster-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/plaster-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/ru/tools/plaster-calculator/">
+<meta property="og:title" content="Калькулятор штукатурки и шпаклёвки — кг и мешки на м²">
+<meta property="og:description" content="Бесплатный калькулятор штукатурки и шпаклёвки: сколько килограммов и мешков гипсовой штукатурки, шпаклёвки или цементной штукатурки нужно на площадь и толщину.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Калькулятор штукатурки и шпаклёвки","url":"https://theestimator.eu/ru/tools/plaster-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какой должна быть толщина штукатурки или шпаклёвки?","acceptedAnswer":{"@type":"Answer","text":"Шпаклёвка — обычно 1–3 мм, гипсовая штукатурка по кладке — 8–15 мм, цементная штукатурка фасада — 15–20 мм. Проверьте правилом — старые стены местами толще."}},{"@type":"Question","name":"Почему готовая шпаклёвка тяжелее на 1 мм?","acceptedAnswer":{"@type":"Answer","text":"В ней есть вода и наполнители, поэтому миллиметр весит больше (≈1,7 кг/м²), чем сухая гипсовая смесь (≈1,0 кг/м²)."}},{"@type":"Question","name":"А грунт, уголки и сетка?","acceptedAnswer":{"@type":"Answer","text":"Считайте отдельно. В нашей смете — каждый слой, уголки, сетка, грунт и стоимость каждой работы."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://theestimator.eu/ru/"},{"@type":"ListItem","position":2,"name":"Калькуляторы","item":"https://theestimator.eu/ru/tools/"},{"@type":"ListItem","position":3,"name":"Калькулятор штукатурки и шпаклёвки","item":"https://theestimator.eu/ru/tools/plaster-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/ru/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/ru/">Вернуться на сайт</a><a href="/ru/tools/">Калькуляторы</a><a href="/ru/#zakaz">Заказать смету</a></div>
+  <div class="lang"><a href="/tools/plaster-calculator/" hreflang="en">EN</a><a href="/lt/tools/plaster-calculator/" hreflang="lt">LT</a><a href="/ru/tools/plaster-calculator/" hreflang="ru" aria-current="page">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/ru/">Главная</a> › <a href="/ru/tools/">Калькуляторы</a></p>
+  <h1>Калькулятор штукатурки и шпаклёвки</h1>
+  <p class="lead">Сколько килограммов и мешков штукатурки или шпаклёвки нужно на площадь и толщину слоя. Выберите материал — подставится типичный расход; измените его по своему мешку.</p>
+  <div class="tool" data-calc="plaster">
+    <form class="tool-in" onsubmit="return false">
+      <label>Материал<select id="preset"><option value="1|10">Гипсовая штукатурка (≈1,0 кг/м² на 1 мм)</option><option value="1|2">Гипсовая шпаклёвка (≈1,0)</option><option value="1.7|1">Готовая шпаклёвка (≈1,7)</option><option value="1.6|15">Цементно-известковая штукатурка (≈1,6)</option></select></label>
+      <label>Площадь <span data-u="area"></span><input id="A" inputmode="decimal" autocomplete="off" value="30" data-dim="area"></label>
+      <label>Средняя толщина, мм<input id="thick" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Расход, кг/м² на 1 мм <small>(см. мешок)</small><input id="cons" inputmode="decimal" autocomplete="off" value="1"></label>
+      <label>Запас, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Размер мешка<select id="bag"><option value="25">25 кг</option><option value="20">20 кг</option><option value="30">30 кг</option><option value="5">5 кг</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Результат</h2>
+      <div class="res-row"><span>Нужно материала</span><b><output id="o_kg">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row"><span>Мешков</span><b><output id="o_bags">0</output></b></div>
+      <p class="note">Всё считается в вашем браузере — введённые данные никуда не отправляются.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Нужна смета на всю работу?</h2>
+  <p class="lead">Пришлите чертежи и фото — посчитаем каждый м², работу и материал и пришлём полную смету в Excel и PDF от имени вашей компании. За 1 рабочий день, от 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/ru/#zakaz">Заказать смету</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Как считается</h2>
+    <ul class="list"><li><b>Материал, кг</b> = площадь × средняя толщина (мм) × расход на 1 мм × (1 + запас %).</li><li><b>Мешки</b> = кг ÷ размер мешка, с округлением вверх.</li><li>Расход на 1 мм указан на мешке. Неровные стены измеряйте в нескольких местах — важна средняя толщина.</li></ul>
+    <h2 style="margin-top:32px">Другие калькуляторы</h2>
+    <ul class="list"><li><a href="/ru/tools/tile-calculator/">Калькулятор плитки</a></li><li><a href="/ru/tools/drywall-calculator/">Калькулятор гипсокартона</a></li><li><a href="/ru/tools/paint-calculator/">Калькулятор краски</a></li></ul>
+  </div>
+  <div>
+    <h2>Вопросы</h2>
+    <details><summary>Какой должна быть толщина штукатурки или шпаклёвки?</summary><p>Шпаклёвка — обычно 1–3 мм, гипсовая штукатурка по кладке — 8–15 мм, цементная штукатурка фасада — 15–20 мм. Проверьте правилом — старые стены местами толще.</p></details>
+    <details><summary>Почему готовая шпаклёвка тяжелее на 1 мм?</summary><p>В ней есть вода и наполнители, поэтому миллиметр весит больше (≈1,7 кг/м²), чем сухая гипсовая смесь (≈1,0 кг/м²).</p></details>
+    <details><summary>А грунт, уголки и сетка?</summary><p>Считайте отдельно. В нашей смете — каждый слой, уголки, сетка, грунт и стоимость каждой работы.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Услугу оказывает MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва</span>
+  <span>Контакты: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия услуги</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

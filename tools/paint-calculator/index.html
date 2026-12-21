@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paint Calculator – how much paint for a room (litres / gallons)</title>
+<meta name="description" content="Free paint calculator: how much paint you need for the walls and ceiling of a room. Doors, windows and number of coats included. Litres and US gallons.">
+<link rel="canonical" href="https://theestimator.eu/tools/paint-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/paint-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/paint-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/paint-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/paint-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/tools/paint-calculator/">
+<meta property="og:title" content="Paint Calculator – how much paint for a room (litres / gallons)">
+<meta property="og:description" content="Free paint calculator: how much paint you need for the walls and ceiling of a room. Doors, windows and number of coats included. Litres and US gallons.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Paint calculator","url":"https://theestimator.eu/tools/paint-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many coats of paint do I need?","acceptedAnswer":{"@type":"Answer","text":"Usually two. One coat may be enough when repainting the same colour on a sound surface; a big colour change or fresh plaster may need three or a primer."}},{"@type":"Question","name":"What coverage should I enter?","acceptedAnswer":{"@type":"Answer","text":"Take it from the tin or the data sheet – most interior emulsions give 8–12 m² per litre per coat (about 350–400 ft² per US gallon)."}},{"@type":"Question","name":"Does it include primer?","acceptedAnswer":{"@type":"Answer","text":"No. Count primer separately with its own coverage, often 8–10 m² per litre. A full estimate from us lists primer, filler, tape and every coat as separate lines."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://theestimator.eu/tools/"},{"@type":"ListItem","position":3,"name":"Paint calculator","item":"https://theestimator.eu/tools/paint-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/tools/paint-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/tools/paint-calculator/" hreflang="lt">LT</a><a href="/ru/tools/paint-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/tools/">Calculators</a></p>
+  <h1>Paint calculator</h1>
+  <p class="lead">How much paint for the walls and ceiling of a room. Enter the room size, doors and windows, number of coats and the coverage from the tin.</p>
+  <div class="tool" data-calc="paint">
+    <form class="tool-in" onsubmit="return false">
+      <label>Units<select id="units"><option value="m">Metric (m, cm, kg, L)</option><option value="ft">Imperial (ft, in, lb, gal)</option></select></label>
+      <label>Room length <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="4" data-dim="len"></label>
+      <label>Room width <span data-u="len"></span><input id="W" inputmode="decimal" autocomplete="off" value="3.5" data-dim="len"></label>
+      <label>Wall height <span data-u="len"></span><input id="H" inputmode="decimal" autocomplete="off" value="2.7" data-dim="len"></label>
+      <label>Doors <small>(each about 1.9 m² (20 ft²))</small><input id="doors" inputmode="decimal" autocomplete="off" value="1"></label>
+      <label>Windows <small>(each about 1.5 m² (16 ft²))</small><input id="windows" inputmode="decimal" autocomplete="off" value="1"></label>
+      <label>Coats<input id="coats" inputmode="decimal" autocomplete="off" value="2"></label>
+      <label>Coverage per coat <span data-u="cov"></span> <small>(see the tin: usually 8–12 m²/L (350–400 ft²/gal))</small><input id="cov" inputmode="decimal" autocomplete="off" value="10" data-dim="cov"></label>
+      <label class="chk"><input type="checkbox" id="ceil"><span>Paint the ceiling too</span></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Wall area</span><b><output id="o_walls">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Ceiling area</span><b><output id="o_ceil">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Area to paint</span><b><output id="o_total">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Paint needed</span><b><output id="o_paint">0</output> <span data-u="vol"></span></b></div>
+      <p class="note">Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How it is calculated</h2>
+    <ul class="list"><li><b>Walls</b> = 2 × (length + width) × height − doors × 1.9 m² − windows × 1.5 m².</li><li><b>Ceiling</b> = length × width.</li><li><b>Paint</b> = area × coats ÷ coverage per coat (from the tin).</li><li>Rough or new plaster absorbs more – prime it first or use the lower coverage figure.</li></ul>
+    <h2 style="margin-top:32px">Other calculators</h2>
+    <ul class="list"><li><a href="/tools/tile-calculator/">Tile calculator</a></li><li><a href="/tools/drywall-calculator/">Drywall (plasterboard) calculator</a></li><li><a href="/tools/plaster-calculator/">Plaster and skim coat calculator</a></li></ul>
+  </div>
+  <div>
+    <h2>FAQ</h2>
+    <details><summary>How many coats of paint do I need?</summary><p>Usually two. One coat may be enough when repainting the same colour on a sound surface; a big colour change or fresh plaster may need three or a primer.</p></details>
+    <details><summary>What coverage should I enter?</summary><p>Take it from the tin or the data sheet – most interior emulsions give 8–12 m² per litre per coat (about 350–400 ft² per US gallon).</p></details>
+    <details><summary>Does it include primer?</summary><p>No. Count primer separately with its own coverage, often 8–10 m² per litre. A full estimate from us lists primer, filler, tape and every coat as separate lines.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
