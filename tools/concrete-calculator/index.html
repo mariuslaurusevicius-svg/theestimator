@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concrete Calculator – m³ / yd³ and bags for slabs, footings, posts</title>
+<meta name="description" content="Free concrete calculator: volume in m³ or cubic yards for a slab, strip footing or round columns, plus the number of premix bags (25 kg, 80 lb) and the weight.">
+<link rel="canonical" href="https://theestimator.eu/tools/concrete-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/concrete-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/concrete-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/concrete-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/concrete-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/tools/concrete-calculator/">
+<meta property="og:title" content="Concrete Calculator – m³ / yd³ and bags for slabs, footings, posts">
+<meta property="og:description" content="Free concrete calculator: volume in m³ or cubic yards for a slab, strip footing or round columns, plus the number of premix bags (25 kg, 80 lb) and the weight.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Concrete calculator","url":"https://theestimator.eu/tools/concrete-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How thick should a concrete slab be?","acceptedAnswer":{"@type":"Answer","text":"Usually 10 cm (4 in) for paths and shed bases and 15 cm (6 in) or more for driveways and garage floors. Structural slabs follow the engineer's drawings."}},{"@type":"Question","name":"How much spare concrete should I order?","acceptedAnswer":{"@type":"Answer","text":"About 5–10%. The ground and formwork are never perfectly flat, and running short mid-pour is far worse than a little left over."}},{"@type":"Question","name":"Does it count rebar and sub-base?","acceptedAnswer":{"@type":"Answer","text":"No – only the concrete. A full estimate from us includes excavation, sub-base, formwork, rebar (from the drawings), concrete and every work item."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://theestimator.eu/tools/"},{"@type":"ListItem","position":3,"name":"Concrete calculator","item":"https://theestimator.eu/tools/concrete-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/tools/concrete-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/tools/concrete-calculator/" hreflang="lt">LT</a><a href="/ru/tools/concrete-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/tools/">Calculators</a></p>
+  <h1>Concrete calculator</h1>
+  <p class="lead">How much concrete for a slab, a strip footing or round columns and posts – in cubic metres or cubic yards, and how many premix bags.</p>
+  <div class="tool" data-calc="concrete">
+    <form class="tool-in" onsubmit="return false">
+      <label>Units<select id="units"><option value="m">Metric (m, cm, kg, L)</option><option value="ft">Imperial (ft, in, lb, gal)</option></select></label>
+      <label>Shape<select id="mode"><option value="slab">Slab or pad</option><option value="foot">Strip footing</option><option value="col">Round columns or post holes</option></select></label>
+      <label data-modes="slab,foot">Length <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="5" data-dim="len"></label>
+      <label data-modes="slab,foot">Width <span data-u="len"></span><input id="W" inputmode="decimal" autocomplete="off" value="4" data-dim="len"></label>
+      <label data-modes="slab,foot">Thickness or depth <span data-u="size"></span><input id="T" inputmode="decimal" autocomplete="off" value="10" data-dim="size"></label>
+      <label data-modes="col">Diameter <span data-u="size"></span><input id="D" inputmode="decimal" autocomplete="off" value="30" data-dim="size"></label>
+      <label data-modes="col">Height or depth <span data-u="len"></span><input id="CH" inputmode="decimal" autocomplete="off" value="1" data-dim="len"></label>
+      <label data-modes="col">Number of columns or holes<input id="count" inputmode="decimal" autocomplete="off" value="4"></label>
+      <label>Spare, % <small>(spillage and uneven ground)</small><input id="waste" inputmode="decimal" autocomplete="off" value="5"></label>
+      <label>Premix bag<select id="bag"><option value="25">25 kg</option><option value="30">30 kg</option><option value="18.144">40 lb</option><option value="27.216">60 lb</option><option value="36.287">80 lb</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Concrete volume</span><b><output id="o_vol">0</output> <span data-u="cuyd"></span></b></div>
+      <div class="res-row"><span>Volume with spare</span><b><output id="o_volw">0</output> <span data-u="cuyd"></span></b></div>
+      <div class="res-row"><span>Premix bags</span><b><output id="o_bags">0</output></b></div>
+      <div class="res-row"><span>Approx. weight</span><b><output id="o_mass">0</output> <span data-u="mass"></span></b></div>
+      <p class="note">Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How it is calculated</h2>
+    <ul class="list"><li><b>Slab or footing</b> = length × width × thickness.</li><li><b>Round column</b> = π × (diameter ÷ 2)² × height × number of columns.</li><li><b>Bags</b>: a dry premix gives about 0.47 litres of concrete per kg – about 11.7 L from a 25 kg bag, 0.6 ft³ from an 80 lb bag. Check the bag.</li><li><b>Weight</b> ≈ 2,400 kg per m³ (about 4,000 lb per cubic yard).</li><li>For more than about 1 m³ (1.3 yd³), ready-mix from a truck is usually cheaper and quicker than bags.</li></ul>
+    <h2 style="margin-top:32px">Other calculators</h2>
+    <ul class="list"><li><a href="/tools/tile-calculator/">Tile calculator</a></li><li><a href="/tools/drywall-calculator/">Drywall (plasterboard) calculator</a></li><li><a href="/tools/paint-calculator/">Paint calculator</a></li><li><a href="/tools/plaster-calculator/">Plaster and skim coat calculator</a></li><li><a href="/tools/flooring-calculator/">Flooring calculator</a></li><li><a href="/tools/brick-block-calculator/">Brick and block calculator</a></li><li><a href="/tools/wallpaper-calculator/">Wallpaper calculator</a></li></ul>
+  </div>
+  <div>
+    <h2>FAQ</h2>
+    <details><summary>How thick should a concrete slab be?</summary><p>Usually 10 cm (4 in) for paths and shed bases and 15 cm (6 in) or more for driveways and garage floors. Structural slabs follow the engineer's drawings.</p></details>
+    <details><summary>How much spare concrete should I order?</summary><p>About 5–10%. The ground and formwork are never perfectly flat, and running short mid-pour is far worse than a little left over.</p></details>
+    <details><summary>Does it count rebar and sub-base?</summary><p>No – only the concrete. A full estimate from us includes excavation, sub-base, formwork, rebar (from the drawings), concrete and every work item.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=2"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

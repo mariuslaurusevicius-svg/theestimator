@@ -215,7 +215,8 @@ const CALCS = {
     }
   }
 };
-const ORDER = ['tile', 'drywall', 'paint', 'plaster'];
+Object.assign(CALCS, require('./tools2.cjs'));
+const ORDER = ['tile', 'drywall', 'paint', 'plaster', 'concrete', 'floor', 'brick', 'wallpaper'];
 const BOARDS = [['1.2x2.5', '1200 × 2500 mm'], ['1.2x2.6', '1200 × 2600 mm'], ['1.2x2.7', '1200 × 2700 mm'], ['1.2x3', '1200 × 3000 mm'], ['1.2192x2.4384', '4 × 8 ft'], ['1.2192x3.048', '4 × 10 ft'], ['1.2192x3.6576', '4 × 12 ft']];
 
 function head(l, title, desc, urlPath, jsonld) {
@@ -263,7 +264,7 @@ function foot(l, withJs) {
   <span>${c.contact} <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
   <span><a href="${pre(l)}/privacy/">${c.privacy}</a> · <a href="${pre(l)}/terms/">${c.terms}</a></span>
 </div></footer>
-${withJs ? '<script src="/tools/calc.js?v=1"></script>\n' : ''}<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+${withJs ? '<script src="/tools/calc.js?v=2"></script>\n' : ''}<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
@@ -282,7 +283,7 @@ function crumbs(l, items) {
 
 function calcPage(key, l) {
   const d = CALCS[key][l], c = COMMON[l], slug = CALCS[key].slug, urlPath = `/tools/${slug}/`;
-  const fieldHtml = x => `<label${x.id === 'spacing' ? ' id="f_spacing"' : ''}>${x.label}${u(x.dim)}${x.extra ? ` <small>(${x.extra})</small>` : ''}<input id="${x.id}" inputmode="decimal" autocomplete="off" value="${l === 'en' ? x.val : String(x.val).replace('.', ',')}"${x.dim ? ` data-dim="${x.dim}"` : ''}></label>`;
+  const fieldHtml = x => `<label${x.modes ? ` data-modes="${x.modes}"` : ''}>${x.label}${u(x.dim)}${x.extra ? ` <small>(${x.extra})</small>` : ''}<input id="${x.id}" inputmode="decimal" autocomplete="off" value="${l === 'en' ? x.val : String(x.val).replace('.', ',')}"${x.dim ? ` data-dim="${x.dim}"` : ''}></label>`;
   const parts = [];
   if (l === 'en') parts.push(`<label>${c.units}<select id="units"><option value="m">${c.metric}</option><option value="ft">${c.imperial}</option></select></label>`);
   if (d.mode) parts.push(`<label>${d.mode[0]}<select id="mode">${d.mode[1].map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`);
@@ -293,6 +294,7 @@ function calcPage(key, l) {
     parts.push(`<label>${d.layers[0]}<select id="layers"><option value="1">${d.layers[1]}</option><option value="2">${d.layers[2]}</option></select></label>`);
     parts.push(`<label id="f_spacing" hidden>${d.spacing[0]}<select id="spacing"><option value="0.6">${d.spacing[1]}</option><option value="0.4">${d.spacing[2]}</option></select></label>`);
   }
+  (d.selects || []).forEach(x => parts.push(`<label${x.modes ? ` data-modes="${x.modes}"` : ''}>${x.label}<select id="${x.id}">${x.options.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`));
   if (d.bag) parts.push(`<label>${d.bag[0]}<select id="bag">${d.bag[1].map(v => `<option value="${v}">${v} ${l === 'ru' ? 'кг' : 'kg'}</option>`).join('')}</select></label>`);
   if (d.check) parts.push(`<label class="chk"><input type="checkbox" id="${d.check[0]}"><span>${d.check[1]}</span></label>`);
   const outs = d.out.map(([id, label, dim, row]) => `<div class="res-row"${row ? ` id="${row}"${''}` : ''}><span>${label}</span><b><output id="${id}">0</output>${dim ? ` <span data-u="${dim}"></span>` : ''}</b></div>`);
@@ -371,3 +373,23 @@ for (const l of LANGS) {
 }
 module.exports = { CALCS, ORDER, LANGS, pre };
 console.log('Sugeneruota:', LANGS.length * (ORDER.length + 1), 'puslapiai');
+
+// Pradžios puslapių skyrius „Nemokamos skaičiuoklės“ (id="tools") – perrašomas pagal ORDER.
+const CARD = {
+  en: { t: 'Free calculators', l: 'Quick quantities for a single job. For the whole job, order an estimate.', tile: 'Tiles, boxes, adhesive and grout', drywall: 'Boards, screws, studs and tape', paint: 'Litres for walls and ceiling', plaster: 'Kilograms and bags', concrete: 'm³ or yd³ and premix bags', floor: 'Packs, underlay and skirting', brick: 'Bricks or blocks and mortar', wallpaper: 'Rolls for a room' },
+  lt: { t: 'Nemokamos skaičiuoklės', l: 'Greiti kiekiai vienam darbui. Visam darbui užsakykite sąmatą.', tile: 'Plytelės, dėžės, klijai ir glaistas', drywall: 'Plokštės, varžtai, profiliai ir juosta', paint: 'Litrai sienoms ir luboms', plaster: 'Kilogramai ir maišai', concrete: 'Kubiniai metrai ir maišai', floor: 'Pakuotės, pagrindas, grindjuostės', brick: 'Plytos ar blokeliai ir skiedinys', wallpaper: 'Ritiniai kambariui' },
+  ru: { t: 'Бесплатные калькуляторы', l: 'Быстрый расчёт для одной работы. Для всей работы закажите смету.', tile: 'Плитка, коробки, клей и затирка', drywall: 'Листы, саморезы, профили и лента', paint: 'Литры на стены и потолок', plaster: 'Килограммы и мешки', concrete: 'Кубометры и мешки', floor: 'Упаковки, подложка, плинтус', brick: 'Кирпич или блоки и раствор', wallpaper: 'Рулоны на комнату' }
+};
+for (const l of LANGS) {
+  const file = path.join(ROOT, l === 'en' ? 'index.html' : l + '/index.html');
+  let s = fs.readFileSync(file, 'utf8');
+  const c = CARD[l];
+  const sec = `<section class="band alt" id="tools"><div class="wrap">
+  <h2>${c.t}</h2>
+  <p class="lead" style="max-width:62ch">${c.l}</p>
+  <div class="trades">${ORDER.map(k => `<div><h3><a href="${pre(l)}/tools/${CALCS[k].slug}/">${CALCS[k][l].h1}</a></h3><p>${c[k]}</p></div>`).join('')}</div>
+</div></section>`;
+  const re = /<section class="band alt" id="tools">[\s\S]*?<\/section>/;
+  if (!re.test(s)) throw new Error('Nerastas tools skyrius: ' + file);
+  fs.writeFileSync(file, s.replace(re, sec));
+}

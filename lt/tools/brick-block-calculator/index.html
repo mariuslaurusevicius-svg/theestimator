@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plytų ir blokelių skaičiuoklė – kiek plytų m², skiedinys</title>
+<meta name="description" content="Nemokama plytų ir blokelių skaičiuoklė: kiek plytų ar blokelių reikia sienai, kiek vienetų m² ir kiek skiedinio. Su angomis ir atsarga.">
+<link rel="canonical" href="https://theestimator.eu/lt/tools/brick-block-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/brick-block-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/brick-block-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/brick-block-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/brick-block-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/lt/tools/brick-block-calculator/">
+<meta property="og:title" content="Plytų ir blokelių skaičiuoklė – kiek plytų m², skiedinys">
+<meta property="og:description" content="Nemokama plytų ir blokelių skaičiuoklė: kiek plytų ar blokelių reikia sienai, kiek vienetų m² ir kiek skiedinio. Su angomis ir atsarga.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Plytų ir blokelių skaičiuoklė","url":"https://theestimator.eu/lt/tools/brick-block-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"lt","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kiek plytų viename kvadratiniame metre?","acceptedAnswer":{"@type":"Answer","text":"Apie 51 plyta 250 × 65 mm, kai siena pusės plytos storio ir siūlė 10 mm. Vienos plytos (250 mm) storio sienai – dvigubai."}},{"@type":"Question","name":"Kiek atsargos pridėti?","acceptedAnswer":{"@type":"Answer","text":"Apie 5 % plytoms ir blokeliams, daugiau – apdailos plytoms su daug pjūvių ar naudotoms plytoms."}},{"@type":"Question","name":"Ar įskaičiuotos sąramos ir ryšiai?","acceptedAnswer":{"@type":"Answer","text":"Ne. Mūsų sąmatoje – sąramos, ryšiai, armavimas, hidroizoliacija, šiltinimas ir kiekvieno darbo kaina."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pradžia","item":"https://theestimator.eu/lt/"},{"@type":"ListItem","position":2,"name":"Skaičiuoklės","item":"https://theestimator.eu/lt/tools/"},{"@type":"ListItem","position":3,"name":"Plytų ir blokelių skaičiuoklė","item":"https://theestimator.eu/lt/tools/brick-block-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<nav>
+  <a href="/lt/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/lt/">Grįžti į svetainę</a><a href="/lt/tools/">Skaičiuoklės</a><a href="/lt/#uzsakyti">Užsakyti sąmatą</a></div>
+  <div class="lang"><a href="/tools/brick-block-calculator/" hreflang="en">EN</a><a href="/lt/tools/brick-block-calculator/" hreflang="lt" aria-current="page">LT</a><a href="/ru/tools/brick-block-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/lt/">Pradžia</a> › <a href="/lt/tools/">Skaičiuoklės</a></p>
+  <h1>Plytų ir blokelių skaičiuoklė</h1>
+  <p class="lead">Kiek plytų ar blokelių reikia sienai ir kiek skiedinio. Pasirinkite dažną dydį arba įveskite savo, siūlę ir angas.</p>
+  <div class="tool" data-calc="brick">
+    <form class="tool-in" onsubmit="return false">
+      <label>Plyta ar blokelis<select id="preset"><option value="250|65|120|10">Plyta 250 × 120 × 65 mm</option><option value="250|88|120|10">Plyta 250 × 120 × 88 mm (pusantros)</option><option value="600|200|300|3">Dujų silikato blokelis 600 × 200 × 300 mm, plona siūlė</option><option value="500|200|200|10">Betoninis blokelis 500 × 200 × 200 mm</option><option value="215|65|102.5|10">Plyta 215 × 102,5 × 65 mm</option></select></label>
+      <label>Sienos ilgis <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="6" data-dim="len"></label>
+      <label>Sienos aukštis <span data-u="len"></span><input id="H" inputmode="decimal" autocomplete="off" value="2,5" data-dim="len"></label>
+      <label>Atimti angas (langai, durys) <span data-u="area"></span><input id="open" inputmode="decimal" autocomplete="off" value="2" data-dim="area"></label>
+      <label>Ilgis, mm<input id="ul" inputmode="decimal" autocomplete="off" value="250"></label>
+      <label>Aukštis, mm<input id="uh" inputmode="decimal" autocomplete="off" value="65"></label>
+      <label>Plotis (sienos storis), mm<input id="uw" inputmode="decimal" autocomplete="off" value="120"></label>
+      <label>Siūlė, mm<input id="joint" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Atsarga, % <small>(dūžiai ir pjūviai)</small><input id="waste" inputmode="decimal" autocomplete="off" value="5"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Rezultatas</h2>
+      <div class="res-row"><span>Sienos plotas</span><b><output id="o_area">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Vienetų plote</span><b><output id="o_perm2">0</output> <span data-u="per"></span></b></div>
+      <div class="res-row"><span>Vienetų su atsarga</span><b><output id="o_units">0</output></b></div>
+      <div class="res-row"><span>Skiedinio, apytiksliai</span><b><output id="o_mortar">0</output> <span data-u="cuft"></span></b></div>
+      <p class="note">Viskas skaičiuojama jūsų naršyklėje – įvesti duomenys niekur nesiunčiami.</p>
+    </div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Reikia viso darbo sąmatos?</h2>
+  <p class="lead">Atsiųskite brėžinius ir nuotraukas – suskaičiuosime kiekvieną m², darbą ir medžiagą ir atsiųsime visą sąmatą Excel ir PDF formatu jūsų įmonės vardu. Per 1 darbo dieną, nuo 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/lt/#uzsakyti">Užsakyti sąmatą</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Kaip skaičiuojama</h2>
+    <ul class="list"><li><b>Plotas</b> = ilgis × aukštis − angos.</li><li><b>Vienetų m²</b> = 1 ÷ ((ilgis + siūlė) × (aukštis + siūlė)). Plyta 250 × 65 mm su 10 mm siūle – apie 51 vnt. m².</li><li><b>Vienetai</b> = plotas × vienetų m² × (1 + atsargos %), apvalinama į didesnę pusę.</li><li><b>Skiedinys</b> = sienos tūris − vienetų tūris. Pridėkite 10–15 % nubyrėjimams. Plonos siūlės blokeliams – klijai, tikrinkite jų sunaudojimą.</li></ul>
+    <h2 style="margin-top:32px">Kitos skaičiuoklės</h2>
+    <ul class="list"><li><a href="/lt/tools/tile-calculator/">Plytelių skaičiuoklė</a></li><li><a href="/lt/tools/drywall-calculator/">Gipso kartono skaičiuoklė</a></li><li><a href="/lt/tools/paint-calculator/">Dažų skaičiuoklė</a></li><li><a href="/lt/tools/plaster-calculator/">Glaisto ir tinko skaičiuoklė</a></li><li><a href="/lt/tools/concrete-calculator/">Betono skaičiuoklė</a></li><li><a href="/lt/tools/flooring-calculator/">Grindų skaičiuoklė</a></li><li><a href="/lt/tools/wallpaper-calculator/">Tapetų skaičiuoklė</a></li></ul>
+  </div>
+  <div>
+    <h2>DUK</h2>
+    <details><summary>Kiek plytų viename kvadratiniame metre?</summary><p>Apie 51 plyta 250 × 65 mm, kai siena pusės plytos storio ir siūlė 10 mm. Vienos plytos (250 mm) storio sienai – dvigubai.</p></details>
+    <details><summary>Kiek atsargos pridėti?</summary><p>Apie 5 % plytoms ir blokeliams, daugiau – apdailos plytoms su daug pjūvių ar naudotoms plytoms.</p></details>
+    <details><summary>Ar įskaičiuotos sąramos ir ryšiai?</summary><p>Ne. Mūsų sąmatoje – sąramos, ryšiai, armavimas, hidroizoliacija, šiltinimas ir kiekvieno darbo kaina.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Paslaugą teikia MB Tomeris, įmonės kodas 304221999, Marių g. 16-209a, 52250 Kaunas</span>
+  <span>Kontaktai: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/lt/privacy/">Privatumo politika</a> · <a href="/lt/terms/">Paslaugos sąlygos</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=2"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
