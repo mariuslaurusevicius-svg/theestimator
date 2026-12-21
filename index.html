@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Estimator","url":"https://theestimator.eu/","image":"https://theestimator.eu/img/og.png","email":"theestimator.eu@gmail.com","description":"Construction and renovation estimates for builders and contractors: quantities from drawings, work and materials.","priceRange":"€49–€149+","address":{"@type":"PostalAddress","streetAddress":"Marių g. 16-209a","postalCode":"52250","addressLocality":"Kaunas","addressCountry":"LT"},"makesOffer":[{"@type":"Offer","name":"Room estimate","price":"49","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 70 m²)","price":"79","priceCurrency":"EUR"},{"@type":"Offer","name":"Apartment estimate (up to 100 m²)","price":"99","priceCurrency":"EUR"},{"@type":"Offer","name":"Check of your own estimate","price":"49","priceCurrency":"EUR"}]}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 <script>
 // Pirmas apsilankymas: lietuviška ar rusiška naršyklė – į savo kalbą (pasirinkta kalba įsimenama).
 try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase().slice(0,2),H={lt:{trades:'darbai',prices:'kainos',sample:'pavyzdys',faq:'duk',order:'uzsakyti'},ru:{trades:'raboty',prices:'ceny',sample:'primer',faq:'voprosy',order:'zakaz'}}[n];if(!s&&H&&!location.search.includes('lang=en')){const a=location.hash.slice(1);location.replace('/'+n+'/'+location.search+(a?'#'+(H[a]||a):''))}}catch(e){}
@@ -35,13 +35,13 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
 <body>
 <nav>
   <b>The Estimator</b>
-  <div><a href="#trades">What we price</a><a href="#prices">Prices</a><a href="#sample">Sample</a><a href="#faq">FAQ</a><a href="#order">Order</a></div>
+  <div><a href="#trades">What we price</a><a href="#prices">Prices</a><a href="#sample">Sample</a><a href="#faq">FAQ</a><a href="#order">Order</a><a href="/tools/">Calculators</a></div>
   <div class="lang"><a href="/" hreflang="en" aria-current="page">EN</a><a href="/lt/" hreflang="lt">LT</a><a href="/ru/" hreflang="ru">RU</a></div>
 </nav>
 
 <header class="band"><div class="wrap hero">
   <div>
-    <h1>Price the job right – don't lose money on it</h1>
+    <h1>Construction and renovation estimates – price the job right</h1>
     <p class="lead">For builders and contractors – from foundations and masonry to roofs, finishes and external works. Wrong quantities and forgotten work come out of your pocket. Send us the client's drawings and photos – we calculate every m², every work item and every material, so your price covers the whole job. You send the estimate to your client in your company's name. Wherever your job is – the EU, the UK, the USA or Australia – you get an estimate at local prices.</p>
     <div class="cta"><a class="btn pri" href="#order">Order an estimate</a><a class="btn" href="#prices">Prices from €49</a></div>
     <ul class="facts"><li>25+ years in construction</li><li>Within 1 business day</li><li>Your rates or market rates</li><li>In your company's name</li><li>Anywhere in the world</li></ul>
@@ -200,6 +200,12 @@ try{const s=localStorage.getItem('lang'),n=(navigator.language||'').toLowerCase(
   <details><summary>Can you use my own rates?</summary><p>Yes – per m², per hour or per item, however you charge. Send your price list once and we'll use it for every estimate. Without one we use current market rates for the client's city and mark them as such.</p></details>
   <details><summary>Are photos and a drawing really enough?</summary><p>For quantities, yes: wall, floor and ceiling areas and perimeters are calculated from the dimensions. We see the condition in the photos. Anything photos can't show is flagged as a risk with a contingency line.</p></details>
   <details><summary>How do I pay?</summary><p>By card, Apple Pay or Google Pay through a secure payment link, or by bank transfer against a prepayment invoice. We send both once we've confirmed we can do the job. We are not VAT-registered, so no VAT is added – the price you see is the price you pay.</p></details>
+</div></section>
+
+<section class="band alt" id="tools"><div class="wrap">
+  <h2>Free calculators</h2>
+  <p class="lead" style="max-width:62ch">Quick quantities for a single job – tiles, paint, drywall, plaster. For the whole job, order an estimate.</p>
+  <div class="trades"><div><h3><a href="/tools/tile-calculator/">Tile calculator</a></h3><p>Tiles, boxes, adhesive and grout</p></div><div><h3><a href="/tools/drywall-calculator/">Drywall calculator</a></h3><p>Boards, screws, studs and tape</p></div><div><h3><a href="/tools/paint-calculator/">Paint calculator</a></h3><p>Litres for walls and ceiling</p></div><div><h3><a href="/tools/plaster-calculator/">Plaster and skim coat calculator</a></h3><p>Kilograms and bags</p></div></div>
 </div></section>
 
 <section class="band" id="order"><div class="wrap">
