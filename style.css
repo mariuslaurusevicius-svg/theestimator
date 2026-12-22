@@ -124,3 +124,13 @@ input[type=file]{padding:11px 12px}
 .tool-cta .lead{max-width:62ch}
 @media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.tool-out{position:static}}
 @media(max-width:600px){.tool-in{align-items:end;gap:10px}.tool-in label{font-size:13px}.tool-in label:has(select){grid-column:1/-1}}
+.guide-link{margin:18px 0 0;font-weight:600}
+.guide-top{margin-top:28px}.guide-top h2,.guide-top+h2{font-size:24px}
+.layers{list-style:none;margin:0 0 10px;padding:0;counter-reset:l;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.layers li{counter-increment:l;display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);border-left:10px solid var(--mute);background:var(--paper);font-weight:500}
+.layers li::before{content:counter(l);font-family:Archivo,Inter,sans-serif;font-weight:800;color:var(--red)}
+.layers li:last-child{border-bottom:0;border-left-color:var(--red)}.layers li:nth-child(even):not(:last-child){border-left-color:var(--line)}
+.gsteps{list-style:none;margin:0;padding:0;counter-reset:g;max-width:820px}
+.gsteps li{counter-increment:g;position:relative;padding:0 0 22px 58px}
+.gsteps li::before{content:counter(g);position:absolute;left:0;top:-4px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--red)}
+.gsteps p{margin:0}.gsteps li:last-child{padding-bottom:0}
