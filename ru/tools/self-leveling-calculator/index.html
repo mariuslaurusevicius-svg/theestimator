@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор наливного пола: расход смеси, кг и мешки</title>
+<meta name="description" content="Бесплатный калькулятор наливного пола (самовыравнивающейся смеси): сколько килограммов и мешков нужно на площадь и среднюю толщину слоя.">
+<link rel="canonical" href="https://theestimator.eu/ru/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/self-leveling-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/ru/tools/self-leveling-calculator/">
+<meta property="og:title" content="Калькулятор наливного пола: расход смеси, кг и мешки">
+<meta property="og:description" content="Бесплатный калькулятор наливного пола (самовыравнивающейся смеси): сколько килограммов и мешков нужно на площадь и среднюю толщину слоя.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Калькулятор наливного пола","url":"https://theestimator.eu/ru/tools/self-leveling-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какой толщины может быть слой?","acceptedAnswer":{"@type":"Answer","text":"Большинство смесей рассчитаны на 3–10 мм, некоторые — до 30–50 мм. Допустимая толщина указана на мешке."}},{"@type":"Question","name":"Зачем нужен запасной мешок?","acceptedAnswer":{"@type":"Answer","text":"Остановиться посреди заливки нельзя. Если пол окажется ниже, чем вы измерили, недостающий мешок — это заметный шов."}},{"@type":"Question","name":"Учтён ли грунт?","acceptedAnswer":{"@type":"Answer","text":"Нет. Грунт считайте отдельно по его упаковке. Впитывающий бетон часто грунтуют дважды."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://theestimator.eu/ru/"},{"@type":"ListItem","position":2,"name":"Калькуляторы","item":"https://theestimator.eu/ru/tools/"},{"@type":"ListItem","position":3,"name":"Калькулятор наливного пола","item":"https://theestimator.eu/ru/tools/self-leveling-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/ru/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/ru/">Вернуться на сайт</a><a href="/ru/tools/">Калькуляторы</a><a href="/ru/guides/">Инструкции</a><a href="/ru/contractors/">Подрядчикам</a><a href="/ru/#zakaz">Заказать смету</a></div>
+  <div class="lang"><a href="/tools/self-leveling-calculator/" hreflang="en">EN</a><a href="/lt/tools/self-leveling-calculator/" hreflang="lt">LT</a><a href="/ru/tools/self-leveling-calculator/" hreflang="ru" aria-current="page">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/ru/">Главная</a> › <a href="/ru/tools/">Калькуляторы</a></p>
+  <h1>Калькулятор наливного пола</h1>
+  <p class="lead">Сколько мешков смеси нужно, чтобы выровнять пол. Введите площадь, среднюю толщину и расход с мешка.</p>
+  <div class="tool" data-calc="level">
+    <form class="tool-in" onsubmit="return false">
+      <label>Площадь пола <span data-u="area"></span><input id="A" inputmode="decimal" autocomplete="off" value="12" data-dim="area"></label>
+      <label>Средняя толщина, мм<input id="thick" inputmode="decimal" autocomplete="off" value="5"></label>
+      <label>Расход, кг/м² на 1 мм <small>(см. мешок, обычно 1,5–1,8)</small><input id="cons" inputmode="decimal" autocomplete="off" value="1,6"></label>
+      <label>Запас, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Размер мешка<select id="bag"><option value="25">25 кг</option><option value="20">20 кг</option><option value="30">30 кг</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Результат</h2>
+      <div class="res-row"><span>Нужно смеси</span><b><output id="o_kg">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row"><span>Мешков</span><b><output id="o_bags">0</output></b></div>
+      <p class="note">Всё считается в вашем браузере — введённые данные никуда не отправляются.</p>
+    </div>
+  </div>
+  <p class="guide-link"><a href="/ru/guides/how-to-level-a-floor/">Инструкция: Наливной пол: как выровнять пол шаг за шагом</a></p>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Нужна смета на всю работу?</h2>
+  <p class="lead">Пришлите чертежи и фото — посчитаем каждый м², работу и материал и пришлём полную смету в Excel и PDF от имени вашей компании. За 1 рабочий день, от 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/ru/#zakaz">Заказать смету</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Как считается</h2>
+    <ul class="list"><li><b>Смесь, кг</b> = площадь × средняя толщина (мм) × расход на 1 мм × (1 + запас %).</li><li><b>Мешки</b> = кг ÷ размер мешка, с округлением вверх.</li><li><b>Средняя толщина</b>: измерьте глубину в 6–10 точках, сложите и разделите на число точек. Прибавьте минимальный слой в самой высокой точке, обычно 3 мм.</li></ul>
+    <h2 style="margin-top:32px">Другие калькуляторы</h2>
+    <ul class="list"><li><a href="/ru/tools/tile-calculator/">Калькулятор плитки</a></li><li><a href="/ru/tools/drywall-calculator/">Калькулятор гипсокартона</a></li><li><a href="/ru/tools/paint-calculator/">Калькулятор краски</a></li><li><a href="/ru/tools/plaster-calculator/">Калькулятор штукатурки и шпаклёвки</a></li><li><a href="/ru/tools/concrete-calculator/">Калькулятор бетона</a></li><li><a href="/ru/tools/flooring-calculator/">Калькулятор пола</a></li><li><a href="/ru/tools/brick-block-calculator/">Калькулятор кирпича и блоков</a></li><li><a href="/ru/tools/wallpaper-calculator/">Калькулятор обоев</a></li><li><a href="/ru/tools/waterproofing-calculator/">Калькулятор гидроизоляции ванной</a></li></ul>
+  </div>
+  <div>
+    <h2>Вопросы</h2>
+    <details><summary>Какой толщины может быть слой?</summary><p>Большинство смесей рассчитаны на 3–10 мм, некоторые — до 30–50 мм. Допустимая толщина указана на мешке.</p></details>
+    <details><summary>Зачем нужен запасной мешок?</summary><p>Остановиться посреди заливки нельзя. Если пол окажется ниже, чем вы измерили, недостающий мешок — это заметный шов.</p></details>
+    <details><summary>Учтён ли грунт?</summary><p>Нет. Грунт считайте отдельно по его упаковке. Впитывающий бетон часто грунтуют дважды.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Услугу оказывает MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва</span>
+  <span>Контакты: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия услуги</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

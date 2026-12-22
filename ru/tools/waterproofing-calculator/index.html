@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор гидроизоляции ванной: мастика и лента</title>
+<meta name="description" content="Бесплатный калькулятор гидроизоляции ванной и душа: площадь нанесения, количество мастики в килограммах на все слои и длина гидроизоляционной ленты.">
+<link rel="canonical" href="https://theestimator.eu/ru/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/waterproofing-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/ru/tools/waterproofing-calculator/">
+<meta property="og:title" content="Калькулятор гидроизоляции ванной: мастика и лента">
+<meta property="og:description" content="Бесплатный калькулятор гидроизоляции ванной и душа: площадь нанесения, количество мастики в килограммах на все слои и длина гидроизоляционной ленты.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Калькулятор гидроизоляции ванной","url":"https://theestimator.eu/ru/tools/waterproofing-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько мастики нужно на 1 м²?","acceptedAnswer":{"@type":"Answer","text":"Готовой жидкой мастики — около 1–1,5 кг/м² на два слоя, цементной — около 3 кг/м² или больше. Точную цифру смотрите на упаковке."}},{"@type":"Question","name":"Обрабатывать ли весь пол ванной?","acceptedAnswer":{"@type":"Answer","text":"Да, так надёжнее всего. Вода из душа, стиральной машины или лопнувшего шланга растекается по всему полу."}},{"@type":"Question","name":"Учтены ли грунт и манжеты?","acceptedAnswer":{"@type":"Answer","text":"Нет. Грунт считайте по его упаковке, а манжет нужно по одной на каждую трубу и трап."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://theestimator.eu/ru/"},{"@type":"ListItem","position":2,"name":"Калькуляторы","item":"https://theestimator.eu/ru/tools/"},{"@type":"ListItem","position":3,"name":"Калькулятор гидроизоляции ванной","item":"https://theestimator.eu/ru/tools/waterproofing-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/ru/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/ru/">Вернуться на сайт</a><a href="/ru/tools/">Калькуляторы</a><a href="/ru/guides/">Инструкции</a><a href="/ru/contractors/">Подрядчикам</a><a href="/ru/#zakaz">Заказать смету</a></div>
+  <div class="lang"><a href="/tools/waterproofing-calculator/" hreflang="en">EN</a><a href="/lt/tools/waterproofing-calculator/" hreflang="lt">LT</a><a href="/ru/tools/waterproofing-calculator/" hreflang="ru" aria-current="page">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/ru/">Главная</a> › <a href="/ru/tools/">Калькуляторы</a></p>
+  <h1>Калькулятор гидроизоляции ванной</h1>
+  <p class="lead">Сколько мастики и ленты нужно на пол ванной и стены душа. Гидроизоляция пола заводится на все стены.</p>
+  <div class="tool" data-calc="waterproof">
+    <form class="tool-in" onsubmit="return false">
+      <label>Длина ванной комнаты <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="2,5" data-dim="len"></label>
+      <label>Ширина ванной комнаты <span data-u="len"></span><input id="W" inputmode="decimal" autocomplete="off" value="2" data-dim="len"></label>
+      <label>Заход на стены <span data-u="size"></span><input id="up" inputmode="decimal" autocomplete="off" value="10" data-dim="size"></label>
+      <label>Общая длина стен душа <span data-u="len"></span> <small>(например, 0,9 + 0,9 м)</small><input id="SW" inputmode="decimal" autocomplete="off" value="1,8" data-dim="len"></label>
+      <label>Высота стен душа <span data-u="len"></span><input id="SH" inputmode="decimal" autocomplete="off" value="2" data-dim="len"></label>
+      <label>Вертикальных углов в душе<input id="SC" inputmode="decimal" autocomplete="off" value="1"></label>
+      <label>Расход мастики, кг/м² на все слои <small>(см. упаковку)</small><input id="cons" inputmode="decimal" autocomplete="off" value="1,5"></label>
+      <label>Запас, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Результат</h2>
+      <div class="res-row"><span>Площадь гидроизоляции</span><b><output id="o_area">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Мастика на все слои</span><b><output id="o_kg">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row"><span>Гидроизоляционная лента</span><b><output id="o_tape">0</output> <span data-u="tape"></span></b></div>
+      <p class="note">Всё считается в вашем браузере — введённые данные никуда не отправляются.</p>
+    </div>
+  </div>
+  <p class="guide-link"><a href="/ru/guides/how-to-waterproof-a-shower/">Инструкция: Гидроизоляция ванной шаг за шагом</a></p>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Нужна смета на всю работу?</h2>
+  <p class="lead">Пришлите чертежи и фото — посчитаем каждый м², работу и материал и пришлём полную смету в Excel и PDF от имени вашей компании. За 1 рабочий день, от 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/ru/#zakaz">Заказать смету</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Как считается</h2>
+    <ul class="list"><li><b>Площадь</b> = пол + заход на стены по периметру + стены душа (заход дважды не считается).</li><li><b>Мастика</b> = площадь × расход на все слои × (1 + запас %).</li><li><b>Лента</b> = периметр помещения + вертикальные углы душа × высота, с запасом. Манжеты для труб и трапа считаются поштучно.</li></ul>
+    <h2 style="margin-top:32px">Другие калькуляторы</h2>
+    <ul class="list"><li><a href="/ru/tools/tile-calculator/">Калькулятор плитки</a></li><li><a href="/ru/tools/drywall-calculator/">Калькулятор гипсокартона</a></li><li><a href="/ru/tools/paint-calculator/">Калькулятор краски</a></li><li><a href="/ru/tools/plaster-calculator/">Калькулятор штукатурки и шпаклёвки</a></li><li><a href="/ru/tools/concrete-calculator/">Калькулятор бетона</a></li><li><a href="/ru/tools/flooring-calculator/">Калькулятор пола</a></li><li><a href="/ru/tools/brick-block-calculator/">Калькулятор кирпича и блоков</a></li><li><a href="/ru/tools/wallpaper-calculator/">Калькулятор обоев</a></li><li><a href="/ru/tools/self-leveling-calculator/">Калькулятор наливного пола</a></li></ul>
+  </div>
+  <div>
+    <h2>Вопросы</h2>
+    <details><summary>Сколько мастики нужно на 1 м²?</summary><p>Готовой жидкой мастики — около 1–1,5 кг/м² на два слоя, цементной — около 3 кг/м² или больше. Точную цифру смотрите на упаковке.</p></details>
+    <details><summary>Обрабатывать ли весь пол ванной?</summary><p>Да, так надёжнее всего. Вода из душа, стиральной машины или лопнувшего шланга растекается по всему полу.</p></details>
+    <details><summary>Учтены ли грунт и манжеты?</summary><p>Нет. Грунт считайте по его упаковке, а манжет нужно по одной на каждую трубу и трап.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Услугу оказывает MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва</span>
+  <span>Контакты: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия услуги</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
