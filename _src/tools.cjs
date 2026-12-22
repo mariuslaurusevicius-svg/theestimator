@@ -220,8 +220,9 @@ const GUIDES = { en: require('./guides-en.cjs'), lt: require('./guides-lt.cjs'),
 const GUIDES2 = require('./guides2.cjs');
 LANGS.forEach(l => Object.assign(GUIDES[l], GUIDES2[l]));
 const BIZ = { en: require('./biz-en.cjs'), lt: require('./biz-lt.cjs'), ru: require('./biz-ru.cjs') };
-const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff' };
-const BORDER = ['template', 'estimate', 'markup', 'hourly', 'takeoff'];
+const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices' };
+const RATES = require('./rates.cjs');
+const BORDER = ['template', 'prices', 'estimate', 'markup', 'hourly', 'takeoff'];
 const FILES = { en: 'construction-estimate-template.xlsx', lt: 'samatos-pavyzdys.xlsx', ru: 'obrazec-smety.xlsx' };
 const GSLUG = { tile: 'how-to-tile', drywall: 'how-to-install-drywall', paint: 'how-to-paint-a-room', plaster: 'how-to-skim-coat-a-wall', concrete: 'how-to-pour-a-concrete-slab', floor: 'how-to-install-laminate-flooring', brick: 'how-to-lay-bricks-and-blocks', wallpaper: 'how-to-hang-wallpaper', level: 'how-to-level-a-floor', waterproof: 'how-to-waterproof-a-shower', render: 'how-to-plaster-a-wall', strip: 'how-to-remove-wallpaper' };
 const G = require('./guides-common.cjs');
@@ -262,7 +263,7 @@ ${alt}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/style.css?v=14">
 </head>
 <body>`;
 }
@@ -510,7 +511,7 @@ function bizPage(key, l) {
     crumbs(l, [[c.home, pre(l) + '/'], [b.nav, pre(l) + '/contractors/'], [d.h1, pre(l) + urlPath]])
   ] };
   const file = `<div class="cta"><a class="btn pri" href="/files/${FILES[l]}" download>${b.dl}</a></div><p class="note" style="margin-top:12px">${b.dlNote}</p>`;
-  const fill = h => h.replace('{CALC}', () => widget(key, l)).replace('{TABLE}', () => bizTable(l)).replace('{FILE}', () => file);
+  const fill = h => RATES.fill(h, l).replace('{CALC}', () => widget(key, l)).replace('{TABLE}', () => bizTable(l)).replace('{FILE}', () => file);
   const pic = photo('b-' + key, d.alt, b.ai);
   // Skaičiuoklėse – pirma skaičiuoklė, nuotrauka po ja; kituose – nuotrauka viršuje.
   const first = isCalc ? fill(d.secs[0][1]) + pic : (key === 'template' ? file : '') + pic;
