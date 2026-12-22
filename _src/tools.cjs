@@ -17,7 +17,7 @@ const COMMON = {
     result: 'Result', how: 'How it is calculated', faq: 'FAQ', other: 'Other calculators', privacy: 'Privacy policy', terms: 'Terms of service',
     local: 'Everything is calculated in your browser – nothing you enter is sent anywhere.',
     ctaH: 'Need the whole job priced?', ctaP: 'Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company\'s name. Within 1 business day, from €49.',
-    seller: 'Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania', contact: 'Contact:',
+    seller: 'Service provided by MB Tomeris, company code 304221999, VAT code LT100021289416, Marių g. 16-209a, 52250 Kaunas, Lithuania', contact: 'Contact:',
     idxTitle: 'Free construction calculators – tiles, paint, drywall, plaster', idxDesc: 'Free building material calculators: tiles and grout, paint, drywall boards and studs, plaster and skim coat. Metric and imperial units, results instantly.',
     idxH1: 'Free construction material calculators', idxLead: 'Quick quantities for the most common finishing jobs. For a full job – every work item and material from the drawings – order an estimate.'
   },
@@ -26,7 +26,7 @@ const COMMON = {
     result: 'Rezultatas', how: 'Kaip skaičiuojama', faq: 'DUK', other: 'Kitos skaičiuoklės', privacy: 'Privatumo politika', terms: 'Paslaugos sąlygos',
     local: 'Viskas skaičiuojama jūsų naršyklėje – įvesti duomenys niekur nesiunčiami.',
     ctaH: 'Reikia viso darbo sąmatos?', ctaP: 'Atsiųskite brėžinius ir nuotraukas – suskaičiuosime kiekvieną m², darbą ir medžiagą ir atsiųsime visą sąmatą Excel ir PDF formatu jūsų įmonės vardu. Per 1 darbo dieną, nuo 49 €.',
-    seller: 'Paslaugą teikia MB Tomeris, įmonės kodas 304221999, Marių g. 16-209a, 52250 Kaunas', contact: 'Kontaktai:',
+    seller: 'Paslaugą teikia MB Tomeris, įmonės kodas 304221999, PVM kodas LT100021289416, Marių g. 16-209a, 52250 Kaunas', contact: 'Kontaktai:',
     idxTitle: 'Statybinių medžiagų skaičiuoklės – plytelės, dažai, gipsas, glaistas', idxDesc: 'Nemokamos statybinių medžiagų skaičiuoklės: plytelės ir klijai, dažai, gipso kartono plokštės ir profiliai, tinkas ir glaistas. Rezultatas iškart.',
     idxH1: 'Nemokamos statybinių medžiagų skaičiuoklės', idxLead: 'Greiti kiekiai dažniausiems apdailos darbams. Visam darbui – kiekvienam darbui ir medžiagai pagal brėžinius – užsakykite sąmatą.'
   },
@@ -35,7 +35,7 @@ const COMMON = {
     result: 'Результат', how: 'Как считается', faq: 'Вопросы', other: 'Другие калькуляторы', privacy: 'Политика конфиденциальности', terms: 'Условия услуги',
     local: 'Всё считается в вашем браузере — введённые данные никуда не отправляются.',
     ctaH: 'Нужна смета на всю работу?', ctaP: 'Пришлите чертежи и фото — посчитаем каждый м², работу и материал и пришлём полную смету в Excel и PDF от имени вашей компании. За 1 рабочий день, от 49 €.',
-    seller: 'Услугу оказывает MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва', contact: 'Контакты:',
+    seller: 'Услугу оказывает MB Tomeris, код предприятия 304221999, код НДС LT100021289416, Marių g. 16-209a, 52250 Kaunas, Литва', contact: 'Контакты:',
     idxTitle: 'Строительные калькуляторы — плитка, краска, гипсокартон, штукатурка', idxDesc: 'Бесплатные калькуляторы строительных материалов: плитка и затирка, краска, гипсокартон и профили, штукатурка и шпаклёвка. Результат сразу.',
     idxH1: 'Бесплатные калькуляторы строительных материалов', idxLead: 'Быстрый расчёт для самых частых отделочных работ. Для всей работы — каждой работы и материала по чертежам — закажите смету.'
   }
