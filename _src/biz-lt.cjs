@@ -3,7 +3,7 @@ module.exports = {
   common: {
     nav: 'Rangovams', idxTitle: 'Rangovams: sąmatos šablonas, antkainis, valandos kaina', idxDesc: 'Nemokami įrankiai statybos ir remonto rangovams: sąmatos pavyzdys Excel, antkainio ir maržos skaičiuoklė, darbo valandos kaina, kiekių skaičiavimas iš brėžinių.',
     idxH1: 'Įrankiai rangovams', idxLead: 'Kaip suskaičiuoti darbą, kad kaina būtų konkurencinga, o jums liktų uždarbio. Šablonas, skaičiuoklės ir trumpi paaiškinimai.',
-    homeH: 'Rangovams', homeP: 'Sąmatos šablonas, antkainis, valandos kaina ir kiekiai iš brėžinių.', more: 'Kiti puslapiai rangovams', ai: 'DI sukurtas vaizdas',
+    homeH: 'Rangovams', homeP: 'Darbų kainos, sąmatos šablonas, antkainis, valandos kaina ir kiekiai iš brėžinių.', more: 'Kiti puslapiai rangovams', ai: 'DI sukurtas vaizdas',
     dl: 'Atsisiųsti šabloną (Excel)', dlNote: 'Nemokamai, be registracijos. Veikia „Excel“, „Google Sheets“ ir „LibreOffice“.'
   },
   template: {
@@ -50,6 +50,24 @@ module.exports = {
     faq: [['Ar į valandos kainą įtraukti medžiagas?', 'Ne. Medžiagas rašykite atskiromis eilutėmis. Kitaip sunku palyginti darbus ir paaiškinti klientui, už ką jis moka.'],
       ['Ką daryti, jei konkurentas dirba pigiau?', 'Pasižiūrėkite, ar jis įskaičiavo paruošimą, šiukšles, garantiją ir mokesčius. Dažnai pigesnis pasiūlymas tiesiog trumpesnis. Aiškus sąrašas, kas įtraukta, padeda labiau nei nuolaida.'],
       ['Kaip dažnai perskaičiuoti?', 'Bent kartą per metus ir kaskart, kai keičiasi atlyginimai, mokesčiai, kuro kaina ar darbuotojų skaičius.']]
+  },
+  prices: {
+    title: 'Statybos darbų kainos 2026: apdailos įkainiai už m²', card: 'Plytelės, tinkas, dažymas, grindys – įkainiai su šaltiniais',
+    desc: 'Statybos ir apdailos darbų kainos Lietuvoje 2026 m.: plytelių klijavimas, tinkavimas, glaistymas, dažymas, grindys, elektra ir santechnika. Su šaltiniais.',
+    h1: 'Statybos ir apdailos darbų kainos', alt: 'Rangovas vonios kambaryje aptaria darbų kainas su buto savininku',
+    lead: 'Kiek Lietuvoje kainuoja apdailos darbai, kai dirbama tvarkingai, o ne pigiausiai. Kainos tik už darbą, be medžiagų. Tikrinta 2026 m. gruodį.',
+    secs: [
+      ['Darbų kainų lentelė', '{RATES_LT}'],
+      ['Kaip skaityti šias kainas', '<ul class="list"><li><b>Tai viršutinė rinkos dalis.</b> Žemiausių skelbimų įkainių neėmėme. <a href="https://vidausapdailavilnius.lt/" rel="nofollow noopener" target="_blank">19 Vilniaus kainų šaltinių palyginime</a> plytelių klijavimo mediana – 25 €/m², tinkavimo – 10,5 €/m², laminato klojimo – 9 €/m².</li><li><b>PVM.</b> Dauguma kainoraščių nenurodo, ar kaina su PVM. Prieš lygindami pasiūlymus to paklauskite.</li><li><b>Dalis kainų – „nuo“.</b> Mažas plotas, kreivos sienos ar daug kampų kainą padidina.</li><li><b>Medžiagos neįskaičiuotos.</b> Klijai, gruntas, glaistas ir profiliai skaičiuojami atskirai.</li></ul>'],
+      ['Kiek kainuoja visas butas ar vonia', '<p>Vilniaus įmonė <a href="https://vidausapdailavilnius.lt/" rel="nofollow noopener" target="_blank">„Vidaus Apdaila Vilnius“</a> nurodo tokias 2026 m. orientacines sumas:</p><ul class="list"><li>naujo buto įrengimas nuo dalinės apdailos – darbas nuo 180 €/m², su medžiagomis iki raktų dažniausiai 300–600 €/m²;</li><li>3–5 m² vonios remontas su medžiagomis – 3 000–6 000 €;</li><li>5–8 m² vonios – 6 000–10 000 €.</li></ul><p>Brangesniuose projektuose, su naujomis inžinerinėmis sistemomis ir baldų montavimu, <a href="https://apdaila.lt/naudinga/buto-remonto-ir-apdailos-kainos-2026/" rel="nofollow noopener" target="_blank">„Apdaila.lt“</a> rašo apie 700–2 000 €/m².</p>'],
+      ['Kodėl to paties darbo kaina skiriasi', '<ul class="list"><li>Pagrindas: kreivą sieną pirma reikia išlyginti, ir tai atskiras darbas.</li><li>Kiekis: 5 m² vonia už kvadratą kainuoja brangiau negu 60 m² grindys.</li><li>Formatas ir raštas: didelės plytelės, eglutė ir 45° kampai užima daugiau laiko.</li><li>Priėjimas: aukštas be lifto, parkavimas centre, darbas gyvenamame bute.</li><li>Kas įeina: uždengimas, šiukšlių išvežimas, garantija, sąskaita.</li></ul>'],
+      ['Pavyzdys: vonios sienų plytelės', '<p>20 m² sienų, 30–80 cm plytelės, šešios skylės vamzdžiams (po 5 €), du 45° kampai po 2,5 m:</p><ul class="list"><li>hidroizoliacija 6 m² × 10 € = 60 €;</li><li>plytelių klijavimas 20 m² × 40 € = 800 €;</li><li>kampai 5 m × 20 € = 100 €;</li><li>skylės 6 × 5 € = 30 €.</li></ul><p><b>Iš viso už darbą – 990 €</b>, dar be medžiagų ir sienų lyginimo. Savo objektui skaičiuokite <a href="/lt/contractors/estimate-template/">sąmatos šablone</a>.</p>'],
+      ['Jei esate rangovas', '<p>Svetima kaina netinka, jei ji nepadengia jūsų išlaidų. Pirma pasiskaičiuokite <a href="/lt/contractors/hourly-rate-calculator/">savo valandos kainą</a>, tada patikrinkite, kiek m² padarote per dieną, ir tik tada lyginkite su lentele.</p>']
+    ],
+    faq: [['Kiek kainuoja plytelių klijavimas už m²?', '2026 m. kainoraščiuose standartinių 30–80 cm plytelių klijavimas dažnai kainuoja apie 40 €/m² be medžiagų. Vilniaus kainų palyginime mediana mažesnė – 25 €/m². Didelio formato plytelės – 50–70 €/m².'],
+      ['Ar į kainą įeina medžiagos?', 'Ne. Lentelėje – tik darbas. Klijai, gruntas, glaistas, juostos ir silikonas skaičiuojami atskirai.'],
+      ['Ar kainos su PVM?', 'Dauguma šaltinių to nenurodo. Todėl prašykite pasiūlymo, kuriame atskirai parašyta suma be PVM ir su PVM.'],
+      ['Kodėl skelbimuose kainos perpus mažesnės?', 'Skelbime dažnai rašoma „nuo“ – paprasčiausiam darbui dideliame plote. Pasitikrinkite, ar įeina pagrindo paruošimas, uždengimas, šiukšlės, garantija ir sąskaita.']]
   },
   estimate: {
     title: 'Kaip sudaryti statybos darbų sąmatą: 8 žingsniai ir klaidos', card: 'Nuo apžiūros iki pasiūlymo klientui',

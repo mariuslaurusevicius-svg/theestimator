@@ -3,7 +3,7 @@ module.exports = {
   common: {
     nav: 'For contractors', idxTitle: 'Contractor Tools: Estimate Template, Markup, Hourly Rate', idxDesc: 'Free tools for construction and renovation contractors: Excel estimate template, markup and margin calculator, hourly rate calculator and quantity takeoff guide.',
     idxH1: 'Tools for contractors', idxLead: 'Price a job so that you win it and still make money. A template, two calculators and short, practical explanations.',
-    homeH: 'For contractors', homeP: 'Estimate template, markup, hourly rate and quantities from drawings.', more: 'More for contractors', ai: 'AI-generated image',
+    homeH: 'For contractors', homeP: 'Labor rates, estimate template, markup, hourly rate and quantities from drawings.', more: 'More for contractors', ai: 'AI-generated image',
     dl: 'Download the template (Excel)', dlNote: 'Free, no sign-up. Works in Excel, Google Sheets and LibreOffice.'
   },
   template: {
@@ -50,6 +50,24 @@ module.exports = {
     faq: [['What is labor burden?', 'Everything an employee costs you on top of the hourly wage: payroll taxes, workers\' compensation or other insurance, paid leave, benefits and training. Wage plus burden is your real labor cost.'],
       ['What if a competitor charges less?', 'Check whether preparation, waste, warranty and taxes are in their price. A cheaper offer is often just a shorter one. A clear list of what is included helps more than a discount.'],
       ['How often should I recalculate?', 'At least once a year, and whenever wages, taxes, fuel prices or the size of your team change.']]
+  },
+  prices: {
+    title: 'Construction Labor Rates 2026: US, UK and Lithuania', card: 'Tiling, drywall, painting and flooring rates by country',
+    desc: 'Construction labor rates for 2026: US prices per square foot, UK trade day rates and prices per m², and Lithuanian prices per m². Every figure has its source.',
+    h1: 'Construction labor rates by country', alt: 'Contractor discussing prices with a homeowner in a half-tiled bathroom',
+    lead: 'What tiling, drywall, painting and flooring labor costs in the US, the UK and Lithuania. Published rates, with sources, checked in December 2026.',
+    secs: [
+      ['US labor rates per square foot', '{RATES_US}<p>National ranges, mostly without materials. Expert Build Calc puts the Northeast 20–40% above average and the Southeast and Midwest 15–25% below. Published tile rates also differ between sources: <a href="https://www.taskrabbit.com/cost-guides/tiling-installation" rel="nofollow noopener" target="_blank">Taskrabbit</a> gives $5–$15 for standard work.</p>'],
+      ['UK trade day rates', '{RATES_UKD}<p>Averages published by Checkatrade, last updated in October 2026.</p>'],
+      ['UK prices per m²', '{RATES_UKM}<p>LVT and screed are labour only. The plastering sources do not say clearly whether materials are included, so ask. Tiling is usually quoted with adhesive and grout: <a href="https://www.mybuilder.com/tiling/price-guides/tiling-cost" rel="nofollow noopener" target="_blank">MyBuilder</a> gives an average of £80–£130 per m².</p>'],
+      ['Lithuanian prices', '{RATES_LT}<p>Labor only. We left out the cheapest adverts, so this is the upper part of the market: a <a href="https://vidausapdailavilnius.lt/" rel="nofollow noopener" target="_blank">comparison of 19 Vilnius price sources</a> has a median of €25 per m² for tiling. Most price lists do not say whether VAT is included.</p>'],
+      ['Why the same job costs more or less', '<ul class="list"><li>Substrate: an uneven wall or floor has to be levelled first, and that is separate work.</li><li>Quantity: a small bathroom costs more per unit of area than a large open floor.</li><li>Format and pattern: large tiles, herringbone and mitred edges take longer.</li><li>Access: upper floors without an elevator, city parking, working in an occupied home.</li><li>What is included: protection, waste removal, insurance, warranty.</li></ul>'],
+      ['How to use these rates', '<p>Use them to check a quote, not to set your own price. A published average does not know your van, insurance or travel time. Work out <a href="/contractors/hourly-rate-calculator/">your own hourly rate</a>, multiply it by the hours the job really takes and compare the result with the table. Then put the numbers into the <a href="/contractors/estimate-template/">estimate template</a>.</p>']
+    ],
+    faq: [['How much does tile installation labor cost per square foot?', 'HomeGuide puts US tile labor at $8–$20 per square foot in 2026, and Taskrabbit at $5–$15 for standard work. Large-format tile, patterns and showers are at the upper end.'],
+      ['What is a tiler’s day rate in the UK?', 'Checkatrade gives £250–£350 a day, or about £40 an hour, as of October 2026.'],
+      ['Do these rates include materials?', 'Mostly not. US interior painting is the price charged to the client, and UK plastering sources are not clear about materials. Always ask for labor and materials on separate lines.'],
+      ['Why do published rates differ so much?', 'Regions, job sizes and what is counted all differ. Some guides include prep and small materials, others only laying the finish. Compare written quotes for the same scope.']]
   },
   estimate: {
     title: 'How to Estimate a Construction Job: 8 Steps and Mistakes', card: 'From the site visit to the proposal',

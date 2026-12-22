@@ -649,6 +649,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/estimate-template/"/>
   </url>
   <url>
+    <loc>https://theestimator.eu/contractors/construction-labor-prices/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/construction-labor-prices/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/construction-labor-prices/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/construction-labor-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+  </url>
+  <url>
     <loc>https://theestimator.eu/contractors/how-to-estimate-a-construction-job/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/how-to-estimate-a-construction-job/"/>
