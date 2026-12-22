@@ -220,9 +220,9 @@ const GUIDES = { en: require('./guides-en.cjs'), lt: require('./guides-lt.cjs'),
 const GUIDES2 = require('./guides2.cjs');
 LANGS.forEach(l => Object.assign(GUIDES[l], GUIDES2[l]));
 const BIZ = { en: require('./biz-en.cjs'), lt: require('./biz-lt.cjs'), ru: require('./biz-ru.cjs') };
-const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices' };
+const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices', ireland: 'construction-costs-ireland', abroad: 'estimates-abroad' };
 const RATES = require('./rates.cjs');
-const BORDER = ['template', 'prices', 'estimate', 'markup', 'hourly', 'takeoff'];
+const BORDER = ['template', 'prices', 'ireland', 'abroad', 'estimate', 'markup', 'hourly', 'takeoff'];
 const FILES = { en: 'construction-estimate-template.xlsx', lt: 'samatos-pavyzdys.xlsx', ru: 'obrazec-smety.xlsx' };
 const GSLUG = { tile: 'how-to-tile', drywall: 'how-to-install-drywall', paint: 'how-to-paint-a-room', plaster: 'how-to-skim-coat-a-wall', concrete: 'how-to-pour-a-concrete-slab', floor: 'how-to-install-laminate-flooring', brick: 'how-to-lay-bricks-and-blocks', wallpaper: 'how-to-hang-wallpaper', level: 'how-to-level-a-floor', waterproof: 'how-to-waterproof-a-shower', render: 'how-to-plaster-a-wall', strip: 'how-to-remove-wallpaper' };
 const G = require('./guides-common.cjs');
@@ -263,7 +263,7 @@ ${alt}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body>`;
 }
