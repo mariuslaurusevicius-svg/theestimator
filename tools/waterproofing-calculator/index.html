@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bathroom Waterproofing Calculator: Membrane and Tape</title>
+<meta name="description" content="Free waterproofing calculator for bathrooms and showers: area to coat, liquid membrane in kg or lb for all coats and the length of sealing tape.">
+<link rel="canonical" href="https://theestimator.eu/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/waterproofing-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/waterproofing-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/tools/waterproofing-calculator/">
+<meta property="og:title" content="Bathroom Waterproofing Calculator: Membrane and Tape">
+<meta property="og:description" content="Free waterproofing calculator for bathrooms and showers: area to coat, liquid membrane in kg or lb for all coats and the length of sealing tape.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Bathroom waterproofing calculator","url":"https://theestimator.eu/tools/waterproofing-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much membrane do I need per m²?","acceptedAnswer":{"@type":"Answer","text":"For ready-mixed liquid membranes about 1–1.5 kg/m² for two coats (0.2–0.3 lb/ft²), for cement-based ones about 3 kg/m² or more. Take the exact figure from the label."}},{"@type":"Question","name":"Should the whole bathroom floor be waterproofed?","acceptedAnswer":{"@type":"Answer","text":"Yes, that is the safe choice. Water from the shower, the washing machine or a burst hose spreads over the whole floor."}},{"@type":"Question","name":"Does it include primer and collars?","acceptedAnswer":{"@type":"Answer","text":"No. Count primer from its own label and one collar for each pipe and drain."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://theestimator.eu/tools/"},{"@type":"ListItem","position":3,"name":"Bathroom waterproofing calculator","item":"https://theestimator.eu/tools/waterproofing-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/guides/">Guides</a><a href="/contractors/">For contractors</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/tools/waterproofing-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/tools/waterproofing-calculator/" hreflang="lt">LT</a><a href="/ru/tools/waterproofing-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/tools/">Calculators</a></p>
+  <h1>Bathroom waterproofing calculator</h1>
+  <p class="lead">How much liquid membrane and sealing tape for a bathroom floor and shower walls. The floor is turned up onto the walls all the way round.</p>
+  <div class="tool" data-calc="waterproof">
+    <form class="tool-in" onsubmit="return false">
+      <label>Units<select id="units"><option value="m">Metric (m, cm, kg, L)</option><option value="ft">Imperial (ft, in, lb, gal)</option></select></label>
+      <label>Bathroom length <span data-u="len"></span><input id="L" inputmode="decimal" autocomplete="off" value="2.5" data-dim="len"></label>
+      <label>Bathroom width <span data-u="len"></span><input id="W" inputmode="decimal" autocomplete="off" value="2" data-dim="len"></label>
+      <label>Turn-up on the walls <span data-u="size"></span><input id="up" inputmode="decimal" autocomplete="off" value="10" data-dim="size"></label>
+      <label>Shower walls, total length <span data-u="len"></span> <small>(for example 0.9 + 0.9 m)</small><input id="SW" inputmode="decimal" autocomplete="off" value="1.8" data-dim="len"></label>
+      <label>Shower wall height <span data-u="len"></span><input id="SH" inputmode="decimal" autocomplete="off" value="2" data-dim="len"></label>
+      <label>Vertical corners in the shower<input id="SC" inputmode="decimal" autocomplete="off" value="1"></label>
+      <label>Membrane, kg per m² for all coats <small>(see the label)</small><input id="cons" inputmode="decimal" autocomplete="off" value="1.5"></label>
+      <label>Spare, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Area to waterproof</span><b><output id="o_area">0</output> <span data-u="area"></span></b></div>
+      <div class="res-row"><span>Liquid membrane, all coats</span><b><output id="o_kg">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row"><span>Sealing tape</span><b><output id="o_tape">0</output> <span data-u="tape"></span></b></div>
+      <p class="note">Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div>
+  <p class="guide-link"><a href="/guides/how-to-waterproof-a-shower/">Step-by-step guide: How to waterproof a shower or bathroom, step by step</a></p>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How it is calculated</h2>
+    <ul class="list"><li><b>Area</b> = floor + turn-up around the room + shower walls (without counting the turn-up twice).</li><li><b>Membrane</b> = area × consumption for all coats × (1 + spare %).</li><li><b>Tape</b> = room perimeter + vertical shower corners × height, plus the spare. Collars for pipes and the drain are counted by the piece.</li></ul>
+    <h2 style="margin-top:32px">Other calculators</h2>
+    <ul class="list"><li><a href="/tools/tile-calculator/">Tile calculator</a></li><li><a href="/tools/drywall-calculator/">Drywall (plasterboard) calculator</a></li><li><a href="/tools/paint-calculator/">Paint calculator</a></li><li><a href="/tools/plaster-calculator/">Plaster and skim coat calculator</a></li><li><a href="/tools/concrete-calculator/">Concrete calculator</a></li><li><a href="/tools/flooring-calculator/">Flooring calculator</a></li><li><a href="/tools/brick-block-calculator/">Brick and block calculator</a></li><li><a href="/tools/wallpaper-calculator/">Wallpaper calculator</a></li><li><a href="/tools/self-leveling-calculator/">Self-leveling concrete calculator</a></li></ul>
+  </div>
+  <div>
+    <h2>FAQ</h2>
+    <details><summary>How much membrane do I need per m²?</summary><p>For ready-mixed liquid membranes about 1–1.5 kg/m² for two coats (0.2–0.3 lb/ft²), for cement-based ones about 3 kg/m² or more. Take the exact figure from the label.</p></details>
+    <details><summary>Should the whole bathroom floor be waterproofed?</summary><p>Yes, that is the safe choice. Water from the shower, the washing machine or a burst hose spreads over the whole floor.</p></details>
+    <details><summary>Does it include primer and collars?</summary><p>No. Count primer from its own label and one collar for each pipe and drain.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

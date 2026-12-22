@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Leveling Concrete Calculator: kg, lb and Bags</title>
+<meta name="description" content="Free self-leveling concrete calculator: how much compound you need in kg or lb and how many bags for your floor area and average thickness.">
+<link rel="canonical" href="https://theestimator.eu/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/tools/self-leveling-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/tools/self-leveling-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/tools/self-leveling-calculator/">
+<meta property="og:title" content="Self-Leveling Concrete Calculator: kg, lb and Bags">
+<meta property="og:description" content="Free self-leveling concrete calculator: how much compound you need in kg or lb and how many bags for your floor area and average thickness.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Self-leveling concrete calculator","url":"https://theestimator.eu/tools/self-leveling-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How thick can self-leveling compound be?","acceptedAnswer":{"@type":"Answer","text":"Most products are made for 3–10 mm (1/8–3/8 in), some for up to 30–50 mm (1–2 in). The range is printed on the bag."}},{"@type":"Question","name":"Why should I buy a spare bag?","acceptedAnswer":{"@type":"Answer","text":"You cannot stop halfway through a pour. If the floor turns out lower than you measured, a missing bag means a visible joint."}},{"@type":"Question","name":"Is primer included?","acceptedAnswer":{"@type":"Answer","text":"No. Count primer separately from its own label. Absorbent concrete often needs two coats."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://theestimator.eu/tools/"},{"@type":"ListItem","position":3,"name":"Self-leveling concrete calculator","item":"https://theestimator.eu/tools/self-leveling-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/guides/">Guides</a><a href="/contractors/">For contractors</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/tools/self-leveling-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/tools/self-leveling-calculator/" hreflang="lt">LT</a><a href="/ru/tools/self-leveling-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/tools/">Calculators</a></p>
+  <h1>Self-leveling concrete calculator</h1>
+  <p class="lead">How many bags of self-leveling compound for a floor. Enter the area, the average thickness and the consumption from the bag.</p>
+  <div class="tool" data-calc="level">
+    <form class="tool-in" onsubmit="return false">
+      <label>Units<select id="units"><option value="m">Metric (m, cm, kg, L)</option><option value="ft">Imperial (ft, in, lb, gal)</option></select></label>
+      <label>Floor area <span data-u="area"></span><input id="A" inputmode="decimal" autocomplete="off" value="12" data-dim="area"></label>
+      <label>Average thickness, mm <small>(1/8 in ≈ 3 mm, 1/4 in ≈ 6 mm)</small><input id="thick" inputmode="decimal" autocomplete="off" value="5"></label>
+      <label>Consumption, kg per m² per 1 mm <small>(see the bag, usually 1.5–1.8)</small><input id="cons" inputmode="decimal" autocomplete="off" value="1.6"></label>
+      <label>Spare, %<input id="waste" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>Bag size<select id="bag"><option value="25">25 kg</option><option value="20">20 kg</option><option value="30">30 kg</option><option value="22.7">22.7 kg</option></select></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Compound needed</span><b><output id="o_kg">0</output> <span data-u="mass"></span></b></div>
+      <div class="res-row"><span>Bags</span><b><output id="o_bags">0</output></b></div>
+      <p class="note">Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div>
+  <p class="guide-link"><a href="/guides/how-to-level-a-floor/">Step-by-step guide: How to level a floor with self-leveling concrete</a></p>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How it is calculated</h2>
+    <ul class="list"><li><b>Compound, kg</b> = area × average thickness (mm) × consumption per 1 mm × (1 + spare %).</li><li><b>Bags</b> = kg ÷ bag size, rounded up. A 22.7 kg bag is 50 lb.</li><li><b>Average thickness</b>: measure the depth at 6–10 points, add them up and divide by the number of points. Then add the minimum layer at the highest point, usually 3 mm (1/8 in).</li></ul>
+    <h2 style="margin-top:32px">Other calculators</h2>
+    <ul class="list"><li><a href="/tools/tile-calculator/">Tile calculator</a></li><li><a href="/tools/drywall-calculator/">Drywall (plasterboard) calculator</a></li><li><a href="/tools/paint-calculator/">Paint calculator</a></li><li><a href="/tools/plaster-calculator/">Plaster and skim coat calculator</a></li><li><a href="/tools/concrete-calculator/">Concrete calculator</a></li><li><a href="/tools/flooring-calculator/">Flooring calculator</a></li><li><a href="/tools/brick-block-calculator/">Brick and block calculator</a></li><li><a href="/tools/wallpaper-calculator/">Wallpaper calculator</a></li><li><a href="/tools/waterproofing-calculator/">Bathroom waterproofing calculator</a></li></ul>
+  </div>
+  <div>
+    <h2>FAQ</h2>
+    <details><summary>How thick can self-leveling compound be?</summary><p>Most products are made for 3–10 mm (1/8–3/8 in), some for up to 30–50 mm (1–2 in). The range is printed on the bag.</p></details>
+    <details><summary>Why should I buy a spare bag?</summary><p>You cannot stop halfway through a pour. If the floor turns out lower than you measured, a missing bag means a visible joint.</p></details>
+    <details><summary>Is primer included?</summary><p>No. Count primer separately from its own label. Absorbent concrete often needs two coats.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

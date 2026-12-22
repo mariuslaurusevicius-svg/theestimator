@@ -180,6 +180,32 @@
     }
   };
 
+  CALC.level = CALC.plaster;
+  CALC.waterproof = function () {
+    const L = v('L'), W = v('W'), up = v('up') / 100, SW = v('SW'), SH = v('SH');
+    const per = 2 * (L + W), k = 1 + num(document.getElementById('waste').value) / 100;
+    const area = L * W + per * up + SW * Math.max(0, SH - up);
+    out('o_area', area, 'area', 1);
+    out('o_kg', area * num(document.getElementById('cons').value) * k, 'mass', 1);
+    out('o_tape', (per + num(document.getElementById('SC').value) * SH) * k, 'tape', 1);
+  };
+  // Pinigai ir procentai (rangovų skaičiuoklės): nuostolis rodomas su minusu, negalima reikšmė – „–“.
+  function put(id, n, d, suf) { document.getElementById(id).textContent = isFinite(n) ? new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n) + (suf ? (lang === 'en' ? '%' : ' %') : '') : '–'; }
+  const val = id => num(document.getElementById(id).value);
+  CALC.markup = function () {
+    const m = document.getElementById('mode').value, cost = val('cost');
+    const price = m === 'mk' ? cost * (1 + val('mk') / 100) : m === 'mg' ? (val('mg') < 100 ? cost / (1 - val('mg') / 100) : NaN) : val('pr');
+    put('o_price', price, 2); put('o_profit', price - cost, 2);
+    put('o_mk', cost > 0 ? (price - cost) / cost * 100 : NaN, 1, 1);
+    put('o_mg', price > 0 ? (price - cost) / price * 100 : NaN, 1, 1);
+  };
+  CALC.hourly = function () {
+    const h = val('hours'), mg = val('mg');
+    const cost = h > 0 ? (val('wage') + val('van') + val('office')) / h : NaN;
+    const price = mg < 100 ? cost / (1 - mg / 100) : NaN;
+    put('o_costh', cost, 2); put('o_priceh', price, 2); put('o_day', price * 8, 0); put('o_month', price * h, 0);
+  };
+
   // Medžiagos pasirinkimas užpildo tipinį sunaudojimą ir storį.
   const preset = document.getElementById('preset');
   if (preset) preset.addEventListener('change', () => {

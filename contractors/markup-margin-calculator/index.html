@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markup vs Margin Calculator for Contractors</title>
+<meta name="description" content="Free markup and margin calculator for contractors: enter your cost and get the selling price, profit, markup and margin. With a conversion table and examples.">
+<link rel="canonical" href="https://theestimator.eu/contractors/markup-margin-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/markup-margin-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/markup-margin-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/markup-margin-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/markup-margin-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/contractors/markup-margin-calculator/">
+<meta property="og:title" content="Markup vs Margin Calculator for Contractors">
+<meta property="og:description" content="Free markup and margin calculator for contractors: enter your cost and get the selling price, profit, markup and margin. With a conversion table and examples.">
+<meta property="og:image" content="https://theestimator.eu/img/g/b-markup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Markup and margin calculator","url":"https://theestimator.eu/contractors/markup-margin-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What markup should a contractor use?","acceptedAnswer":{"@type":"Answer","text":"There is no single right number. First work out what it costs to run your company for a year and what share of turnover that is. The markup has to cover it and still leave a profit, even when a job runs over."}},{"@type":"Question","name":"Should I mark up materials?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Someone has to choose, order, collect and store them, and deal with faulty ones. What matters is that the client knows the price in advance and does not discover it on the invoice."}},{"@type":"Question","name":"Should I calculate with tax included?","acceptedAnswer":{"@type":"Answer","text":"No. Tax you collect is not your income. Calculate cost and price without it and add the tax to the final total."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"For contractors","item":"https://theestimator.eu/contractors/"},{"@type":"ListItem","position":3,"name":"Markup and margin calculator","item":"https://theestimator.eu/contractors/markup-margin-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/guides/">Guides</a><a href="/contractors/">For contractors</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/contractors/markup-margin-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/contractors/markup-margin-calculator/" hreflang="lt">LT</a><a href="/ru/contractors/markup-margin-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/contractors/">For contractors</a></p>
+  <h1>Markup and margin calculator</h1>
+  <p class="lead">Added 20% and expect to keep 20%? You will keep 16.7%. Enter your own figures and see both percentages.</p>
+  <div class="tool" data-calc="markup">
+    <form class="tool-in" onsubmit="return false">
+      <label>What do you know?<select id="mode"><option value="mk">Cost and markup</option><option value="mg">Cost and margin I want</option><option value="pr">Cost and selling price</option></select></label>
+      <label>Your cost, without tax <small>(materials, labor and overhead)</small><input id="cost" inputmode="decimal" autocomplete="off" value="1000"></label>
+      <label data-modes="mk">Markup, %<input id="mk" inputmode="decimal" autocomplete="off" value="20"></label>
+      <label data-modes="mg">Margin, %<input id="mg" inputmode="decimal" autocomplete="off" value="20"></label>
+      <label data-modes="pr">Selling price, without tax<input id="pr" inputmode="decimal" autocomplete="off" value="1200"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Selling price</span><b><output id="o_price">0</output></b></div>
+      <div class="res-row"><span>Profit</span><b><output id="o_profit">0</output></b></div>
+      <div class="res-row"><span>Markup</span><b><output id="o_mk">0</output></b></div>
+      <div class="res-row"><span>Margin</span><b><output id="o_mg">0</output></b></div>
+      <p class="note">Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div><figure class="photo"><img src="/img/g/b-markup.webp" srcset="/img/g/b-markup-s.webp 480w, /img/g/b-markup.webp 1200w" sizes="(max-width:1140px) 94vw, 1080px" width="1200" height="675" fetchpriority="high" decoding="async" alt="Contractor adding up receipts in the open door of his work van in the evening"><figcaption>AI-generated image</figcaption></figure>
+</div></section>
+<section class="band alt"><div class="wrap prose">
+  <h2>Markup vs margin</h2>
+  <p><b>Markup</b> is a percentage of your cost. <b>Margin</b> is a percentage of the selling price. The profit is the same money, but the percentages differ.</p><p>Example: a job costs you 1,000 and you sell it for 1,200. The profit is 200. Markup is 200 ÷ 1,000 = 20%. Margin is 200 ÷ 1,200 = 16.7%.</p><ul class="list"><li>Price from markup = cost × (1 + markup).</li><li>Price from margin = cost ÷ (1 − margin).</li></ul>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <h2>Conversion table</h2>
+  <table><thead><tr><th>Markup</th><th class="n">Margin</th><th class="n">Price for a cost of 1,000</th></tr></thead><tbody><tr><td>5%</td><td class="n">4.8%</td><td class="n">1,050</td></tr><tr><td>10%</td><td class="n">9.1%</td><td class="n">1,100</td></tr><tr><td>15%</td><td class="n">13%</td><td class="n">1,150</td></tr><tr><td>20%</td><td class="n">16.7%</td><td class="n">1,200</td></tr><tr><td>25%</td><td class="n">20%</td><td class="n">1,250</td></tr><tr><td>30%</td><td class="n">23.1%</td><td class="n">1,300</td></tr><tr><td>40%</td><td class="n">28.6%</td><td class="n">1,400</td></tr><tr><td>50%</td><td class="n">33.3%</td><td class="n">1,500</td></tr><tr><td>100%</td><td class="n">50%</td><td class="n">2,000</td></tr></tbody></table>
+</div></section>
+<section class="band alt"><div class="wrap prose">
+  <h2>Where contractors lose their profit</h2>
+  <ul class="list"><li>Only materials and wages go into the cost, while fuel, tools, insurance, phone and bookkeeping are left to “come out of the profit”.</li><li>They want a 20% margin but add a 20% markup.</li><li>Discounts come off the price: a 10% discount on a 16.7% margin takes 60% of the profit.</li><li>Sales tax or VAT is treated as income. Work without tax and add it at the end.</li></ul>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <h2>FAQ</h2>
+  <details><summary>What markup should a contractor use?</summary><p>There is no single right number. First work out what it costs to run your company for a year and what share of turnover that is. The markup has to cover it and still leave a profit, even when a job runs over.</p></details>
+  <details><summary>Should I mark up materials?</summary><p>Usually yes. Someone has to choose, order, collect and store them, and deal with faulty ones. What matters is that the client knows the price in advance and does not discover it on the invoice.</p></details>
+  <details><summary>Should I calculate with tax included?</summary><p>No. Tax you collect is not your income. Calculate cost and price without it and add the tax to the final total.</p></details>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>More for contractors</h2>
+  <div class="trades pics"><div><a class="th" href="/contractors/estimate-template/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-template-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/estimate-template/">Construction estimate template (Excel)</a></h3><p>Excel template with formulas and a proposal sheet</p></div><div><a class="th" href="/contractors/how-to-estimate-a-construction-job/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-estimate-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/how-to-estimate-a-construction-job/">How to estimate a construction job</a></h3><p>From the site visit to the proposal</p></div><div><a class="th" href="/contractors/hourly-rate-calculator/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-hourly-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/hourly-rate-calculator/">Contractor hourly rate calculator</a></h3><p>What an hour of your work has to cost</p></div><div><a class="th" href="/contractors/quantity-takeoff/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-takeoff-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/quantity-takeoff/">How to do a quantity takeoff from drawings</a></h3><p>Areas, perimeters and counts without mistakes</p></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

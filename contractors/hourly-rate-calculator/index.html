@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contractor Hourly Rate Calculator (with Labor Burden)</title>
+<meta name="description" content="Work out a contractor hourly rate: wages with taxes and insurance (labor burden), vehicle, tools, office costs, billable hours and profit. Free calculator.">
+<link rel="canonical" href="https://theestimator.eu/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/hourly-rate-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/contractors/hourly-rate-calculator/">
+<meta property="og:title" content="Contractor Hourly Rate Calculator (with Labor Burden)">
+<meta property="og:description" content="Work out a contractor hourly rate: wages with taxes and insurance (labor burden), vehicle, tools, office costs, billable hours and profit. Free calculator.">
+<meta property="og:image" content="https://theestimator.eu/img/g/b-hourly.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Contractor hourly rate calculator","url":"https://theestimator.eu/contractors/hourly-rate-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is labor burden?","acceptedAnswer":{"@type":"Answer","text":"Everything an employee costs you on top of the hourly wage: payroll taxes, workers' compensation or other insurance, paid leave, benefits and training. Wage plus burden is your real labor cost."}},{"@type":"Question","name":"What if a competitor charges less?","acceptedAnswer":{"@type":"Answer","text":"Check whether preparation, waste, warranty and taxes are in their price. A cheaper offer is often just a shorter one. A clear list of what is included helps more than a discount."}},{"@type":"Question","name":"How often should I recalculate?","acceptedAnswer":{"@type":"Answer","text":"At least once a year, and whenever wages, taxes, fuel prices or the size of your team change."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theestimator.eu/"},{"@type":"ListItem","position":2,"name":"For contractors","item":"https://theestimator.eu/contractors/"},{"@type":"ListItem","position":3,"name":"Contractor hourly rate calculator","item":"https://theestimator.eu/contractors/hourly-rate-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/">Back to the site</a><a href="/tools/">Calculators</a><a href="/guides/">Guides</a><a href="/contractors/">For contractors</a><a href="/#order">Order an estimate</a></div>
+  <div class="lang"><a href="/contractors/hourly-rate-calculator/" hreflang="en" aria-current="page">EN</a><a href="/lt/contractors/hourly-rate-calculator/" hreflang="lt">LT</a><a href="/ru/contractors/hourly-rate-calculator/" hreflang="ru">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/">Home</a> › <a href="/contractors/">For contractors</a></p>
+  <h1>Contractor hourly rate calculator</h1>
+  <p class="lead">Your hourly rate is not the wage divided by 168. It has to cover taxes, the van, tools, holidays and all the hours nobody pays for.</p>
+  <div class="tool" data-calc="hourly">
+    <form class="tool-in" onsubmit="return false">
+      <label>Worker, full monthly cost <small>(wage plus labor burden)</small><input id="wage" inputmode="decimal" autocomplete="off" value="4500"></label>
+      <label>Vehicle and tools per month <small>(per worker)</small><input id="van" inputmode="decimal" autocomplete="off" value="600"></label>
+      <label>Company costs per month <small>(per worker)</small><input id="office" inputmode="decimal" autocomplete="off" value="500"></label>
+      <label>Billable hours per month<input id="hours" inputmode="decimal" autocomplete="off" value="130"></label>
+      <label>Profit margin, %<input id="mg" inputmode="decimal" autocomplete="off" value="15"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Result</h2>
+      <div class="res-row"><span>Cost of one hour</span><b><output id="o_costh">0</output></b></div>
+      <div class="res-row"><span>Hourly rate before tax</span><b><output id="o_priceh">0</output></b></div>
+      <div class="res-row"><span>8-hour day</span><b><output id="o_day">0</output></b></div>
+      <div class="res-row"><span>Needed per month</span><b><output id="o_month">0</output></b></div>
+      <p class="note">The figures are only an example, in any currency. Enter your own. Everything is calculated in your browser – nothing you enter is sent anywhere.</p>
+    </div>
+  </div><figure class="photo"><img src="/img/g/b-hourly.webp" srcset="/img/g/b-hourly-s.webp 480w, /img/g/b-hourly.webp 1200w" sizes="(max-width:1140px) 94vw, 1080px" width="1200" height="675" fetchpriority="high" decoding="async" alt="Two workers unloading tools from a van in front of a house early in the morning"><figcaption>AI-generated image</figcaption></figure>
+</div></section>
+<section class="band alt"><div class="wrap prose">
+  <h2>Why only about 130 hours</h2>
+  <p>A year has about 250 working days. Take away 20 days of holiday and 5 sick days and 225 are left. That is 1,800 hours, or 150 a month.</p><p>Some of those go on driving, quoting, buying materials and fixing small things. If that is 10–15%, clients pay for roughly <b>130 hours a month</b>. Track your own hours for at least a month and use the real figure.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <h2>What to include</h2>
+  <ul class="list"><li><b>Labor burden:</b> the full cost of the worker, not the take-home pay. Add payroll taxes, insurance, paid leave and benefits.</li><li><b>Vehicle and tools:</b> van lease or depreciation, fuel, insurance, blades, bits and repairs.</li><li><b>Company:</b> bookkeeping, phone, advertising, liability insurance, storage and your own time spent running jobs.</li><li><b>Profit:</b> this is not your salary. It covers late payments and pays for new equipment.</li></ul>
+</div></section>
+<section class="band alt"><div class="wrap prose">
+  <h2>Hourly rate or price per m²?</h2>
+  <p>Clients prefer a price per square metre, per square foot or for the whole job, but you need to know the hours behind it. For example, if one tiler sets 8 m² (about 86 ft²) a day and the rate is 50 an hour, the day costs 400 and one square metre costs 50 (about 4.65 per ft²). Price preparation, grouting and cutting separately.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <h2>FAQ</h2>
+  <details><summary>What is labor burden?</summary><p>Everything an employee costs you on top of the hourly wage: payroll taxes, workers' compensation or other insurance, paid leave, benefits and training. Wage plus burden is your real labor cost.</p></details>
+  <details><summary>What if a competitor charges less?</summary><p>Check whether preparation, waste, warranty and taxes are in their price. A cheaper offer is often just a shorter one. A clear list of what is included helps more than a discount.</p></details>
+  <details><summary>How often should I recalculate?</summary><p>At least once a year, and whenever wages, taxes, fuel prices or the size of your team change.</p></details>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Need the whole job priced?</h2>
+  <p class="lead">Send the drawings and photos – we calculate every m², work item and material and send you a full estimate in Excel and PDF, in your company's name. Within 1 business day, from €49.</p>
+  <div class="cta"><a class="btn pri" href="/#order">Order an estimate</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>More for contractors</h2>
+  <div class="trades pics"><div><a class="th" href="/contractors/estimate-template/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-template-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/estimate-template/">Construction estimate template (Excel)</a></h3><p>Excel template with formulas and a proposal sheet</p></div><div><a class="th" href="/contractors/how-to-estimate-a-construction-job/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-estimate-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/how-to-estimate-a-construction-job/">How to estimate a construction job</a></h3><p>From the site visit to the proposal</p></div><div><a class="th" href="/contractors/markup-margin-calculator/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-markup-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/markup-margin-calculator/">Markup and margin calculator</a></h3><p>Why a 20% markup is not a 20% margin</p></div><div><a class="th" href="/contractors/quantity-takeoff/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-takeoff-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/contractors/quantity-takeoff/">How to do a quantity takeoff from drawings</a></h3><p>Areas, perimeters and counts without mistakes</p></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Service provided by MB Tomeris, company code 304221999, Marių g. 16-209a, 52250 Kaunas, Lithuania</span>
+  <span>Contact: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

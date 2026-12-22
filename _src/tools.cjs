@@ -215,14 +215,29 @@ const CALCS = {
     }
   }
 };
-Object.assign(CALCS, require('./tools2.cjs'));
+Object.assign(CALCS, require('./tools2.cjs'), require('./tools3.cjs'));
 const GUIDES = { en: require('./guides-en.cjs'), lt: require('./guides-lt.cjs'), ru: require('./guides-ru.cjs') };
-const GSLUG = { tile: 'how-to-tile', drywall: 'how-to-install-drywall', paint: 'how-to-paint-a-room', plaster: 'how-to-skim-coat-a-wall', concrete: 'how-to-pour-a-concrete-slab', floor: 'how-to-install-laminate-flooring', brick: 'how-to-lay-bricks-and-blocks', wallpaper: 'how-to-hang-wallpaper' };
+const GUIDES2 = require('./guides2.cjs');
+LANGS.forEach(l => Object.assign(GUIDES[l], GUIDES2[l]));
+const BIZ = { en: require('./biz-en.cjs'), lt: require('./biz-lt.cjs'), ru: require('./biz-ru.cjs') };
+const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff' };
+const BORDER = ['template', 'estimate', 'markup', 'hourly', 'takeoff'];
+const FILES = { en: 'construction-estimate-template.xlsx', lt: 'samatos-pavyzdys.xlsx', ru: 'obrazec-smety.xlsx' };
+const GSLUG = { tile: 'how-to-tile', drywall: 'how-to-install-drywall', paint: 'how-to-paint-a-room', plaster: 'how-to-skim-coat-a-wall', concrete: 'how-to-pour-a-concrete-slab', floor: 'how-to-install-laminate-flooring', brick: 'how-to-lay-bricks-and-blocks', wallpaper: 'how-to-hang-wallpaper', level: 'how-to-level-a-floor', waterproof: 'how-to-waterproof-a-shower', render: 'how-to-plaster-a-wall', strip: 'how-to-remove-wallpaper' };
 const G = require('./guides-common.cjs');
-const ORDER = ['tile', 'drywall', 'paint', 'plaster', 'concrete', 'floor', 'brick', 'wallpaper'];
+const ORDER = ['tile', 'drywall', 'paint', 'plaster', 'concrete', 'floor', 'brick', 'wallpaper', 'level', 'waterproof'];
+// Vadovų eilė ir kuri skaičiuoklė rodoma vadove (numatyta – to paties pavadinimo)
+const GORDER = ['tile', 'waterproof', 'level', 'render', 'plaster', 'paint', 'drywall', 'floor', 'strip', 'wallpaper', 'concrete', 'brick'];
+const GCALC = { render: 'plaster', strip: 'wallpaper' };
+const calcOf = k => GCALC[k] || k;
+// Nuotraukos: img/g/<raktas>.webp (1200), -s.webp (480), .jpg (og:image). DI sukurtos („Google Flow“).
+const photo = (key, alt, ai) => `<figure class="photo"><img src="/img/g/${key}.webp" srcset="/img/g/${key}-s.webp 480w, /img/g/${key}.webp 1200w" sizes="(max-width:1140px) 94vw, 1080px" width="1200" height="675" fetchpriority="high" decoding="async" alt="${esc(alt)}"><figcaption>${ai}</figcaption></figure>`;
+const thumb = (key, href) => `<a class="th" href="${href}" tabindex="-1" aria-hidden="true"><img src="/img/g/${key}-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a>`;
+const guideCards = l => GORDER.map(k => `<div>${thumb(k, `${pre(l)}/guides/${GSLUG[k]}/`)}<h3><a href="${pre(l)}/guides/${GSLUG[k]}/">${GUIDES[l][k].h1}</a></h3><p>${GUIDES[l][k].card}</p></div>`).join('');
+const bizCards = (l, skip) => BORDER.filter(k => k !== skip).map(k => `<div>${thumb('b-' + k, `${pre(l)}/contractors/${BSLUG[k]}/`)}<h3><a href="${pre(l)}/contractors/${BSLUG[k]}/">${BIZ[l][k].h1}</a></h3><p>${BIZ[l][k].card}</p></div>`).join('');
 const BOARDS = [['1.2x2.5', '1200 × 2500 mm'], ['1.2x2.6', '1200 × 2600 mm'], ['1.2x2.7', '1200 × 2700 mm'], ['1.2x3', '1200 × 3000 mm'], ['1.2192x2.4384', '4 × 8 ft'], ['1.2192x3.048', '4 × 10 ft'], ['1.2192x3.6576', '4 × 12 ft']];
 
-function head(l, title, desc, urlPath, jsonld) {
+function head(l, title, desc, urlPath, jsonld, img) {
   const alt = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${pre(x)}${urlPath}">`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${l}">
@@ -243,11 +258,11 @@ ${alt}
 <meta property="og:url" content="${SITE}${pre(l)}${urlPath}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/img/og.png">
+<meta property="og:image" content="${SITE}${img ? `/img/g/${img}.jpg` : '/img/og.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=10">
+<link rel="stylesheet" href="/style.css?v=13">
 </head>
 <body>`;
 }
@@ -256,7 +271,7 @@ function nav(l, urlPath) {
   const langs = LANGS.map(x => `<a href="${pre(x)}${urlPath}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('');
   return `<nav>
   <a href="${pre(l)}/" style="text-decoration:none"><b>The Estimator</b></a>
-  <div><a href="${pre(l)}/">${c.back}</a><a href="${pre(l)}/tools/">${c.tools}</a><a href="${pre(l)}/guides/">${G[l].guides}</a><a href="${pre(l)}/#${ORD[l]}">${c.order}</a></div>
+  <div><a href="${pre(l)}/">${c.back}</a><a href="${pre(l)}/tools/">${c.tools}</a><a href="${pre(l)}/guides/">${G[l].guides}</a><a href="${pre(l)}/contractors/">${BIZ[l].common.nav}</a><a href="${pre(l)}/#${ORD[l]}">${c.order}</a></div>
   <div class="lang">${langs}</div>
 </nav>`;
 }
@@ -267,7 +282,7 @@ function foot(l, withJs) {
   <span>${c.contact} <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
   <span><a href="${pre(l)}/privacy/">${c.privacy}</a> · <a href="${pre(l)}/terms/">${c.terms}</a></span>
 </div></footer>
-${withJs ? '<script src="/tools/calc.js?v=2"></script>\n' : ''}<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+${withJs ? '<script src="/tools/calc.js?v=3"></script>\n' : ''}<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
@@ -289,7 +304,7 @@ function widget(key, l) {
   const d = CALCS[key][l], c = COMMON[l];
   const fieldHtml = x => `<label${x.modes ? ` data-modes="${x.modes}"` : ''}>${x.label}${u(x.dim)}${x.extra ? ` <small>(${x.extra})</small>` : ''}<input id="${x.id}" inputmode="decimal" autocomplete="off" value="${l === 'en' ? x.val : String(x.val).replace('.', ',')}"${x.dim ? ` data-dim="${x.dim}"` : ''}></label>`;
   const parts = [];
-  if (l === 'en') parts.push(`<label>${c.units}<select id="units"><option value="m">${c.metric}</option><option value="ft">${c.imperial}</option></select></label>`);
+  if (l === 'en' && !d.nounits) parts.push(`<label>${c.units}<select id="units"><option value="m">${c.metric}</option><option value="ft">${c.imperial}</option></select></label>`);
   if (d.mode) parts.push(`<label>${d.mode[0]}<select id="mode">${d.mode[1].map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`);
   if (d.preset) parts.push(`<label>${d.preset[0]}<select id="preset">${d.preset[1].map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`);
   d.fields.forEach(x => parts.push(fieldHtml(x)));
@@ -312,7 +327,7 @@ function widget(key, l) {
     <div class="tool-out" aria-live="polite">
       <h2>${c.result}</h2>
       ${outHtml}
-      <p class="note">${c.local}</p>
+      <p class="note">${d.note ? d.note + ' ' : ''}${c.local}</p>
     </div>
   </div>`;
 }
@@ -332,7 +347,7 @@ function calcPage(key, l) {
   <h1>${d.h1}</h1>
   <p class="lead">${d.lead}</p>
   ${widget(key, l)}
-  <p class="guide-link"><a href="${pre(l)}/guides/${GSLUG[key]}/">${G[l].read}: ${GUIDES[l][key].h1}</a></p>
+  ${GORDER.filter(k => calcOf(k) === key).map(k => `<p class="guide-link"><a href="${pre(l)}/guides/${GSLUG[k]}/">${G[l].read}: ${GUIDES[l][k].h1}</a></p>`).join('\n  ')}
 </div></section>
 ${cta(l)}
 <section class="band"><div class="wrap two">
@@ -387,23 +402,25 @@ const PUBLISHED = '2026-12-22';
 function guidePage(key, l) {
   const d = GUIDES[l][key], c = COMMON[l], g = G[l], urlPath = `/guides/${GSLUG[key]}/`;
   const strip = x => String(x).replace(/<[^>]+>/g, '');
-  const others = ORDER.filter(k => k !== key).map(k => `<li><a href="${pre(l)}/guides/${GSLUG[k]}/">${GUIDES[l][k].h1}</a></li>`).join('');
+  const ck = calcOf(key);
+  const others = GORDER.filter(k => k !== key).map(k => `<li><a href="${pre(l)}/guides/${GSLUG[k]}/">${GUIDES[l][k].h1}</a></li>`).join('');
   const jsonld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: l, datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: SITE + pre(l) + urlPath, image: SITE + '/img/og.png', author: { '@type': 'Organization', name: 'The Estimator', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'The Estimator', url: SITE + '/' } },
+    { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: l, datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: SITE + pre(l) + urlPath, image: SITE + `/img/g/${key}.jpg`, author: { '@type': 'Organization', name: 'The Estimator', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'The Estimator', url: SITE + '/' } },
     { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
     crumbs(l, [[c.home, pre(l) + '/'], [g.guides, pre(l) + '/guides/'], [d.h1, pre(l) + urlPath]])
   ] };
-  return head(l, d.title, d.desc, urlPath, jsonld).replace('content="website"', 'content="article"') + '\n' + nav(l, urlPath) + `
+  return head(l, d.title, d.desc, urlPath, jsonld, key).replace('content="website"', 'content="article"') + '\n' + nav(l, urlPath) + `
 <main>
 <section class="band"><div class="wrap">
   <p class="note crumbs"><a href="${pre(l)}/">${c.home}</a> › <a href="${pre(l)}/guides/">${g.guides}</a></p>
   <h1>${d.h1}</h1>
   <p class="lead">${d.lead}</p>
+  ${photo(key, g.alt[key], g.ai)}
   <div class="two guide-top">
     <div>
       <h2>${d.layersT}</h2>
       <ol class="layers">${d.layers.map(x => `<li>${x}</li>`).join('')}</ol>
-      <p class="note">${g.scale}</p>
+      ${key === 'strip' ? '' : `<p class="note">${g.scale}</p>`}
     </div>
     <div>
       <h2>${g.tools}</h2>
@@ -417,9 +434,9 @@ function guidePage(key, l) {
 </div></section>
 <section class="band" id="calc"><div class="wrap">
   <h2>${g.calc}</h2>
-  <p class="lead">${CALCS[key][l].lead}</p>
-  ${key === 'plaster' ? widget(key, l).replace('<option value="1|2">', '<option value="1|2" selected>').replace(/(id="thick"[^>]*value=")10"/, (m, x) => x + '2"') : widget(key, l)}
-  <p class="guide-link"><a href="${pre(l)}/tools/${CALCS[key].slug}/">${g.how}: ${CALCS[key][l].h1}</a></p>
+  <p class="lead">${CALCS[ck][l].lead}</p>
+  ${key === 'plaster' ? widget(key, l).replace('<option value="1|2">', '<option value="1|2" selected>').replace(/(id="thick"[^>]*value=")10"/, (m, x) => x + '2"') : widget(ck, l)}
+  <p class="guide-link"><a href="${pre(l)}/tools/${CALCS[ck].slug}/">${g.how}: ${CALCS[ck][l].h1}</a></p>
 </div></section>
 <section class="band alt"><div class="wrap two">
   <div>
@@ -454,7 +471,7 @@ ${cta(l)}
 function guideIndex(l) {
   const c = COMMON[l], g = G[l], urlPath = '/guides/';
   const jsonld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'ItemList', name: g.idxH1, itemListElement: ORDER.map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pre(l) + `/guides/${GSLUG[k]}/`, name: GUIDES[l][k].h1 })) },
+    { '@type': 'ItemList', name: g.idxH1, itemListElement: GORDER.map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pre(l) + `/guides/${GSLUG[k]}/`, name: GUIDES[l][k].h1 })) },
     crumbs(l, [[c.home, pre(l) + '/'], [g.guides, pre(l) + urlPath]])
   ] };
   return head(l, g.idxTitle, g.idxDesc, urlPath, jsonld) + '\n' + nav(l, urlPath) + `
@@ -463,7 +480,7 @@ function guideIndex(l) {
   <p class="note crumbs"><a href="${pre(l)}/">${c.home}</a> › ${g.guides}</p>
   <h1>${g.idxH1}</h1>
   <p class="lead">${g.idxLead}</p>
-  <div class="trades">${ORDER.map(k => `<div><h3><a href="${pre(l)}/guides/${GSLUG[k]}/">${GUIDES[l][k].h1}</a></h3><p>${GUIDES[l][k].card}</p></div>`).join('')}</div>
+  <div class="trades pics">${guideCards(l)}</div>
 </div></section>
 ${cta(l)}
 </main>
@@ -472,13 +489,85 @@ ${cta(l)}
 for (const l of LANGS) {
   const base = l === 'en' ? '' : l + '/';
   write(base + 'guides/index.html', guideIndex(l));
-  for (const k of ORDER) write(base + `guides/${GSLUG[k]}/index.html`, guidePage(k, l));
+  for (const k of GORDER) write(base + `guides/${GSLUG[k]}/index.html`, guidePage(k, l));
 }
-// Vadovų adresai sitemap.xml (pakeičiami kaskart)
+
+// Rangovų puslapiai: contractors/
+const bizTable = l => {
+  const nf = new Intl.NumberFormat(l, { maximumFractionDigits: 1 }), p = n => nf.format(n) + (l === 'en' ? '%' : ' %');
+  return `<table><thead><tr>${CALCS.markup[l].th.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${[5, 10, 15, 20, 25, 30, 40, 50, 100].map(m => `<tr><td>${p(m)}</td><td class="n">${p(m / (100 + m) * 100)}</td><td class="n">${nf.format(1000 + 10 * m)}</td></tr>`).join('')}</tbody></table>`;
+};
+function bizPage(key, l) {
+  const d = BIZ[l][key], c = COMMON[l], b = BIZ[l].common, urlPath = `/contractors/${BSLUG[key]}/`;
+  const strip = x => String(x).replace(/<[^>]+>/g, '');
+  const org = { '@type': 'Organization', name: 'The Estimator', url: SITE + '/' };
+  const isCalc = !!CALCS[key];
+  const main = isCalc
+    ? { '@type': 'WebApplication', name: d.h1, url: SITE + pre(l) + urlPath, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: l, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: org }
+    : { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: l, datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: SITE + pre(l) + urlPath, image: SITE + `/img/g/b-${key}.jpg`, author: org, publisher: org };
+  const jsonld = { '@context': 'https://schema.org', '@graph': [main,
+    { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
+    crumbs(l, [[c.home, pre(l) + '/'], [b.nav, pre(l) + '/contractors/'], [d.h1, pre(l) + urlPath]])
+  ] };
+  const file = `<div class="cta"><a class="btn pri" href="/files/${FILES[l]}" download>${b.dl}</a></div><p class="note" style="margin-top:12px">${b.dlNote}</p>`;
+  const fill = h => h.replace('{CALC}', () => widget(key, l)).replace('{TABLE}', () => bizTable(l)).replace('{FILE}', () => file);
+  const pic = photo('b-' + key, d.alt, b.ai);
+  // Skaičiuoklėse – pirma skaičiuoklė, nuotrauka po ja; kituose – nuotrauka viršuje.
+  const first = isCalc ? fill(d.secs[0][1]) + pic : (key === 'template' ? file : '') + pic;
+  const rest = d.secs.slice(isCalc || key === 'template' ? 1 : 0);
+  return head(l, d.title, d.desc, urlPath, jsonld, 'b-' + key) + '\n' + nav(l, urlPath) + `
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="${pre(l)}/">${c.home}</a> › <a href="${pre(l)}/contractors/">${b.nav}</a></p>
+  <h1>${d.h1}</h1>
+  <p class="lead">${d.lead}</p>
+  ${first}
+</div></section>
+${rest.map(([h, t], i) => `<section class="band${i % 2 ? '' : ' alt'}"><div class="wrap prose">
+  <h2>${h}</h2>
+  ${fill(t)}
+</div></section>`).join('\n')}
+<section class="band${rest.length % 2 ? '' : ' alt'}"><div class="wrap prose">
+  <h2>${c.faq}</h2>
+  ${d.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n  ')}
+</div></section>
+${cta(l)}
+<section class="band"><div class="wrap">
+  <h2>${b.more}</h2>
+  <div class="trades pics">${bizCards(l, key)}</div>
+</div></section>
+</main>
+` + foot(l, isCalc);
+}
+function bizIndex(l) {
+  const c = COMMON[l], b = BIZ[l].common, urlPath = '/contractors/';
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'ItemList', name: b.idxH1, itemListElement: BORDER.map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pre(l) + `/contractors/${BSLUG[k]}/`, name: BIZ[l][k].h1 })) },
+    crumbs(l, [[c.home, pre(l) + '/'], [b.nav, pre(l) + urlPath]])
+  ] };
+  return head(l, b.idxTitle, b.idxDesc, urlPath, jsonld) + '\n' + nav(l, urlPath) + `
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="${pre(l)}/">${c.home}</a> › ${b.nav}</p>
+  <h1>${b.idxH1}</h1>
+  <p class="lead">${b.idxLead}</p>
+  <div class="trades pics">${bizCards(l)}</div>
+</div></section>
+${cta(l)}
+</main>
+` + foot(l, false);
+}
+for (const l of LANGS) {
+  const base = l === 'en' ? '' : l + '/';
+  write(base + 'contractors/index.html', bizIndex(l));
+  for (const k of BORDER) write(base + `contractors/${BSLUG[k]}/index.html`, bizPage(k, l));
+}
+
+// Vadovų, rangovų ir naujų skaičiuoklių adresai sitemap.xml (pakeičiami kaskart)
 {
   const file = path.join(ROOT, 'sitemap.xml');
-  let x = fs.readFileSync(file, 'utf8').replace(/  <url>\s*<loc>[^<]*\/guides\/[\s\S]*?<\/url>\r?\n/g, '');
-  const paths = ['/guides/', ...ORDER.map(k => `/guides/${GSLUG[k]}/`)];
+  let x = fs.readFileSync(file, 'utf8').replace(/  <url>\s*<loc>[^<]*\/(?:guides|contractors|tools\/(?:self-leveling|waterproofing)-calculator)\/[\s\S]*?<\/url>\r?\n/g, '');
+  const paths = ['/guides/', ...GORDER.map(k => `/guides/${GSLUG[k]}/`), '/contractors/', ...BORDER.map(k => `/contractors/${BSLUG[k]}/`), ...['level', 'waterproof'].map(k => `/tools/${CALCS[k].slug}/`)];
   const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
   fs.writeFileSync(file, x.replace('</urlset>', add + '</urlset>'));
 }
@@ -487,21 +576,24 @@ console.log('Sugeneruota:', LANGS.length * (ORDER.length + 1), 'puslapiai');
 
 // Pradžios puslapių skyrius „Nemokamos skaičiuoklės“ (id="tools") – perrašomas pagal ORDER.
 const CARD = {
-  en: { t: 'Free calculators', l: 'Quick quantities for a single job. For the whole job, order an estimate.', tile: 'Tiles, boxes, adhesive and grout', drywall: 'Boards, screws, studs and tape', paint: 'Litres for walls and ceiling', plaster: 'Kilograms and bags', concrete: 'm³ or yd³ and premix bags', floor: 'Packs, underlay and skirting', brick: 'Bricks or blocks and mortar', wallpaper: 'Rolls for a room' },
-  lt: { t: 'Nemokamos skaičiuoklės', l: 'Greiti kiekiai vienam darbui. Visam darbui užsakykite sąmatą.', tile: 'Plytelės, dėžės, klijai ir glaistas', drywall: 'Plokštės, varžtai, profiliai ir juosta', paint: 'Litrai sienoms ir luboms', plaster: 'Kilogramai ir maišai', concrete: 'Kubiniai metrai ir maišai', floor: 'Pakuotės, pagrindas, grindjuostės', brick: 'Plytos ar blokeliai ir skiedinys', wallpaper: 'Ritiniai kambariui' },
-  ru: { t: 'Бесплатные калькуляторы', l: 'Быстрый расчёт для одной работы. Для всей работы закажите смету.', tile: 'Плитка, коробки, клей и затирка', drywall: 'Листы, саморезы, профили и лента', paint: 'Литры на стены и потолок', plaster: 'Килограммы и мешки', concrete: 'Кубометры и мешки', floor: 'Упаковки, подложка, плинтус', brick: 'Кирпич или блоки и раствор', wallpaper: 'Рулоны на комнату' }
+  en: { t: 'Free calculators', l: 'Quick quantities for a single job. For the whole job, order an estimate.', tile: 'Tiles, boxes, adhesive and grout', drywall: 'Boards, screws, studs and tape', paint: 'Litres for walls and ceiling', plaster: 'Kilograms and bags', concrete: 'm³ or yd³ and premix bags', floor: 'Packs, underlay and skirting', brick: 'Bricks or blocks and mortar', wallpaper: 'Rolls for a room', level: 'Bags for the floor area and depth', waterproof: 'Membrane and sealing tape' },
+  lt: { t: 'Nemokamos skaičiuoklės', l: 'Greiti kiekiai vienam darbui. Visam darbui užsakykite sąmatą.', tile: 'Plytelės, dėžės, klijai ir glaistas', drywall: 'Plokštės, varžtai, profiliai ir juosta', paint: 'Litrai sienoms ir luboms', plaster: 'Kilogramai ir maišai', concrete: 'Kubiniai metrai ir maišai', floor: 'Pakuotės, pagrindas, grindjuostės', brick: 'Plytos ar blokeliai ir skiedinys', wallpaper: 'Ritiniai kambariui', level: 'Maišai pagal plotą ir storį', waterproof: 'Masė ir sandarinimo juosta' },
+  ru: { t: 'Бесплатные калькуляторы', l: 'Быстрый расчёт для одной работы. Для всей работы закажите смету.', tile: 'Плитка, коробки, клей и затирка', drywall: 'Листы, саморезы, профили и лента', paint: 'Литры на стены и потолок', plaster: 'Килограммы и мешки', concrete: 'Кубометры и мешки', floor: 'Упаковки, подложка, плинтус', brick: 'Кирпич или блоки и раствор', wallpaper: 'Рулоны на комнату', level: 'Мешки по площади и толщине', waterproof: 'Мастика и лента' }
 };
 for (const l of LANGS) {
   const file = path.join(ROOT, l === 'en' ? 'index.html' : l + '/index.html');
   let s = fs.readFileSync(file, 'utf8');
   const c = CARD[l];
   const sec = `<section class="band alt" id="tools"><div class="wrap">
-  <h2>${c.t}</h2>
+  <h2>${BIZ[l].common.homeH}</h2>
+  <p class="lead" style="max-width:62ch">${BIZ[l].common.homeP}</p>
+  <div class="trades pics">${bizCards(l)}</div>
+  <h2 style="margin-top:44px">${c.t}</h2>
   <p class="lead" style="max-width:62ch">${c.l}</p>
   <div class="trades">${ORDER.map(k => `<div><h3><a href="${pre(l)}/tools/${CALCS[k].slug}/">${CALCS[k][l].h1}</a></h3><p>${c[k]}</p></div>`).join('')}</div>
   <h2 style="margin-top:44px">${G[l].homeH}</h2>
   <p class="lead" style="max-width:62ch">${G[l].homeP}</p>
-  <div class="trades">${ORDER.map(k => `<div><h3><a href="${pre(l)}/guides/${GSLUG[k]}/">${GUIDES[l][k].h1}</a></h3><p>${GUIDES[l][k].card}</p></div>`).join('')}</div>
+  <div class="trades pics">${guideCards(l)}</div>
 </div></section>`;
   const re = /<section class="band alt" id="tools">[\s\S]*?<\/section>/;
   if (!re.test(s)) throw new Error('Nerastas tools skyrius: ' + file);

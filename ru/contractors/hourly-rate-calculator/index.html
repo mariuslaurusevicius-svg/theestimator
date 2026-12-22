@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стоимость часа работы: калькулятор для мастера и подрядчика</title>
+<meta name="description" content="Рассчитайте стоимость часа работы подрядчика или мастера: зарплата с налогами, транспорт, инструмент, офис, оплачиваемые часы и прибыль. Бесплатный калькулятор.">
+<link rel="canonical" href="https://theestimator.eu/ru/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/hourly-rate-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/hourly-rate-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/ru/contractors/hourly-rate-calculator/">
+<meta property="og:title" content="Стоимость часа работы: калькулятор для мастера и подрядчика">
+<meta property="og:description" content="Рассчитайте стоимость часа работы подрядчика или мастера: зарплата с налогами, транспорт, инструмент, офис, оплачиваемые часы и прибыль. Бесплатный калькулятор.">
+<meta property="og:image" content="https://theestimator.eu/img/g/b-hourly.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Калькулятор стоимости часа работы","url":"https://theestimator.eu/ru/contractors/hourly-rate-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Estimator","url":"https://theestimator.eu/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Включать ли материалы в цену часа?","acceptedAnswer":{"@type":"Answer","text":"Нет. Материалы пишите отдельными строками. Иначе трудно сравнить работы и объяснить клиенту, за что он платит."}},{"@type":"Question","name":"Что делать, если конкурент дешевле?","acceptedAnswer":{"@type":"Answer","text":"Посмотрите, учёл ли он подготовку, мусор, гарантию и налоги. Часто дешёвое предложение просто короче. Понятный список того, что входит, помогает больше, чем скидка."}},{"@type":"Question","name":"Как часто пересчитывать?","acceptedAnswer":{"@type":"Answer","text":"Хотя бы раз в год и каждый раз, когда меняются зарплаты, налоги, цена топлива или число работников."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://theestimator.eu/ru/"},{"@type":"ListItem","position":2,"name":"Подрядчикам","item":"https://theestimator.eu/ru/contractors/"},{"@type":"ListItem","position":3,"name":"Калькулятор стоимости часа работы","item":"https://theestimator.eu/ru/contractors/hourly-rate-calculator/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=13">
+</head>
+<body>
+<nav>
+  <a href="/ru/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/ru/">Вернуться на сайт</a><a href="/ru/tools/">Калькуляторы</a><a href="/ru/guides/">Инструкции</a><a href="/ru/contractors/">Подрядчикам</a><a href="/ru/#zakaz">Заказать смету</a></div>
+  <div class="lang"><a href="/contractors/hourly-rate-calculator/" hreflang="en">EN</a><a href="/lt/contractors/hourly-rate-calculator/" hreflang="lt">LT</a><a href="/ru/contractors/hourly-rate-calculator/" hreflang="ru" aria-current="page">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <p class="note crumbs"><a href="/ru/">Главная</a> › <a href="/ru/contractors/">Подрядчикам</a></p>
+  <h1>Калькулятор стоимости часа работы</h1>
+  <p class="lead">Цена часа — это не зарплата, делённая на 168. В неё должны поместиться налоги, фургон, инструмент, отпуск и часы, за которые никто не платит.</p>
+  <div class="tool" data-calc="hourly">
+    <form class="tool-in" onsubmit="return false">
+      <label>Стоимость работника в месяц, € <small>(со всеми налогами)</small><input id="wage" inputmode="decimal" autocomplete="off" value="2200"></label>
+      <label>Транспорт и инструмент в месяц, € <small>(на одного работника)</small><input id="van" inputmode="decimal" autocomplete="off" value="350"></label>
+      <label>Расходы фирмы в месяц, € <small>(на одного работника)</small><input id="office" inputmode="decimal" autocomplete="off" value="250"></label>
+      <label>Оплачиваемых часов в месяц<input id="hours" inputmode="decimal" autocomplete="off" value="130"></label>
+      <label>Маржа прибыли, %<input id="mg" inputmode="decimal" autocomplete="off" value="15"></label>
+    </form>
+    <div class="tool-out" aria-live="polite">
+      <h2>Результат</h2>
+      <div class="res-row"><span>Себестоимость часа, €</span><b><output id="o_costh">0</output></b></div>
+      <div class="res-row"><span>Цена часа без НДС, €</span><b><output id="o_priceh">0</output></b></div>
+      <div class="res-row"><span>8-часовой день, €</span><b><output id="o_day">0</output></b></div>
+      <div class="res-row"><span>Нужно в месяц, €</span><b><output id="o_month">0</output></b></div>
+      <p class="note">Цифры — только пример. Впишите свои. Всё считается в вашем браузере — введённые данные никуда не отправляются.</p>
+    </div>
+  </div><figure class="photo"><img src="/img/g/b-hourly.webp" srcset="/img/g/b-hourly-s.webp 480w, /img/g/b-hourly.webp 1200w" sizes="(max-width:1140px) 94vw, 1080px" width="1200" height="675" fetchpriority="high" decoding="async" alt="Двое рабочих рано утром выгружают инструмент из фургона у ремонтируемого дома"><figcaption>Изображение создано ИИ</figcaption></figure>
+</div></section>
+<section class="band alt"><div class="wrap prose">
+  <h2>Почему только около 130 часов</h2>
+  <p>В году около 250 рабочих дней. Вычтите 20 дней отпуска и 5 дней болезни — остаётся 225 дней, то есть 1 800 часов, или 150 в месяц.</p><p>Часть из них уходит на дорогу, сметы, магазин и мелкие исправления. Если это 10–15 %, клиенты оплачивают примерно <b>130 часов в месяц</b>. Записывайте свои часы хотя бы месяц и впишите реальное число.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <h2>Что включить</h2>
+  <ul class="list"><li><b>Работник:</b> полная стоимость рабочего места, а не сумма «на руки».</li><li><b>Транспорт и инструмент:</b> аренда или износ фургона, топливо, страховка, диски, свёрла, ремонт.</li><li><b>Фирма:</b> бухгалтерия, телефон, реклама, страхование ответственности, склад, ваше собственное время на ведение заказов.</li><li><b>Прибыль:</b> это не ваша зарплата. Она покрывает задержки оплаты и покупку нового оборудования.</li></ul>
+</div></section>
+<section class="band alt"><div class="wrap prose">
+  <h2>Цена за час или за м²</h2>
+  <p>Клиенту удобнее цена за м² или за всю работу, а вам нужно знать часы. Например, если мастер за день укладывает 8 м² плитки, а час стоит 25 €, день стоит 200 €, значит один м² — 25 €. Подготовку, затирку и резку считайте отдельно.</p>
+</div></section>
+<section class="band"><div class="wrap prose">
+  <h2>Вопросы</h2>
+  <details><summary>Включать ли материалы в цену часа?</summary><p>Нет. Материалы пишите отдельными строками. Иначе трудно сравнить работы и объяснить клиенту, за что он платит.</p></details>
+  <details><summary>Что делать, если конкурент дешевле?</summary><p>Посмотрите, учёл ли он подготовку, мусор, гарантию и налоги. Часто дешёвое предложение просто короче. Понятный список того, что входит, помогает больше, чем скидка.</p></details>
+  <details><summary>Как часто пересчитывать?</summary><p>Хотя бы раз в год и каждый раз, когда меняются зарплаты, налоги, цена топлива или число работников.</p></details>
+</div></section>
+<section class="band alt"><div class="wrap tool-cta">
+  <h2>Нужна смета на всю работу?</h2>
+  <p class="lead">Пришлите чертежи и фото — посчитаем каждый м², работу и материал и пришлём полную смету в Excel и PDF от имени вашей компании. За 1 рабочий день, от 49 €.</p>
+  <div class="cta"><a class="btn pri" href="/ru/#zakaz">Заказать смету</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Другие страницы для подрядчиков</h2>
+  <div class="trades pics"><div><a class="th" href="/ru/contractors/estimate-template/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-template-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/ru/contractors/estimate-template/">Образец сметы и шаблон в Excel</a></h3><p>Шаблон Excel с формулами и листом предложения</p></div><div><a class="th" href="/ru/contractors/how-to-estimate-a-construction-job/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-estimate-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/ru/contractors/how-to-estimate-a-construction-job/">Как составить смету на строительные работы</a></h3><p>От осмотра до предложения клиенту</p></div><div><a class="th" href="/ru/contractors/markup-margin-calculator/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-markup-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/ru/contractors/markup-margin-calculator/">Калькулятор наценки и маржи</a></h3><p>Почему наценка 20 % — это не маржа 20 %</p></div><div><a class="th" href="/ru/contractors/quantity-takeoff/" tabindex="-1" aria-hidden="true"><img src="/img/g/b-takeoff-s.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></a><h3><a href="/ru/contractors/quantity-takeoff/">Как посчитать объёмы работ по чертежам</a></h3><p>Площади, периметры и количество без ошибок</p></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Услугу оказывает MB Tomeris, код предприятия 304221999, Marių g. 16-209a, 52250 Kaunas, Литва</span>
+  <span>Контакты: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия услуги</a></span>
+</div></footer>
+<script src="/tools/calc.js?v=3"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
