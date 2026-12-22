@@ -42,9 +42,43 @@ const UN = { lt: { m2: 'm²', m: 'm', pc: 'vnt.' }, en: { m2: 'm²', m: 'm', pc:
 const table = (th, rows) => `<table><thead><tr>${th.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const src = (label, list) => `<p class="note">${label}: ${list.map(([n, u, y], i) => `${i + 1} – <a href="${u}" rel="nofollow noopener" target="_blank">${n}</a>${y ? ` (${y})` : ''}`).join(', ')}.</p>`;
 const L = { lt: 0, en: 1, ru: 2 };
+// Airija (contractors/construction-costs-ireland/). Trade Source: „labour allowances“, viršutinė riba dažnai su „+“.
+SRC.ie = [['Trade Source IRE', 'https://tradesourceire.ie/tradesmen-prices-ireland-2026/', '2026'], ['Tradesmen.ie', 'http://blog.tradesmen.ie/2025/10/carpentry-work-guide-prices-ireland-2025/', '2025'], ['Emergency Trade Connect, Dublin', 'https://emergencytrade.ie/trade/plastering-services-dublin', ''], ['OnlineTradesmen: extensions', 'https://www.onlinetradesmen.ie/Blog/house-extension-cost-ireland-2026.aspx', '2026'], ['OnlineTradesmen: bathrooms', 'https://www.onlinetradesmen.ie/Blog/bathroom-renovation-costs-ireland-2026.aspx', '2026']];
+const IEJ = [
+  ['Grindų plytelės', 'Floor tiling', 'Плитка на полу', '35–60', 'm2', '1'], ['Sienų plytelės', 'Wall tiling', 'Плитка на стенах', '40–70', 'm2', '1'],
+  ['Didelio formato plytelės', 'Large-format tiles', 'Крупноформатная плитка', '50–90', 'm2', '1'], ['Senų plytelių nuėmimas', 'Removing existing tiles', 'Снятие старой плитки', '15–30', 'm2', '1'],
+  ['Kambario glaistymas (skim)', 'Skimming a standard room', 'Шпаклёвка комнаты (skim)', '500–900', 'pc', '1, 3'], ['Gipso kartonas ant sienų', 'Dry lining', 'Обшивка гипсокартоном', '40–70', 'm2', '1'],
+  ['Fasado tinkavimas', 'External rendering', 'Штукатурка фасада', '50–100', 'm2', '1'], ['Miegamojo dažymas', 'Painting a bedroom', 'Покраска спальни', '250–500', 'pc', '1'],
+  ['Laminato klojimas', 'Fitting laminate', 'Укладка ламината', '20–35', 'm2', '1, 2'], ['Medinės grindys', 'Fitting a timber floor', 'Деревянный пол', '30–60', 'm2', '1'],
+  ['Grindjuostės, apvadai', 'Skirting or architrave', 'Плинтусы, наличники', '10–25', 'm', '1'], ['Vidaus durys', 'Hanging an internal door', 'Межкомнатная дверь', '100–200', 'pc', '1, 2'],
+  ['Naujas elektros lizdas', 'New socket', 'Новая розетка', '100–180', 'pc', '1'], ['Radiatoriaus montavimas', 'Installing a radiator', 'Установка радиатора', '250–500', 'pc', '1']
+];
+const IEH = [
+  ['Statybininkas', 'Builder', 'Строитель', '30–55', '240–420'], ['Plytelių klojėjas', 'Tiler', 'Плиточник', '35–60', '–'], ['Tinkuotojas', 'Plasterer', 'Штукатур', '30–50', '220–350'],
+  ['Dažytojas', 'Painter', 'Маляр', '30–50', '200–350'], ['Dailidė', 'Carpenter', 'Плотник', '45–75', '–'], ['Elektrikas', 'Electrician', 'Электрик', '50–80', '–'], ['Santechnikas', 'Plumber', 'Сантехник', '50–100', '–']
+];
+const IEP = [
+  ['Vieno aukšto priestatas, Airija', 'Single-storey rear extension, national', 'Пристройка, 1 этаж, Ирландия', '1 500–2 200 / m²', '4'], ['Vieno aukšto priestatas, Dublinas', 'Single-storey rear extension, Dublin', 'Пристройка, 1 этаж, Дублин', '1 800–2 500 / m²', '4'],
+  ['Dviejų aukštų priestatas, Airija', 'Two-storey rear extension, national', 'Пристройка, 2 этажа, Ирландия', '2 000–2 500 / m²', '4'], ['Visas vonios remontas', 'Full bathroom renovation', 'Полный ремонт ванной', '10 000–18 000', '5'],
+  ['Virtuvės remontas', 'Kitchen renovation', 'Ремонт кухни', '13 000–28 000', '1'], ['Palėpės įrengimas', 'Attic conversion', 'Чердак под жильё', '22 000–50 000', '1'], ['Elektros keitimas, 3 miegamųjų namas', 'Rewiring a 3-bed house', 'Замена проводки, дом с 3 спальнями', '6 000–10 000', '1']
+];
+const TX = { lt: ['Darbas', 'Kaina, €', 'Šaltiniai', 'Meistras', 'Valanda, €', 'Diena, €'], en: ['Work', 'Price, €', 'Sources', 'Trade', 'Per hour, €', 'Per day, €'], ru: ['Работа', 'Цена, €', 'Источники', 'Мастер', 'Час, €', 'День, €'] };
+const sp = (s, l) => l === 'en' ? s.replace(/(\d) (\d{3})/g, '$1,$2') : l === 'ru' ? s.replace('m²', 'м²') : s;
+// Terminai puslapiui contractors/estimates-abroad/: lt, ru, en, norvegų (bokmål), vokiečių
+const TERMS = [
+  ['Sąmata', 'Смета', 'Estimate', 'Kostnadsoverslag', 'Kostenvoranschlag'], ['Kainos pasiūlymas', 'Коммерческое предложение', 'Quote', 'Tilbud', 'Angebot'],
+  ['Darbas', 'Работа', 'Labour', 'Arbeid', 'Arbeitskosten'], ['Medžiagos', 'Материалы', 'Materials', 'Materialer', 'Material'], ['Kiekis', 'Количество', 'Quantity', 'Mengde', 'Menge'],
+  ['Griovimas', 'Демонтаж', 'Demolition', 'Riving', 'Abbruch'], ['Tinkavimas', 'Штукатурка', 'Plastering', 'Pussing', 'Verputzen'], ['Glaistymas', 'Шпаклёвка', 'Skimming / filling', 'Sparkling', 'Spachteln'],
+  ['Dažymas', 'Покраска', 'Painting', 'Maling', 'Streichen'], ['Plytelių klijavimas', 'Укладка плитки', 'Tiling', 'Flislegging', 'Fliesenlegen'], ['Hidroizoliacija', 'Гидроизоляция', 'Waterproofing', 'Membran', 'Abdichtung'],
+  ['Gipso kartonas', 'Гипсокартон', 'Plasterboard', 'Gipsplater', 'Gipskarton'], ['Šiukšlių išvežimas', 'Вывоз мусора', 'Waste removal', 'Bortkjøring av avfall', 'Entsorgung'], ['Papildomi darbai', 'Дополнительные работы', 'Variations / extras', 'Tilleggsarbeid', 'Nachtrag'], ['PVM', 'НДС', 'VAT', 'MVA', 'MwSt.']
+];
 module.exports = {
   CHECKED,
   fill: (h, l) => h
+    .replace('{IE_JOBS}', () => table(TX[l].slice(0, 3), IEJ.map(x => [x[L[l]], x[4] === 'pc' ? x[3] : `${x[3]} / ${UN[l][x[4]]}`, x[5]])) + src(TX[l][2], SRC.ie))
+    .replace('{IE_HOURS}', () => table(TX[l].slice(3), IEH.map(x => [x[L[l]], x[3], x[4]])))
+    .replace('{IE_PROJ}', () => table(TX[l].slice(0, 3), IEP.map(x => [x[L[l]], sp(x[3], l), x[4]])))
+    .replace('{TERMS}', () => `<div class="tscroll"><table><thead><tr>${(l === 'en' ? ['English', 'Norsk', 'Deutsch'] : [l === 'lt' ? 'Lietuviškai' : 'По-русски', 'English', 'Norsk', 'Deutsch']).map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${TERMS.map(t => '<tr>' + (l === 'en' ? t.slice(2) : [t[l === 'lt' ? 0 : 1], ...t.slice(2)]).map(x => `<td>${x}</td>`).join('') + '</tr>').join('')}</tbody></table></div>`)
     .replace('{RATES_LT}', () => table(TH[l], LT.map(r => [r[L[l]], `${r[3]} / ${UN[l][r[4]]}`, r[5]])) + src(TH[l][2], SRC.lt))
     .replace('{RATES_US}', () => table(['Work', 'Labor per sq ft', 'Sources'], US) + src('Sources', SRC.us))
     .replace('{RATES_UKD}', () => table(['Trade', 'Per day', 'Per hour'], UKD))
