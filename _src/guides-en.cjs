@@ -1,0 +1,187 @@
+// Vadovų tekstai angliškai (laukai – žr. guides-lt.cjs).
+module.exports = {
+  tile: {
+    title: 'How to Tile a Wall or Floor: Steps, Drying Times, Mistakes',
+    desc: 'How to tile a bathroom wall or floor step by step: preparation, waterproofing, adhesive coverage, grouting, drying times and common mistakes. With a tile calculator.',
+    h1: 'How to tile a wall or floor, step by step', card: 'From preparation to grout',
+    lead: 'Tiles are only as good as the surface under them. More than half of the job is preparation: getting it flat, primed and waterproof. Here is the full sequence for walls and floors.',
+    layersT: 'Layers in a wet room', layers: ['Wall or screed', 'Primer', 'Waterproofing, 2 coats', 'Tile adhesive', 'Tile and grout'],
+    tools: ['Spirit level or laser level', '2 m (6 ft) straightedge', 'Notched trowel, 8–12 mm (5/16–1/2 in)', 'Mixing paddle and bucket', 'Tile cutter, angle grinder with a diamond blade', 'Spacers or a levelling system', 'Grout float and sponge'],
+    steps: [
+      ['Check the surface', 'Hold a long straightedge in several places. If the gap is more than about 3 mm (1/8 in), level the surface first – adhesive is not made to fill deep hollows. The base must be dry, solid and free of dust. Scrape off any flaking paint.'],
+      ['Prime', 'Use a deep-penetrating primer on absorbent surfaces such as plaster, drywall and concrete, and a gritty bonding primer on smooth, non-absorbent ones. Let it dry for the time given on the label.'],
+      ['Waterproof wet areas', 'Apply two coats of waterproofing membrane in the shower, around the bath and on the bathroom floor. Wait for the first coat to dry. Bed sealing tape into the corners and wall-to-floor joints and put collars around pipes.'],
+      ['Plan the layout', 'Lay the tiles out dry or draw them. Avoid slivers narrower than half a tile at the edges. On a wall, start from a straight batten at the second row and fix the bottom row last.'],
+      ['Spread adhesive and set the tiles', 'Spread with the flat side of the trowel, then comb with the notched side, all ridges in one direction. Cover only what you can tile in 10–15 minutes. Butter the back of large tiles too (from about 60 cm / 24 in). Press each tile and slide it slightly across the ridges.'],
+      ['Check the coverage', 'Lift a fresh tile now and then. Adhesive should cover at least 80% of the back in dry rooms and about 95% in wet areas and outdoors. If it does not, use a larger notch.'],
+      ['Grout', 'Grout when the adhesive has set, usually after 24 hours. Push the grout in diagonally to the joints and wipe with a well-wrung damp sponge after 10–20 minutes. Use silicone, not grout, in corners and where the wall meets the floor.']
+    ],
+    times: [['Primer', '1–4 hours'], ['Waterproofing, each coat', '2–6 hours; up to 24 hours before tiling'], ['Adhesive before grouting', 'about 24 hours'], ['Grout before using the shower', '3–7 days']],
+    mistakes: ['Adhesive in dabs: voids are left behind and the tile cracks or comes loose.', 'No waterproofing because “grout is waterproof”. It is not.', 'Grout instead of silicone in corners – it cracks within months.', 'Too much water in the grout, which leaves the colour patchy.', 'No movement gap along the walls on large floors.'],
+    price: ['Levelling and priming the base', 'Waterproofing with tapes and collars', 'Cut-outs for sockets, pipes and the drain', 'Edges: mitred corners or trims', 'Silicone, removal of old tiles and waste disposal'],
+    faq: [['Can you tile over existing tiles?', 'Yes, if the old tiles are firmly fixed and do not sound hollow when tapped. Degrease and roughen them, use a bonding primer and a flexible adhesive (C2 or a polymer-modified thin-set). Remember the floor will rise by about 1–1.5 cm (1/2 in).'],
+      ['How wide should grout joints be?', 'For rectified tiles usually 1.5–2 mm (1/16 in) on walls and 2–3 mm (1/8 in) on floors, and 5 mm (3/16 in) or more outdoors. Never lay tiles with no joint at all.'],
+      ['Should I tile the walls or the floor first?', 'Usually the walls first, leaving out the bottom row, then the floor, then the bottom wall row. This protects the new floor and gives a neat joint.']]
+  },
+  drywall: {
+    title: 'How to Install Drywall: Studs, Boards, Taping and Mudding',
+    desc: 'How to hang drywall step by step: metal studs, spacing, screws, offset joints, taping and mudding, drying times and the mistakes that cause cracks. With a calculator.',
+    h1: 'How to install drywall, step by step', card: 'Studs, boards, tape and mud',
+    lead: 'Partition, ceiling or lined wall, the sequence is the same: a straight frame, boards screwed on correctly and taped joints. When drywall cracks a year later, one of those three was usually skipped.',
+    layersT: 'What is inside a partition', layers: ['Drywall board, 12.5 mm (1/2 in)', 'Metal studs, 60 cm (24 in) centres', 'Mineral wool between the studs', 'Drywall board, 12.5 mm (1/2 in)', 'Joint tape and compound'],
+    tools: ['Laser level or spirit level', 'Screw gun with a depth stop', 'Tin snips', 'Utility knife and long straightedge', 'Rasp for board edges', '15 and 25 cm (6 and 10 in) taping knives', 'Wall anchors and 25 mm (1 in) drywall screws'],
+    steps: [
+      ['Mark the lines', 'Mark the partition on the floor, walls and ceiling with a laser. Mark the door and any place where something heavy will hang, because it will need backing.'],
+      ['Fix the tracks', 'Stick sealing tape under the floor and ceiling tracks to reduce sound transfer. Fix them every 60–80 cm (24–32 in).'],
+      ['Set the studs', 'Space the studs at 60 cm (24 in), or 40 cm (16 in) under tiles. Cut them 10–15 mm (about 1/2 in) shorter than the height and face them all the same way. Use heavier studs at the door.'],
+      ['Board the first side', 'Leave a gap of about 10 mm (3/8 in) above the floor. Drive a screw about every 25 cm (10 in) on walls and every 17–20 cm (7–8 in) on ceilings, at least 10 mm (3/8 in) from the edge. The head should sit just below the paper without tearing it.'],
+      ['Add cables and insulation', 'Run cables and pipes, fit backing for cabinets or a TV and fill the cavities with mineral wool. Have the wiring checked before you close the wall.'],
+      ['Board the second side', 'Shift the joints by one stud so they do not sit opposite the joints on the first side. Avoid places where four corners meet, and never put a joint in line with the corner of a door.'],
+      ['Tape and mud the joints', 'Bevel and prime cut edges. Fill the joint, press in the tape, let it dry, then add a second, wider coat and a finishing coat. Sand with 120–180 grit.']
+    ],
+    times: [['Boards acclimatising in the room', '24–48 hours'], ['Setting-type compound, each coat', '2–12 hours (see the bag)'], ['Ready-mixed compound, each coat', 'about 24 hours'], ['Before priming and painting', 'when the joints are evenly white']],
+    mistakes: ['Joints filled without tape. They crack.', 'Studs too far apart under tiles on a single board: the wall flexes.', 'Standard board in a bathroom instead of moisture-resistant.', 'Boards resting on the floor and soaking up water.', 'No backing for the kitchen cabinets.'],
+    price: ['Sealing tape and anchors', 'Framing around the door', 'Insulation and a second layer of board', 'Corner beads, tape and every coat of compound', 'Access panels and cut-outs for lights'],
+    faq: [['One or two layers of drywall?', 'One layer each side is enough for an ordinary partition. Use two for sound insulation, under tiles or where heavy things will hang.'],
+      ['Can drywall be glued straight to a wall?', 'Yes, on a dry and fairly flat wall, with gypsum adhesive. For a cold outside wall a frame with insulation and a vapour barrier is the better choice.'],
+      ['How much weight can drywall hold?', 'It depends on the anchor and the board. One metal toggle or hollow-wall anchor usually holds 20–30 kg (45–65 lb), but for cabinets it is better to build in timber or metal backing.']]
+  },
+  paint: {
+    title: 'How to Paint a Room: Steps, Order and Drying Times',
+    desc: 'How to paint walls and a ceiling without streaks: preparation, primer, the right order, rolling, how long paint takes to dry and how many coats. With a paint calculator.',
+    h1: 'How to paint a room, step by step', card: 'No streaks: preparation, order, drying',
+    lead: 'A good finish depends less on expensive paint and more on preparation and on keeping a wet edge while you roll. Here is the whole order, from the first dab of filler to the second coat.',
+    layersT: 'Layers', layers: ['Dry, sanded wall', 'Primer', 'First coat of paint', 'Second coat of paint'],
+    tools: ['Roller with a 10–12 mm (3/8–1/2 in) nap and an extension pole', '5 cm (2 in) angled brush', 'Paint tray or bucket with a grid', 'Painter\'s tape and dust sheets', 'Filler, filling knife, 150–220 grit paper', 'A bright lamp to light the wall from the side'],
+    steps: [
+      ['Clear and cover the room', 'Move the furniture to the middle and cover it. Switch the power off and take off the socket covers. Tape the skirting, windows and doors.'],
+      ['Repair the surface', 'Fill holes and cracks, let them dry and sand. Hold a lamp to the side of the wall to see every bump. Wash off kitchen grease and cover soot and water stains with a stain-blocking primer.'],
+      ['Prime', 'Always prime new plaster, filler and drywall, otherwise the paint soaks in unevenly and leaves patches. New plaster must dry out fully first, which can take up to 4 weeks.'],
+      ['Start with the ceiling', 'The order is ceiling, walls, then the trim. Paint the ceiling from the window into the room, so that roller marks show less.'],
+      ['Cut in the edges', 'Brush a band of 5–7 cm (2–3 in) in the corners and along the ceiling. Do not cut in the whole room at once: do one wall and roll it straight away while the edge is wet.'],
+      ['Roll the walls', 'Load the roller and press it well on the grid. Work in sections about 1 m (3 ft) wide, each time rolling back into the wet edge. Finish with light strokes in one direction, from top to bottom.'],
+      ['Second coat', 'Wait for the time on the can, usually 2–4 hours, and repeat. Pull the tape off at 45° while the last coat is still slightly wet.']
+    ],
+    times: [['Water-based (latex, emulsion): dry to touch', 'about 1 hour'], ['Before the second coat', '2–4 hours'], ['Oil-based (alkyd), each coat', '16–24 hours'], ['Can be washed and scrubbed', 'after 2–4 weeks']],
+    mistakes: ['Painting over damp filler or plaster. The paint blisters.', 'Touching up a spot that is already drying, which leaves a visible patch.', 'Too little paint on the roller. It leaves streaks.', 'Two different batches on one wall. Mix the cans together first.', 'Painting in direct sun or below +10 °C (50 °F).'],
+    price: ['Filling, sanding and dust removal', 'Primer', 'Covering, tape and sheets', 'The second coat, and a third for strong colours', 'Window reveals, pipes and radiators'],
+    faq: [['How long does paint take to dry?', 'Water-based wall paint is dry to the touch in about 1 hour and can take a second coat after 2–4 hours. It cures fully in 2–4 weeks. Oil-based paint needs 16–24 hours between coats. Cool or damp rooms take longer.'],
+      ['How many coats of paint do I need?', 'Usually two. Plan three when you go from a dark to a light colour or use a strong red or yellow. One is enough only when refreshing the same colour.'],
+      ['Which paint finish should I choose?', 'Matt hides uneven walls best and suits ceilings and bedrooms. For kitchens, hallways and children\'s rooms choose a washable paint with a slight sheen, such as eggshell or satin.']]
+  },
+  plaster: {
+    title: 'How to Skim Coat a Wall: Steps, Drying Time, Sanding',
+    desc: 'How to skim coat a wall before painting: primer, base and finish coats, layer thickness, drying time, sanding grit and the mistakes to avoid. With a plaster calculator.',
+    h1: 'How to skim coat a wall, step by step', card: 'Base coat, finish, drying and sanding',
+    lead: 'You only see how good a skim coat is once the wall is painted. Two thin coats are nearly always better than one thick one. Here is the sequence, from primer to a wall that is ready to paint.',
+    layersT: 'Layers', layers: ['Plaster, concrete or drywall', 'Primer', 'Base coat, 2–5 mm (up to 3/16 in)', 'Finish coat, 0.5–2 mm (up to 1/16 in)', 'Primer before painting'],
+    tools: ['Wide blade, 40–60 cm (16–24 in), and a narrow one, 10 cm (4 in)', 'Mixing paddle and a clean bucket', '2 m (6 ft) straightedge', 'Roller for the primer', 'Sander or sanding block, 120–220 grit', 'A lamp to light the wall from the side', 'Dust mask (FFP2 or N95) and goggles'],
+    steps: [
+      ['Check the wall', 'Hold a long straightedge against it. Unevenness up to about 5 mm (3/16 in) can be skimmed. If it is more, plaster the wall first: thick filler is expensive and cracks.'],
+      ['Clean and prime', 'Remove old wallpaper, loose paint and dust. Apply a deep-penetrating primer and let it dry. Protect the outside corners with beads.'],
+      ['Fill holes and joints', 'Fill cable chases and deep holes separately, a day before the main coat. Reinforce cracks and joints with tape.'],
+      ['Mix the compound', 'Add powder to water, not water to powder. Mix at low speed, wait about 5 minutes and mix again. Prepare only what you can use within the working time on the bag.'],
+      ['Apply the base coat', 'Spread it with the wide blade from the bottom up, held at a shallow angle. Overlap each strip with the previous one. Knock off small ridges once the coat is dry.'],
+      ['Apply the finish coat', 'When the base is dry, remove the dust and spread a thin finish coat, ideally at right angles to the first. Press the blade harder: this coat only fills pores and scratches.'],
+      ['Sand and prime', 'Sand with 150 grit, then 180–220, with the lamp held to the side. Vacuum the dust and prime. Only then paint or hang wallpaper.']
+    ],
+    times: [['Primer', '2–4 hours'], ['Gypsum base coat, 2–3 mm', 'about 24 hours'], ['Ready-mixed finish, 1 mm', '6–24 hours'], ['New plaster before skimming', 'about 1 day per mm of thickness']],
+    mistakes: ['One thick coat instead of two thin ones.', 'No primer: the wall pulls the water out too fast and the coat cracks.', 'Sanding without a side light, so bumps appear only after painting.', 'A dirty bucket. Dried lumps leave scratches.', 'Gypsum filler under tiles in a wet area.'],
+    price: ['Priming before and after', 'Corner beads, window and door reveals', 'Joint tape and mesh', 'Sanding and dust removal', 'Covering floors and windows'],
+    faq: [['How many skim coats do I need?', 'Usually two, a base and a finish. Flat drywall under wallpaper may need only the joints and one thin coat, while gloss paint often needs three.'],
+      ['How long does a skim coat take to dry?', 'A 2–3 mm gypsum coat dries in about a day at 20 °C (68 °F) with ventilation. In a cool or damp room allow 2–3 days. It is dry when the colour is evenly light.'],
+      ['What is the difference between plastering and skim coating?', 'Plaster levels large unevenness in a layer of 8–20 mm (5/16–3/4 in). A skim coat makes the surface smooth in 1–5 mm. Plaster first, then skim.']]
+  },
+  concrete: {
+    title: 'How to Pour a Concrete Slab: Base, Rebar, Joints, Curing',
+    desc: 'How to pour a concrete slab step by step: base, forms, reinforcement, pouring, finishing, joints and curing, plus how long concrete takes to set. With a calculator.',
+    h1: 'How to pour a concrete slab, step by step', card: 'Base, mesh, pouring and curing',
+    lead: 'Concrete does not forgive rushing: once it is poured, it is too late to correct the base. This is the sequence for a small slab, such as a patio, shed, path or garage floor. House foundations and load-bearing parts need an engineer\'s design.',
+    layersT: 'Layers of a slab', layers: ['Compacted soil', 'Crushed stone or gravel, 10–20 cm (4–8 in)', 'Plastic sheet or geotextile', 'Steel mesh on spacers', 'Concrete, 10–15 cm (4–6 in)'],
+    tools: ['Plate compactor', 'Form boards, stakes and screws', 'Laser level', 'Straight board or vibrating screed', 'Float and steel trowel', 'Concrete mixer or ready-mix delivery', 'Rubber boots, gloves and goggles'],
+    steps: [
+      ['Prepare the base', 'Dig out the topsoil, add 10–20 cm (4–8 in) of crushed stone and compact it in layers of about 10 cm (4 in). If the base is not evenly firm, the slab will crack however good the concrete is.'],
+      ['Set the forms', 'The top edge of the boards is the surface of the slab. Outdoors, slope it 1–2% away from the building (1–2 cm per metre, 1/8–1/4 in per foot). Stake the forms every 60–80 cm (2–3 ft), because wet concrete pushes hard.'],
+      ['Lay the sheet and the mesh', 'Overlap the plastic by about 20 cm (8 in). Put the mesh on spacers so that it ends up inside the concrete, not on the ground. Overlap the mesh sheets by at least one square.'],
+      ['Pour', 'Start in the farthest corner and spread the concrete with a shovel straight away. Do not add water to make it easier: it weakens the concrete. Work a rod or a vibrator along the edges to let the air out.'],
+      ['Level and finish', 'Pull a straight board along the forms with a sawing motion. Wait until the surface water has gone, then float. Outdoors, drag a broom over it so it is not slippery.'],
+      ['Cut control joints', 'Cut them within 6–24 hours, a quarter of the slab deep. Space them 24–36 times the thickness: about 2.4–3.6 m (8–12 ft) for a 10 cm (4 in) slab. Separate the slab from the house with a foam strip.'],
+      ['Cure', 'Keep the concrete damp for at least 7 days by watering it or covering it with plastic. Protect it from sun, wind and frost. Do not pour below +5 °C (40 °F) without special measures.']
+    ],
+    times: [['You can walk on it', 'after 24–48 hours'], ['Remove the edge forms', 'after 1–3 days'], ['Light car', 'after 7–10 days'], ['Design strength', 'after 28 days']],
+    mistakes: ['Water added on site to make it flow.', 'Mesh lying on the ground, where it does nothing.', 'A base that was not compacted.', 'No control joints: the slab cracks where it likes.', 'Concrete left uncovered on a hot day.'],
+    price: ['Digging out and removing soil', 'Crushed stone and compaction', 'Forms and their removal', 'Mesh, spacers and plastic sheet', 'Pump or small-load charge, joint cutting'],
+    faq: [['How thick should a concrete slab be?', 'Usually 10 cm (4 in) for a path or patio and 12–15 cm (5–6 in) for a light car. For heavier loads and buildings an engineer sets the thickness and the reinforcement.'],
+      ['Should I use bags or ready-mix?', 'Up to about 0.5–1 m³ (0.7–1.3 yd³) you can mix it yourself. One cubic metre takes about 85–90 bags of 25 kg, so for more than that a delivery is nearly always cheaper and faster.'],
+      ['How long does concrete take to set?', 'You can walk on it after 24–48 hours. After 7 days it has roughly 70% of its strength, and it reaches its design strength at 28 days. Cold weather slows this down.']]
+  },
+  floor: {
+    title: 'How to Install Laminate and Vinyl Plank Flooring: Steps',
+    desc: 'How to lay laminate or click vinyl plank flooring: subfloor, moisture, underlay, expansion gap, staggered joints, doorways and skirting. With a flooring calculator.',
+    h1: 'How to install laminate flooring, step by step', card: 'Subfloor, underlay, gaps and doorways',
+    lead: 'You can lay laminate or click vinyl planks in a day if the subfloor is flat and dry. Most later problems, such as creaking, lifting and open joints, start before the first plank goes down.',
+    layersT: 'Layers on concrete', layers: ['Screed or concrete', 'Vapour barrier, 0.2 mm (8 mil)', 'Underlay, 2–3 mm (1/8 in)', 'Laminate'],
+    tools: ['2 m (6 ft) straightedge and a moisture meter', 'Saw or laminate cutter', 'Spacers, 8–10 mm (5/16–3/8 in)', 'Tapping block and hammer', 'Pull bar for the last row', 'Tape measure, square and pencil'],
+    steps: [
+      ['Check the subfloor', 'It should not be out by more than 2–3 mm over 2 m (1/8 in over 6 ft). Fill deeper hollows with self-levelling compound and let it dry. A cement screed should read no more than about 2% CM before laying, or 1.8% with underfloor heating.'],
+      ['Let the planks acclimatise', 'Leave the unopened packs lying flat for 48 hours in the room where you will lay them, at about 18–22 °C (65–72 °F).'],
+      ['Lay the vapour barrier and underlay', 'On concrete, start with the plastic sheet, overlap it by about 20 cm (8 in) and tape it. Then lay the underlay edge to edge, not overlapping. If the underlay already has a barrier, you do not need a separate one. Click vinyl usually needs its own thin underlay or none.'],
+      ['Plan the rows', 'Run the planks along the light from the window. Measure the room: if the last row would be narrower than 5 cm (2 in), cut the first row down too. Mix planks from several packs.'],
+      ['Lay the planks', 'Leave an 8–10 mm (5/16–3/8 in) gap at every wall, pipe and door frame. Offset the end joints by at least 30 cm (12 in) between rows. Angle the planks in and tap gently through the block, never directly on the locking edge.'],
+      ['Doors and pipes', 'Undercut the door frame so that the plank slides under it. Drill the hole for a pipe 16–20 mm (about 3/4 in) wider than the pipe. In doorways and in rooms longer than 8–10 m (26–33 ft), leave a gap and cover it with a profile.'],
+      ['Fit the skirting', 'Take out the spacers. Fix the skirting to the wall, not to the floor, because laminate has to move freely. Do not fill the gap with silicone or foam.']
+    ],
+    times: [['Acclimatising the planks', '48 hours'], ['Self-levelling compound, 3–5 mm', '1–3 days'], ['New cement screed, 5 cm (2 in)', 'about 5–8 weeks'], ['Walking on the laminate', 'straight away']],
+    mistakes: ['No gap at the wall or under the door frame: the floor lifts in summer.', 'Laying on damp concrete without a vapour barrier.', 'Two layers of underlay to make it softer. The locks break.', 'Kitchen units pinning the floor down.', 'An uneven subfloor that makes the planks creak.'],
+    price: ['Removing the old floor', 'Levelling and priming the subfloor', 'Vapour barrier and underlay', 'Door trimming, thresholds and profiles', 'Skirting with corners and fixings'],
+    faq: [['Can you lay laminate over tiles?', 'Yes, if the tiles are firm and flat. Fill wide joints and hollows, then lay the underlay. Check that the doors will still open.'],
+      ['Is laminate suitable for underfloor heating?', 'Most types are if the pack says so. Use a thin underlay that lets heat through and keep the floor surface at 27 °C (81 °F) or below.'],
+      ['How much extra laminate should I buy?', 'Buy 7–10% extra for a straight layout and about 15% for a diagonal one. Keep one pack for repairs, because the same pattern may not be sold in a few years.']]
+  },
+  brick: {
+    title: 'How to Lay Bricks and Blocks: First Course, Bond, Joints',
+    desc: 'How to lay bricks or build a block wall step by step: first course, damp-proof course, bond, joint thickness, lintels and weather. With a brick and block calculator.',
+    h1: 'How to lay bricks and blocks, step by step', card: 'First course, bond and lintels',
+    lead: 'The first course decides the quality of the wall: if it is level, the rest goes up easily. This is the sequence for a small wall or partition. The thickness, reinforcement and lintels of load-bearing walls come from the design.',
+    layersT: 'The bottom of the wall', layers: ['Foundation or slab', 'Damp-proof course', 'Levelling mortar bed, 1–3 cm (3/8–1 1/4 in)', 'First course of blocks', 'Thin-bed adhesive or mortar and the next courses'],
+    tools: ['Laser level, spirit level, plumb line', 'String line and corner profiles', 'Brick trowel or a notched scoop for blocks', 'Rubber mallet', 'Block saw or angle grinder', 'Mixer and buckets'],
+    steps: [
+      ['Check the base', 'Find the highest point of the foundation with a laser and start from there. Clean it and lay the damp-proof course with laps of at least 10–15 cm (4–6 in). It stops moisture rising into the wall.'],
+      ['Set out dry', 'Mark the wall line, doors and windows. Lay the first course without mortar and see where you will have to cut. This avoids thin slivers next to openings.'],
+      ['Lay the first course', 'Start at the corners. Bed the blocks in cement mortar and level them in every direction, even if the rest of the wall uses thin-bed adhesive. Give this course all the time it needs.'],
+      ['Lay the next courses', 'Stretch a line between the corners. Joints are about 10 mm (3/8 in) for bricks and 1–3 mm for accurate aerated concrete blocks with adhesive. Brush the dust off the course before spreading adhesive.'],
+      ['Keep the bond', 'Vertical joints must not line up in neighbouring courses. Offset bricks by half, or at least a quarter, and blocks by at least about 10 cm (4 in). Tie a partition to the main wall every 2–3 courses.'],
+      ['Set the lintels', 'Put lintels over the openings. The manufacturer or the design gives the bearing length, usually 15–25 cm (6–10 in) on each side. Aerated concrete is often reinforced under windows.'],
+      ['Protect the wall', 'With mortar, do not go higher than about 1.2–1.5 m (4–5 ft) a day, or the fresh joints will squeeze out. Cover the top against rain. Below +5 °C (40 °F) use a winter mix or wait.']
+    ],
+    times: [['First course before continuing', '1–3 hours, or the next day'], ['Thin-bed adhesive: time to adjust', 'about 10–15 minutes'], ['Mortar before a larger load', 'from 7 days'], ['Full strength', 'about 28 days']],
+    mistakes: ['A crooked first course corrected with thick joints higher up.', 'Very dry bricks not dampened on a hot day: they pull the water out of the mortar.', 'Empty vertical joints that let wind and noise through.', 'A partition built tight to the floor above. Leave 1–2 cm (1/2–3/4 in) and fill it with foam.', 'Lintels with too little bearing.'],
+    price: ['Damp-proof course and the first-course mortar', 'Lintels and reinforcement', 'Wall ties, connectors and insulation', 'Scaffolding and lifting the materials', 'Cutting, waste and finishing the openings'],
+    faq: [['Should I use adhesive or mortar for blocks?', 'Use thin-bed adhesive with 1–3 mm joints for accurate aerated concrete and ground clay blocks. Use mortar with joints of about 10 mm (3/8 in) for concrete blocks. The first course always goes on mortar.'],
+      ['How much can be built in a day?', 'An experienced team of two usually builds 10–20 m² (110–215 ft²) of large-block wall a day. Openings, corners and cuts slow this down a lot.'],
+      ['Can you lay bricks in winter?', 'Yes, if the mix is rated for the temperature, the bricks are not frozen and the wall is covered. Ordinary mixes are made for +5 °C (40 °F) and above.']]
+  },
+  wallpaper: {
+    title: 'How to Hang Wallpaper (and Remove the Old One First)',
+    desc: 'How to hang wallpaper step by step: how to remove old wallpaper, primer, the first strip, pattern matching, corners and drying. With a wallpaper roll calculator.',
+    h1: 'How to hang wallpaper, step by step', card: 'Removal, first strip, pattern, corners',
+    lead: 'Wallpaper forgives less than it seems. Every grain shows through thin paper, and a crooked first strip throws out the whole room. Here is the sequence for non-woven and paper wallpaper, starting with taking off the old one.',
+    layersT: 'Layers', layers: ['Smooth, dry wall', 'Primer', 'Wallpaper paste', 'Wallpaper'],
+    tools: ['Spirit level or laser level', 'Roller and brush for the paste', 'Smoothing tool or brush', 'Seam roller', 'Sharp knife with spare blades', 'Long filling knife as a cutting guide', 'Clean damp sponge'],
+    steps: [
+      ['Remove the old wallpaper', 'Non-woven wallpaper often peels off dry. Soak paper wallpaper with warm water and a little washing-up liquid, wait 10–15 minutes and scrape. Score washable wallpaper first so the water can get in. Wash off the old paste.'],
+      ['Prepare the wall', 'Fill holes, sand and vacuum. Prime the wall: the paste will not dry too fast, and the wallpaper will come off more easily next time. Under light wallpaper the wall must be one even colour.'],
+      ['Check the rolls', 'All rolls must have the same batch number. Find the pattern repeat on the label and see whether the match is straight or offset. Cut the strips 5–10 cm (2–4 in) longer than the wall.'],
+      ['Mark a vertical line', 'Draw a plumb line for the first strip with a level or a laser. Do not trust the corner, as corners are almost never straight. Start at the window and work into the room.'],
+      ['Hang the strips', 'For non-woven wallpaper, roll the paste on the wall, slightly wider than the strip. For paper wallpaper, paste the strip, fold it and wait for the time on the label. Smooth from the middle outwards and butt the seams without stretching.'],
+      ['Corners and sockets', 'In an inside corner, wrap the strip 1–2 cm (1/2 in) onto the next wall and start the next strip from a new vertical line. At sockets, switch the power off, make a cross cut and trim along the box.'],
+      ['Trim the edges', 'Press the excess at the top and bottom with a long filling knife and cut it with a sharp blade. Change blades often, as a blunt one tears. Wipe paste off the surface at once with a damp sponge.']
+    ],
+    times: [['Primer', '4–24 hours'], ['Soaking pasted paper wallpaper', '5–10 minutes (see the label)'], ['Wallpaper drying', '24–48 hours'], ['Windows closed, heating low', 'for the whole drying time']],
+    mistakes: ['A draught or the heating on while drying. The seams open.', 'Rolls from different batches, with a visible difference in shade.', 'The first strip set by the corner instead of a plumb line.', 'Seams pressed too hard, which leaves them shiny.', 'The pattern repeat not counted, so you run one roll short.'],
+    price: ['Removing the old wallpaper', 'Filling and priming', 'Pattern matching and the extra waste', 'Window and door recesses, corners', 'Taking off socket covers, protecting the floor'],
+    faq: [['What is the easiest way to remove wallpaper?', 'Try peeling a corner first, because non-woven types often come off dry. Otherwise wet it with warm water and a little washing-up liquid, wait 10–15 minutes and scrape. A steamer helps with several layers, but use it carefully on drywall.'],
+      ['Which wallpaper is easiest to hang yourself?', 'Non-woven wallpaper with no pattern or a small one. You paste the wall, the strip does not shrink or swell, and it is easy to reposition.'],
+      ['What should I do about bubbles?', 'Small ones often disappear as the paper dries. If any are left after 48 hours, prick them with a fine needle or inject a little paste and press gently.']]
+  }
+};

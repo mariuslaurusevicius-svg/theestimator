@@ -1,0 +1,187 @@
+// Vadovų tekstai lietuviškai. Laukai: title, desc, h1, card, lead, layersT, layers, tools, steps, times, mistakes, price, faq.
+module.exports = {
+  tile: {
+    title: 'Plytelių klijavimas: eiga, įrankiai, džiūvimo laikas, klaidos',
+    desc: 'Kaip klijuoti plyteles žingsnis po žingsnio: paviršiaus paruošimas, hidroizoliacija, klijai, siūlės, džiūvimo laikas ir dažniausios klaidos. Su plytelių skaičiuokle.',
+    h1: 'Plytelių klijavimas žingsnis po žingsnio', card: 'Nuo paviršiaus paruošimo iki siūlių',
+    lead: 'Plytelės laikosi tiek, kiek laikosi pagrindas po jomis. Todėl daugiau nei pusė darbo – paruošimas: lygumas, gruntas ir hidroizoliacija. Žemiau – visa eiga sienoms ir grindims.',
+    layersT: 'Sluoksniai drėgnoje patalpoje', layers: ['Siena arba išlyginamasis sluoksnis', 'Gruntas', 'Hidroizoliacija, 2 sluoksniai', 'Plytelių klijai', 'Plytelė ir siūlių glaistas'],
+    tools: ['Gulsčiukas arba lazerinis nivelyras', '2 m liniuotė', 'Dantyta mentelė (8–12 mm)', 'Maišytuvas ir kibiras', 'Plytelių pjaustyklė, kampinis šlifuoklis su deimantiniu disku', 'Kryžiukai arba lyginimo sistema', 'Guminė mentelė ir kempinė siūlėms'],
+    steps: [
+      ['Patikrinkite pagrindą', 'Pridėkite 2 m liniuotę keliose vietose. Jei tarpas didesnis nei apie 3 mm, paviršių pirma išlyginkite – klijais didelių nelygumų nelyginkite. Pagrindas turi būti sausas, tvirtas ir be dulkių, besilupančius dažus nuvalykite.'],
+      ['Nugruntuokite', 'Geriantį paviršių (tinką, gipso kartoną, betoną) nugruntuokite giluminiu gruntu, lygų ir negeriantį – sukibimą gerinančiu gruntu su smėliu. Palaukite tiek, kiek nurodyta ant pakuotės.'],
+      ['Padarykite hidroizoliaciją', 'Duše, prie vonios ir ant vonios grindų tepkite hidroizoliaciją dviem sluoksniais, antrą – kai pirmas išdžiūvo. Kampuose ir sienos su grindimis sandūroje įklijuokite juostą, ties vamzdžiais – manžetus.'],
+      ['Susiplanuokite išdėstymą', 'Išdėliokite plyteles sausai arba nubraižykite. Stenkitės, kad krašte neliktų siaurų, mažesnių nei pusė plytelės, juostelių. Sienoje pradėkite nuo tiesaus atraminio profilio antroje eilėje, o apatinę eilę klijuokite paskiausiai.'],
+      ['Tepkite klijus ir klijuokite', 'Klijus užtepkite lygia mentelės puse, tada perbraukite dantyta – visas vagas viena kryptimi. Tepkite tik tiek, kiek suklijuosite per 10–15 min. Dideles plyteles (nuo maždaug 60 cm) patepkite ir iš nugaros. Plytelę spauskite ir šiek tiek pastumkite skersai vagų.'],
+      ['Patikrinkite padengimą', 'Kartais nukelkite ką tik priklijuotą plytelę: sausoje patalpoje klijai turi dengti bent 80 % nugaros, drėgnoje ir lauke – apie 95 %. Jei mažiau – imkite didesnius dantis.'],
+      ['Užtaisykite siūles', 'Siūles glaistykite, kai klijai sukietėjo, dažniausiai po 24 val. Glaistą įspauskite įstrižai siūlių, po 10–20 min. nuvalykite drėgna, gerai išgręžta kempine. Kampuose ir sandūrose su grindimis vietoj glaisto – silikonas.']
+    ],
+    times: [['Gruntas', '1–4 val.'], ['Hidroizoliacija, kiekvienas sluoksnis', '2–6 val., prieš klijuojant – iki 24 val.'], ['Klijai prieš glaistant siūles', 'apie 24 val.'], ['Siūlės prieš naudojant dušą', '3–7 dienos']],
+    mistakes: ['Klijai dedami taškais: po plytele lieka tuštumų, ji skyla arba atšoka.', 'Praleista hidroizoliacija, nes „glaistas nepraleidžia vandens“. Praleidžia.', 'Kampuose glaistas vietoj silikono – po kelių mėnesių jis suskyla.', 'Siūlių glaistui įpilta per daug vandens – spalva išeina dėmėta.', 'Nepalikta deformacinė siūlė prie sienų didelėse grindyse.'],
+    price: ['Pagrindo lyginimas ir gruntavimas', 'Hidroizoliacija su juostomis ir manžetais', 'Angos rozetėms, vamzdžiams, trapui', 'Kampų apdaila: 45° pjūvis arba profilis', 'Silikonas, senų plytelių nudaužymas ir šiukšlių išvežimas'],
+    faq: [['Ar galima klijuoti plyteles ant senų plytelių?', 'Galima, jei senos tvirtai laikosi: pabeldus neskamba tuščiai. Jas nuriebalinkite, pašiurkštinkite ir nugruntuokite sukibimą gerinančiu gruntu, naudokite elastingus klijus (C2). Įvertinkite, kad grindys pakils apie 1–1,5 cm.'],
+      ['Kokio pločio siūles palikti?', 'Kalibruotoms plytelėms sienoje dažniausiai 1,5–2 mm, grindyse 2–3 mm, lauke – nuo 5 mm. Visai be siūlių klijuoti negalima.'],
+      ['Pirma klijuoti sienas ar grindis?', 'Dažniausiai pirma sienas, paliekant apatinę eilę, tada grindis, o gale – apatinę sienos eilę. Taip apsaugomos naujos grindys, o siūlė prie grindų būna tvarkinga.']]
+  },
+  drywall: {
+    title: 'Gipso kartono montavimas: karkasas, plokštės, siūlės',
+    desc: 'Gipso kartono montavimas žingsnis po žingsnio: profilių karkasas, statramsčių žingsnis, plokščių tvirtinimas, siūlių glaistymas ir dažniausios klaidos. Su skaičiuokle.',
+    h1: 'Gipso kartono montavimas žingsnis po žingsnio', card: 'Karkasas, plokštės ir siūlės',
+    lead: 'Pertvara, lubos ar aptaisyta siena – eiga ta pati: tiesus karkasas, teisingai prisuktos plokštės ir armuotos siūlės. Įtrūkimai po metų beveik visada atsiranda dėl vieno iš šių trijų dalykų.',
+    layersT: 'Pertvaros sandara', layers: ['Gipso kartono plokštė, 12,5 mm', 'Metaliniai statramsčiai kas 60 cm', 'Mineralinė vata tarp statramsčių', 'Gipso kartono plokštė, 12,5 mm', 'Siūlių juosta ir glaistas'],
+    tools: ['Lazerinis nivelyras arba gulsčiukas', 'Suktuvas su gylio ribotuvu', 'Skardos žirklės', 'Peilis ir ilga liniuotė', 'Plokščių obliukas', '15 ir 25 cm glaistyklės', 'Kaltiniai kaiščiai, 25 mm varžtai'],
+    steps: [
+      ['Pažymėkite linijas', 'Lazeriu pažymėkite pertvaros liniją grindyse, sienose ir lubose. Iš karto pasižymėkite duris ir vietas, kur kabės sunkūs daiktai – ten reikės sustiprinimo.'],
+      ['Pritvirtinkite kreipiančiuosius profilius', 'Po UW profiliais grindyse ir lubose priklijuokite sandarinimo juostą – ji mažina garso perdavimą. Tvirtinkite kaiščiais kas 60–80 cm.'],
+      ['Sustatykite statramsčius', 'CW profilius statykite kas 60 cm, o po plytelėmis arba vienam plokštės sluoksniui su apkrova – kas 40 cm. Juos kirpkite 10–15 mm trumpesnius už aukštį, visus atsukite ta pačia puse. Prie durų – storesni UA profiliai.'],
+      ['Uždenkite pirmą pusę', 'Plokštes sukite taip, kad iki grindų liktų apie 10 mm tarpas. Varžtai – kas 25 cm sienoje ir kas 17–20 cm lubose, bent 10 mm nuo krašto. Galvutė turi būti šiek tiek įleista, bet nepraplėšti kartono.'],
+      ['Sudėkite laidus ir vatą', 'Nutieskite laidus ir vamzdžius, įdėkite sustiprinimus spintelėms ar televizoriui, tarpus užpildykite vata. Paprašykite elektriko patikrinti prieš uždengiant antrą pusę.'],
+      ['Uždenkite antrą pusę', 'Siūles perstumkite per vieną statramstį, kad jos nebūtų priešais pirmos pusės siūles. Nesudarykite kryžminių, keturių kampų, sandūrų ir nedarykite siūlės ties durų kampu.'],
+      ['Užglaistykite siūles', 'Pjautus kraštus nusklembkite 45° kampu ir nugruntuokite. Įglaistykite siūlę, įspauskite juostą, išdžiūvus uždėkite antrą, platesnį sluoksnį, tada finišinį. Nušlifuokite P120–P180.']
+    ],
+    times: [['Plokščių aklimatizacija patalpoje', '24–48 val.'], ['Gipsinis siūlių glaistas, sluoksnis', '2–12 val. (žr. maišą)'], ['Paruoštas glaistas, sluoksnis', 'apie 24 val.'], ['Prieš gruntuojant ir dažant', 'kai visa siūlė vienodai balta']],
+    mistakes: ['Siūlės glaistomos be juostos – jos įtrūksta.', 'Statramsčiai kas 60 cm po plytelėmis su viena plokšte: siena linksta.', 'Vonioje naudojama paprasta, ne drėgmei atspari plokštė.', 'Plokštė remiasi į grindis ir geria drėgmę.', 'Pamirštas sustiprinimas virtuvės spintelėms.'],
+    price: ['Sandarinimo juosta ir kaiščiai', 'Durų angos sustiprinimas', 'Vata ir antras plokščių sluoksnis', 'Kampuočiai, siūlių juosta ir visi glaisto sluoksniai', 'Revizinės durelės ir angos šviestuvams'],
+    faq: [['Vienas ar du plokščių sluoksniai?', 'Paprastai pertvarai užtenka vieno sluoksnio iš abiejų pusių. Du dėkite, kai svarbi garso izoliacija, bus klijuojamos plytelės arba kabės sunkūs daiktai.'],
+      ['Ar galima gipso kartoną klijuoti tiesiai prie sienos?', 'Galima, jei siena sausa ir gana lygi: plokštė klijuojama gipsiniais klijais. Šaltai lauko sienai geriau karkasas su apšiltinimu ir garo izoliacija.'],
+      ['Kiek svorio išlaiko gipso kartonas?', 'Priklauso nuo kaiščio ir plokštės: vienas metalinis skėtinis kaištis dažniausiai laiko 20–30 kg, bet spintelėms geriau iš anksto įdėti medinį ar metalinį sustiprinimą.']]
+  },
+  paint: {
+    title: 'Sienų dažymas: eiga, džiūvimo laikas, kiek sluoksnių',
+    desc: 'Kaip dažyti sienas ir lubas be dryžių: paruošimas, gruntas, dažymo tvarka, volelis, kiek džiūsta dažai ir kiek sluoksnių reikia. Su dažų skaičiuokle.',
+    h1: 'Sienų ir lubų dažymas žingsnis po žingsnio', card: 'Be dryžių: paruošimas, tvarka, džiūvimas',
+    lead: 'Gražiai nudažyta siena priklauso ne nuo brangiausių dažų, o nuo paruošimo ir nuo to, ar dažote neleisdami kraštui išdžiūti. Čia – visa tvarka nuo pirmo glaisto taško iki antro sluoksnio.',
+    layersT: 'Sluoksniai', layers: ['Sausa, nušlifuota siena', 'Gruntas', 'Pirmas dažų sluoksnis', 'Antras dažų sluoksnis'],
+    tools: ['Volelis su 10–12 mm plauku ir teleskopinis kotas', '5 cm teptukas kampams', 'Dažų vonelė su grotelėmis', 'Dažytojo juosta ir plėvelė', 'Glaistas, glaistyklė, P150–P220 šlifavimo popierius', 'Ryški lempa šonui apšviesti'],
+    steps: [
+      ['Išvalykite patalpą ir uždenkite', 'Baldus sustumkite į vidurį ir uždenkite, nuimkite rozečių rėmelius (pirma išjunkite elektrą). Grindjuostes, langus ir duris apklijuokite juosta.'],
+      ['Sutaisykite nelygumus', 'Skyles ir įtrūkimus užglaistykite, išdžiūvus nušlifuokite. Pašvieskite lempa iš šono – taip pamatysite visus nelygumus. Riebias dėmes virtuvėje nuplaukite, suodžius ir vandens dėmes nudažykite dėmes blokuojančiu gruntu.'],
+      ['Nugruntuokite', 'Naują tinką, glaistą ir gipso kartoną gruntuokite visada, kitaip dažai susigers nevienodai ir liks dėmių. Naujas tinkas pirma turi visiškai išdžiūti – tai gali trukti iki 4 savaičių.'],
+      ['Pradėkite nuo lubų', 'Tvarka: lubos, sienos, tada langų, durų ir grindjuosčių apdaila. Lubas dažykite nuo lango gilyn į kambarį – taip mažiau matyti juostos.'],
+      ['Apveskite kampus', 'Teptuku nudažykite apie 5–7 cm juostą kampuose ir prie lubų. Nedarykite viso kambario iš karto: apveskite vieną sieną ir iškart ją dažykite voleliu, kol kraštas drėgnas.'],
+      ['Dažykite voleliu', 'Volelį pamirkykite ir gerai nuspauskite į groteles. Dažykite maždaug metro pločio ruožais, kaskart užeidami ant dar drėgno krašto. Gale lengvai, nespausdami, perbraukite viena kryptimi iš viršaus žemyn.'],
+      ['Antras sluoksnis', 'Palaukite, kiek nurodyta ant kibiro – dažniausiai 2–4 val. – ir pakartokite. Juostą nuimkite, kol paskutinis sluoksnis dar šiek tiek drėgnas, traukdami 45° kampu.']
+    ],
+    times: [['Vandeniniai dažai: sausi liesti', 'apie 1 val.'], ['Prieš antrą sluoksnį', '2–4 val.'], ['Aliejiniai (alkidiniai) dažai, sluoksnis', '16–24 val.'], ['Galima plauti ir šveisti', 'po 2–4 savaičių']],
+    mistakes: ['Dažoma ant neišdžiūvusio glaisto ar tinko – dažai pūslėjasi.', 'Taisoma jau džiūstanti vieta: lieka matoma dėmė.', 'Per mažai dažų ant volelio – lieka dryžiai.', 'Viena siena dažoma iš dviejų skirtingų partijų kibirų. Sumaišykite juos kartu.', 'Dažoma, kai kaitina saulė arba žemiau +10 °C.'],
+    price: ['Glaistymas, šlifavimas ir dulkių nuvalymas', 'Gruntas prieš dažymą', 'Uždengimas, juosta, plėvelė', 'Antras, o ryškiai spalvai – ir trečias sluoksnis', 'Angokraščiai, vamzdžiai, radiatoriai'],
+    faq: [['Kiek džiūsta dažai?', 'Vandeniniai sienų dažai liesti būna sausi maždaug po valandos, antrą sluoksnį galima dėti po 2–4 val., o visiškai sukietėja per 2–4 savaites. Vėsioje ar drėgnoje patalpoje – ilgiau.'],
+      ['Kiek sluoksnių reikia?', 'Dažniausiai dviejų. Trijų – kai tamsią spalvą perdažote šviesia arba dengiate ryškia raudona ar geltona. Vieno užtenka tik atnaujinant ta pačia spalva.'],
+      ['Matiniai ar pusiau matiniai dažai?', 'Matiniai geriau slepia nelygumus – tinka luboms ir miegamajam. Virtuvei, koridoriui ir vaikų kambariui rinkitės plaunamus, šiek tiek blizgesnius dažus.']]
+  },
+  plaster: {
+    title: 'Sienų glaistymas: eiga, sluoksniai, džiūvimas, šlifavimas',
+    desc: 'Kaip glaistyti sienas prieš dažant: gruntas, starto ir finišo glaistas, sluoksnio storis, kiek džiūsta, kaip šlifuoti ir kokių klaidų vengti. Su glaisto skaičiuokle.',
+    h1: 'Sienų glaistymas žingsnis po žingsnio', card: 'Startas, finišas, džiūvimas, šlifavimas',
+    lead: 'Glaistymas – darbas, kurį geriausiai matyti jau nudažius. Du ploni sluoksniai beveik visada geriau nei vienas storas. Čia – eiga nuo grunto iki sienos, paruoštos dažyti.',
+    layersT: 'Sluoksniai', layers: ['Tinkas, betonas arba gipso kartonas', 'Gruntas', 'Starto glaistas, 2–5 mm', 'Finišo glaistas, 0,5–2 mm', 'Gruntas prieš dažymą'],
+    tools: ['Plati glaistyklė (40–60 cm) ir siaura (10 cm)', 'Maišytuvas ir švarus kibiras', '2 m liniuotė', 'Volelis gruntui', 'Šlifuoklis arba trintuvė, P120–P220', 'Lempa šonui apšviesti', 'Respiratorius (FFP2) ir akiniai'],
+    steps: [
+      ['Įvertinkite sieną', 'Pridėkite 2 m liniuotę. Nelygumai iki maždaug 5 mm – glaisto darbas. Jei daugiau, sieną pirma tinkuokite: storas glaisto sluoksnis brangiai kainuoja ir skilinėja.'],
+      ['Nuvalykite ir nugruntuokite', 'Pašalinkite senus tapetus, atšokusius dažus ir dulkes. Nugruntuokite giluminiu gruntu ir palaukite, kol išdžius. Kampus sutvirtinkite kampuočiais.'],
+      ['Užtaisykite skyles ir siūles', 'Griovelius nuo laidų ir gilesnes skyles užpildykite atskirai, dieną prieš pagrindinį sluoksnį. Įtrūkimus ir siūles armuokite juosta.'],
+      ['Išmaišykite glaistą', 'Miltelius berkite į vandenį, ne atvirkščiai. Išmaišykite lėtomis apsukomis, palaukite apie 5 min. ir pamaišykite dar kartą. Maišykite tiek, kiek sunaudosite per laiką, nurodytą ant maišo.'],
+      ['Užtepkite starto sluoksnį', 'Glaistą tepkite plačia glaistykle iš apačios į viršų, mentelę laikydami nedideliu kampu. Kiekvieną ruožą užleiskite ant ankstesnio. Smulkias briaunas nuimkite, kai sluoksnis išdžius.'],
+      ['Užtepkite finišą', 'Startui išdžiūvus, nuvalykite dulkes ir tepkite ploną finišo sluoksnį, geriausia skersai pirmo. Mentelę spauskite stipriau – ji turi tik užpildyti poras ir rėžius.'],
+      ['Nušlifuokite ir nugruntuokite', 'Šlifuokite P150, paskui P180–P220, šviesdami lempa iš šono. Nusiurbkite dulkes ir nugruntuokite – tik tada dažykite ar klijuokite tapetus.']
+    ],
+    times: [['Gruntas', '2–4 val.'], ['Gipsinis starto glaistas, 2–3 mm', 'apie 24 val.'], ['Paruoštas finišas, 1 mm', '6–24 val.'], ['Naujas tinkas prieš glaistant', 'apie 1 diena 1 mm storio']],
+    mistakes: ['Vienas storas sluoksnis vietoj dviejų plonų.', 'Glaistoma be grunto: glaistas per greitai netenka vandens ir pleišėja.', 'Šlifuojama be lempos – nelygumai pasimato tik nudažius.', 'Neišplautas kibiras: seno glaisto gabaliukai palieka rėžius.', 'Gipsinis glaistas drėgnoje zonoje po plytelėmis.'],
+    price: ['Gruntavimas prieš ir po glaistymo', 'Kampuočiai, langų ir durų angokraščiai', 'Siūlių juosta, tinklelis', 'Šlifavimas ir dulkių išvalymas', 'Grindų ir langų uždengimas'],
+    faq: [['Kiek sluoksnių glaisto reikia?', 'Dažniausiai dviejų: starto ir finišo. Labai lygiam gipso kartonui po tapetais gali užtekti siūlių ir vieno plono sluoksnio, o blizgiems dažams dažnai reikia trijų.'],
+      ['Kiek džiūsta glaistas?', 'Gipsinis 2–3 mm sluoksnis – apie parą esant +20 °C ir vėdinant. Vėsioje ar drėgnoje patalpoje gali prireikti 2–3 dienų. Išdžiūvęs glaistas visur vienodai šviesus.'],
+      ['Kuo skiriasi tinkavimas ir glaistymas?', 'Tinkas išlygina didelius nelygumus, sluoksnis – 8–20 mm. Glaistas padaro paviršių lygų ir glotnų, sluoksnis – 1–5 mm. Pirma tinkuojama, tada glaistoma.']]
+  },
+  concrete: {
+    title: 'Betono pylimas: kaip išbetonuoti plokštę ir pamatus',
+    desc: 'Kaip betonuoti plokštę žingsnis po žingsnio: pagrindas, klojiniai, armatūra, pylimas, lyginimas, siūlės ir priežiūra. Kiek kietėja betonas. Su betono skaičiuokle.',
+    h1: 'Betono pylimas: plokštė žingsnis po žingsnio', card: 'Pagrindas, armatūra, pylimas, priežiūra',
+    lead: 'Betonas neatleidžia skubėjimo: išpylus taisyti jau vėlu. Čia – eiga nedidelei plokštei: terasai, sandėliukui, takui ar garažo grindims. Namo pamatus ir laikančias konstrukcijas darykite tik pagal konstruktoriaus projektą.',
+    layersT: 'Plokštės sluoksniai', layers: ['Sutankintas gruntas', 'Skalda arba žvyras, 10–20 cm', 'Plėvelė arba geotekstilė', 'Armatūros tinklas ant atramėlių', 'Betonas, 10–15 cm'],
+    tools: ['Vibroplokštė', 'Lentos klojiniams, kuoliukai, varžtai', 'Lazerinis nivelyras', 'Tiesi lenta arba vibroliniuotė', 'Trintuvė ir plieninė glaistyklė', 'Betono maišyklė arba užsakytas betonas', 'Guminiai batai, pirštinės, akiniai'],
+    steps: [
+      ['Paruoškite pagrindą', 'Nukaskite augalinį sluoksnį, supilkite 10–20 cm skaldos ar žvyro ir sutankinkite vibroplokšte sluoksniais po 10 cm. Jei pagrindas nevienodai tankus, plokštė įtrūks, kad ir koks geras būtų betonas.'],
+      ['Sustatykite klojinius', 'Viršutinė lentos briauna – būsimas plokštės paviršius. Laukui padarykite 1–2 % nuolydį nuo pastato (1–2 cm metrui). Klojinius tvirtinkite kuoliukais kas 60–80 cm: šlapias betonas stipriai spaudžia.'],
+      ['Paklokite plėvelę ir armatūrą', 'Plėvelės juostas užleiskite apie 20 cm. Armatūros tinklą dėkite ant atramėlių, kad jis atsidurtų betono viduje, ne ant žemės. Tinklus užleiskite bent per vieną akutę.'],
+      ['Išpilkite betoną', 'Pilkite nuo tolimiausio kampo ir iš karto paskirstykite kastuvu. Vandens darbui palengvinti nepilkite – betonas bus silpnesnis. Kraštus ir kampus subadykite arba vibruokite, kad išeitų oras.'],
+      ['Išlyginkite', 'Tiesią lentą traukite klojiniais pjūklo judesiu. Palaukite, kol paviršiuje dings vanduo, ir tik tada trinkite. Laukui paviršių perbraukite šluota – bus neslidu.'],
+      ['Padarykite siūles', 'Susitraukimo siūles pjaukite kitą dieną, per 6–24 val., ketvirtadalio plokštės storio gyliu. Atstumas – 24–36 plokštės storiai: 10 cm plokštei tai apie 2,4–3,6 m. Nuo namo sienos plokštę atskirkite putplasčio juosta.'],
+      ['Prižiūrėkite', 'Bent 7 dienas laikykite betoną drėgną: laistykite arba uždenkite plėvele. Saugokite nuo saulės, vėjo ir šalčio. Esant žemiau +5 °C be specialių priemonių nebetonuokite.']
+    ],
+    times: [['Galima vaikščioti', 'po 24–48 val.'], ['Klojinių nuėmimas plokštės kraštuose', 'po 1–3 dienų'], ['Lengvas automobilis', 'po 7–10 dienų'], ['Projektinis stipris', 'po 28 dienų']],
+    mistakes: ['Į betoną pripilta vandens, „kad geriau tekėtų“.', 'Armatūra guli ant žemės ir neveikia.', 'Nesutankintas pagrindas.', 'Nėra siūlių – plokštė įtrūksta kur nori.', 'Karštą dieną betonas paliktas neuždengtas.'],
+    price: ['Grunto iškasimas ir išvežimas', 'Skalda ir tankinimas', 'Klojiniai ir jų nuėmimas', 'Armatūra, atramėlės, plėvelė', 'Betono siurblys arba nedidelio kiekio priemoka, siūlių pjovimas'],
+    faq: [['Kokio storio turi būti plokštė?', 'Takui ir terasai dažniausiai 10 cm, lengvam automobiliui 12–15 cm. Sunkesnei apkrovai ir pastatui storį bei armatūrą nustato konstruktorius.'],
+      ['Maišai ar užsakytas betonas?', 'Iki maždaug 0,5–1 m³ patogu maišyti patiems. Vienam kubui reikia apie 85–90 maišų po 25 kg, todėl didesniam kiekiui beveik visada pigiau ir greičiau užsakyti.'],
+      ['Kokios markės betoną rinktis?', 'Takui ar terasai lauke dažnai imamas C25/30 su atsparumu šalčiui, sandėliuko grindims viduje – C20/25. Pamatams – tik ta klasė, kuri nurodyta projekte.']]
+  },
+  floor: {
+    title: 'Laminato klojimas: eiga, paklotas, tarpai, klaidos',
+    desc: 'Kaip kloti laminatą žingsnis po žingsnio: grindų lygumas ir drėgmė, paklotas, tarpas prie sienų, eilių poslinkis, durys ir grindjuostės. Su grindų skaičiuokle.',
+    h1: 'Laminato klojimas žingsnis po žingsnio', card: 'Pagrindas, paklotas, tarpai ir durys',
+    lead: 'Laminatą ir vinilo lentas su užraktu suklosite per dieną, jei pagrindas lygus ir sausas. Dauguma vėlesnių bėdų – girgždėjimas, išsikėlusios grindys, prasivėrę siūlės – atsiranda dar prieš pirmą lentą.',
+    layersT: 'Sluoksniai ant betono', layers: ['Išlyginamasis sluoksnis arba betonas', 'Garo izoliacinė plėvelė, 0,2 mm', 'Paklotas, 2–3 mm', 'Laminatas'],
+    tools: ['2 m liniuotė ir drėgmės matuoklis', 'Pjūklas arba laminato pjaustyklė', 'Atstumo kaladėlės, 8–10 mm', 'Kalimo kaladė ir plaktukas', 'Traukimo lankstas paskutinei eilei', 'Matavimo juosta, kampainis, pieštukas'],
+    steps: [
+      ['Patikrinkite pagrindą', 'Nelygumai – ne daugiau kaip 2–3 mm per 2 m. Didesnius užpildykite savaime išsilyginančiu mišiniu ir leiskite jam išdžiūti. Cementinio pagrindo drėgmė prieš klojant turi būti ne didesnė kaip apie 2 % CM, šildomo – apie 1,8 %.'],
+      ['Leiskite lentoms apsiprasti', 'Neatidarytas pakuotes 48 val. laikykite gulsčias kambaryje, kuriame klosite, apie +18–22 °C temperatūroje.'],
+      ['Paklokite plėvelę ir paklotą', 'Ant betono pirma klokite plėvelę, juostas užleiskite apie 20 cm ir suklijuokite. Tada paklotą – suduriant, ne užleidžiant. Jei plėvelė jau yra pakloto dalis, atskiros nereikia.'],
+      ['Suplanuokite eiles', 'Lentas klokite išilgai šviesos nuo lango. Išmatuokite kambario plotį: jei paskutinė eilė būtų siauresnė nei 5 cm, susiaurinkite ir pirmą. Maišykite lentas iš kelių pakuočių.'],
+      ['Klokite', 'Prie visų sienų, vamzdžių ir staktų palikite 8–10 mm tarpą. Skersines siūles gretimose eilėse perstumkite bent 30 cm. Lentas suveskite kampu, jei reikia, švelniai pakalkite per kaladę, niekada tiesiai per užraktą.'],
+      ['Durys ir vamzdžiai', 'Staktą pašaukite, kad lenta palįstų po ja. Vamzdžiui gręžkite 16–20 mm didesnę skylę. Tarpduriuose ir didelėse patalpose (daugiau nei 8–10 m) palikite tarpą ir uždenkite jį profiliu.'],
+      ['Pritvirtinkite grindjuostes', 'Ištraukite kaladėles. Grindjuostes tvirtinkite prie sienos, ne prie grindų – laminatas turi laisvai judėti. Tarpo neužpildykite silikonu ar putomis.']
+    ],
+    times: [['Lentų aklimatizacija', '48 val.'], ['Savaime išsilyginantis mišinys, 3–5 mm', '1–3 dienos'], ['Naujas cementinis pagrindas, 5 cm', 'apie 5–8 savaitės'], ['Vaikščioti ant laminato', 'iš karto']],
+    mistakes: ['Nepaliktas tarpas prie sienos arba po durų stakta: vasarą grindys išsikelia.', 'Klojama ant drėgno betono be plėvelės.', 'Du sluoksniai pakloto, „kad būtų minkščiau“: lūžta užraktai.', 'Virtuvės baldai prispaudžia grindis ir neleidžia joms judėti.', 'Paliktas nelygus pagrindas – lentos girgžda.'],
+    price: ['Senos dangos nuėmimas ir išvežimas', 'Pagrindo lyginimas ir gruntas', 'Plėvelė ir paklotas', 'Durų pjovimas, slenksčiai, profiliai', 'Grindjuostės su kampais ir tvirtinimu'],
+    faq: [['Ar galima laminatą kloti ant plytelių?', 'Galima, jei plytelės tvirtos ir lygios. Platesnes siūles ir įdubas užglaistykite, tada klokite paklotą. Patikrinkite, ar atsidarys durys.'],
+      ['Ar tinka laminatas šildomoms grindims?', 'Dauguma tinka, jei tai nurodyta ant pakuotės. Paklotas turi būti plonas ir gerai praleisti šilumą, o grindų paviršius ne šiltesnis kaip +27 °C.'],
+      ['Kiek laminato pirkti atsargai?', 'Tiesiai klojant – 7–10 %, įstrižai – apie 15 %. Vieną pakuotę pasilikite remontui: po kelerių metų tokio paties rašto gali nebebūti.']]
+  },
+  brick: {
+    title: 'Blokelių ir plytų mūrijimas: eiga, siūlės, klaidos',
+    desc: 'Kaip mūryti blokelius ir plytas žingsnis po žingsnio: pirma eilė, hidroizoliacija, perrišimas, siūlės storis, sąramos ir oro sąlygos. Su plytų ir blokelių skaičiuokle.',
+    h1: 'Blokelių ir plytų mūrijimas žingsnis po žingsnio', card: 'Pirma eilė, perrišimas, sąramos',
+    lead: 'Mūro kokybę lemia pirma eilė: jei ji lygi, visa siena eina lengvai. Čia – eiga nedidelei sienai ar pertvarai. Laikančių sienų storį, armavimą ir sąramas nustato projektas.',
+    layersT: 'Sienos apačia', layers: ['Pamatas arba plokštė', 'Hidroizoliacija', 'Išlyginamasis skiedinio sluoksnis, 1–3 cm', 'Pirma blokelių eilė', 'Klijai arba skiedinys ir kitos eilės'],
+    tools: ['Lazerinis nivelyras, gulsčiukas, svambalas', 'Virvelė ir kampinės gairės', 'Mūrininko mentė arba dantyta mentė blokeliams', 'Guminis plaktukas', 'Pjūklas blokeliams arba kampinis šlifuoklis', 'Maišytuvas ir kibirai'],
+    steps: [
+      ['Patikrinkite pagrindą', 'Lazeriu raskite aukščiausią pamato tašką – nuo jo pradėsite. Nuvalykite ir paklokite hidroizoliaciją, juostas užleiskite bent 10–15 cm. Ji neleidžia drėgmei kilti į sieną.'],
+      ['Išdėliokite sausai', 'Pažymėkite sienos liniją, duris ir langus. Pirmą eilę išdėliokite be skiedinio ir pažiūrėkite, kur teks pjauti. Taip išvengsite siaurų gabaliukų prie angų.'],
+      ['Mūrykite pirmą eilę', 'Pradėkite nuo kampų. Blokelius dėkite ant cementinio skiedinio sluoksnio ir lygiuokite visomis kryptimis – net jei eilė mūrijama klijais. Šiai eilei skirkite tiek laiko, kiek reikia.'],
+      ['Mūrykite kitas eiles', 'Tarp kampų ištempkite virvelę. Plytoms siūlė – apie 10 mm, tiksliems dujų silikato blokeliams su klijais – 1–3 mm. Dulkes nuo eilės viršaus nušluokite prieš tepdami klijus.'],
+      ['Perriškite siūles', 'Vertikalios siūlės gretimose eilėse neturi sutapti: plytoms perstumkite per pusę ar bent ketvirtį plytos, blokeliams – bent apie 10 cm. Pertvarą su laikančia siena sujunkite ankeriais kas 2–3 eiles.'],
+      ['Sudėkite sąramas', 'Virš angų dėkite sąramas. Atrėmimo ilgį nurodo gamintojas ar projektas, dažniausiai 15–25 cm kiekvienoje pusėje. Po langais dujų silikato mūrą dažnai armuoja.'],
+      ['Apsaugokite', 'Per dieną mūrykite ne aukščiau kaip apie 1,2–1,5 m skiediniu, kad jis nesusispaustų. Baigę viršų uždenkite plėvele nuo lietaus. Žemiau +5 °C naudokite žieminį mišinį arba palaukite.']
+    ],
+    times: [['Pirma eilė prieš tęsiant', '1–3 val. arba kitą dieną'], ['Klijai blokeliams: pataisyti galima', 'apie 10–15 min.'], ['Skiedinys prieš didesnę apkrovą', 'nuo 7 dienų'], ['Pilnas stipris', 'apie 28 dienas']],
+    mistakes: ['Kreiva pirma eilė lyginama storomis siūlėmis aukščiau.', 'Sausos plytos karštą dieną nesudrėkintos: iš skiedinio ištraukia vandenį.', 'Neužpildytos vertikalios siūlės – pučia vėjas ir girdisi kaimynai.', 'Pertvara užmūryta tvirtai iki perdangos: reikia 1–2 cm tarpo su putomis.', 'Per trumpas sąramos atrėmimas.'],
+    price: ['Hidroizoliacija ir pirmos eilės skiedinys', 'Sąramos ir armatūra', 'Ankeriai, jungtys, apšiltinimas', 'Pastoliai ir medžiagų užkėlimas', 'Pjovimas, atliekos ir angų apmūrijimas'],
+    faq: [['Klijai ar skiedinys blokeliams?', 'Tiksliems dujų silikato ir šlifuotiems keraminiams blokeliams – klijai, siūlė 1–3 mm. Betoniniams ir keramzitiniams – skiedinys, siūlė apie 10 mm. Pirma eilė visada ant skiedinio.'],
+      ['Kiek blokelių išmūrija per dieną?', 'Du patyrę mūrininkai didelių blokelių dažniausiai sumūrija 10–20 m² sienos per dieną. Angos, kampai ir pjovimas tempą gerokai sumažina.'],
+      ['Ar galima mūryti žiemą?', 'Galima, jei temperatūra leidžiama pagal mišinio pakuotę, blokeliai neapšalę ir mūras uždengiamas. Įprasti mišiniai skirti darbui nuo +5 °C.']]
+  },
+  wallpaper: {
+    title: 'Tapetų klijavimas: kaip klijuoti tapetus be pūslių',
+    desc: 'Kaip klijuoti tapetus žingsnis po žingsnio: senų tapetų nuėmimas, gruntas, pirma juosta, raštas, kampai ir džiūvimas. Su tapetų ritinių skaičiuokle.',
+    h1: 'Tapetų klijavimas žingsnis po žingsnio', card: 'Pirma juosta, raštas, kampai, siūlės',
+    lead: 'Tapetai atleidžia mažiau, nei atrodo: pro ploną popierių matyti kiekvienas grūdelis, o kreiva pirma juosta iškreipia visą kambarį. Čia – eiga flizelininiams ir popieriniams tapetams.',
+    layersT: 'Sluoksniai', layers: ['Glotni, sausa siena', 'Gruntas', 'Tapetų klijai', 'Tapetai'],
+    tools: ['Gulsčiukas arba lazerinis nivelyras', 'Volelis ir teptukas klijams', 'Tapetų mentelė arba šepetys', 'Siūlių volelis', 'Aštrus peilis su atsarginėmis geležtėmis', 'Ilga glaistyklė pjovimui', 'Švari drėgna kempinė'],
+    steps: [
+      ['Nuimkite senus tapetus', 'Flizelininiai dažnai nusilupa sausi. Popierinius sudrėkinkite šiltu vandeniu su trupučiu indų ploviklio, palaukite 10–15 min. ir nugramdykite. Plaunamus pirma subadykite, kad vanduo įsigertų. Klijų likučius nuplaukite.'],
+      ['Paruoškite sieną', 'Skyles užglaistykite, nušlifuokite ir nusiurbkite dulkes. Nugruntuokite: tada klijai nesusigers per greitai, o kitą kartą tapetus lengviau nuimsite. Po šviesiais tapetais siena turi būti vienodos spalvos.'],
+      ['Patikrinkite ritinius', 'Visi ritiniai turi būti tos pačios partijos numerio. Ant etiketės raskite rašto pasikartojimą ir rodyklę, ar raštas sulygintas tiesiai, ar perstumtas. Juostas kirpkite 5–10 cm ilgesnes nei siena.'],
+      ['Pažymėkite vertikalę', 'Pirmai juostai lazeriu ar gulsčiuku nubrėžkite vertikalią liniją. Kampu nepasitikėkite – jie beveik niekada nebūna tiesūs. Pradėkite prie lango ir eikite gilyn į kambarį.'],
+      ['Klijuokite', 'Flizelininiams klijus tepkite ant sienos, šiek tiek plačiau nei juosta. Popieriniams – ant juostos, ją sulenkite ir palaukite, kiek nurodyta. Juostą lyginkite nuo vidurio į kraštus, siūles suglauskite, bet netempkite.'],
+      ['Kampai ir rozetės', 'Vidiniame kampe juostą užleiskite 1–2 cm ant kitos sienos, o kitą pradėkite nuo naujos vertikalės. Ties rozetėmis išjunkite elektrą, įpjaukite kryžiuku ir nupjaukite palei dėžutę.'],
+      ['Nupjaukite kraštus', 'Perteklių viršuje ir apačioje prispauskite ilga glaistykle ir nupjaukite aštria geležte. Geležtę keiskite dažnai – atšipusi plėšo. Klijus nuo paviršiaus iškart nuvalykite drėgna kempine.']
+    ],
+    times: [['Gruntas', '4–24 val.'], ['Popierinių tapetų brinkimas', '5–10 min. (žr. etiketę)'], ['Tapetų džiūvimas', '24–48 val.'], ['Langai uždaryti, šildymas mažas', 'visą džiūvimo laiką']],
+    mistakes: ['Skersvėjis arba įjungtas šildymas: siūlės prasiveria.', 'Skirtingos ritinių partijos – matyti atspalvių skirtumas.', 'Pirma juosta pagal kampą, ne pagal vertikalę.', 'Per stipriai prispaustos siūlės blizga.', 'Neįvertintas rašto pasikartojimas – pritrūksta ritinio.'],
+    price: ['Senų tapetų nuėmimas ir išvežimas', 'Glaistymas ir gruntavimas', 'Rašto derinimas ir didesnės atraižos', 'Langų, durų nišos ir kampai', 'Rozečių nuėmimas, grindų uždengimas'],
+    faq: [['Kokius tapetus lengviausia klijuoti pačiam?', 'Flizelininius be rašto arba su smulkiu raštu: klijai tepami ant sienos, juosta nesitraukia ir nebrinksta, ją lengva pataisyti.'],
+      ['Ar galima klijuoti ant dažytos sienos?', 'Galima, jei dažai tvirtai laikosi. Blizgius dažus pašiurkštinkite, nuplaukite ir nugruntuokite. Kreidinius ar besilupančius – nuvalykite.'],
+      ['Ką daryti su pūslėmis?', 'Mažos dažnai pačios dingsta išdžiūvus. Jei po 48 val. liko – pradurkite plona adata arba švirkštu įleiskite šiek tiek klijų ir švelniai prispauskite.']]
+  }
+};
