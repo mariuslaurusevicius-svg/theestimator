@@ -34,10 +34,10 @@ const IX = { en: 0, lt: 1, ru: 2 };
 const bathSum = BATH.reduce((s, r) => s + r[1] * r[3], 0);
 const bathTable = (l, priced) => {
   const un = { m2: sqm(l), m: l === 'ru' ? 'м' : 'm', pc: pcs[l] };
-  const th = { en: ['Item', 'Unit', 'Qty', 'Rate, €', 'Total, €'], lt: ['Darbas', 'Vnt.', 'Kiekis', 'Įkainis, €', 'Suma, €'], ru: ['Работа', 'Ед.', 'Кол-во', 'Цена, €', 'Сумма, €'] }[l];
-  const rows = BATH.map((r, i) => [`${i + 1}. ${r[0][IX[l]]}`, un[r[2]], nf(r[1], l, r[1] % 1 ? 1 : 0), priced ? nf(r[3], l) : '', priced ? nf(r[1] * r[3], l) : '']);
+  const th = { en: ['Item', 'Quantity', 'Rate, €', 'Total, €'], lt: ['Darbas', 'Kiekis', 'Įkainis, €', 'Suma, €'], ru: ['Работа', 'Объём', 'Цена, €', 'Сумма, €'] }[l];
+  const rows = BATH.map((r, i) => [`${i + 1}. ${r[0][IX[l]]}`, `${nf(r[1], l, r[1] % 1 ? 1 : 0)} ${un[r[2]]}`, priced ? nf(r[3], l) : '', priced ? nf(r[1] * r[3], l) : '']);
   const tot = `<b>${{ en: 'Total', lt: 'Iš viso', ru: 'Итого' }[l]}</b>`;
-  return `<div class="tscroll">${tb(th, [...rows, [tot, '', '', '', priced ? `<b>${nf(bathSum, l)}</b>` : '']])}</div>`;
+  return `<div class="fit4">${tb(th, [...rows, [tot, '', '', priced ? `<b>${nf(bathSum, l)}</b>` : '']])}</div>`;
 };
 const OFFER = {
   en: h => [h, '<p><a href="/#order">Send us the drawings or photos</a> and we will return a line-by-line estimate in your company’s name, at your rates or local ones, within 1 business day. From €49 excl. VAT (€59.29 incl. VAT).</p>'],
