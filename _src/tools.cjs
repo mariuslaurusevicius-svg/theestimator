@@ -220,9 +220,11 @@ const GUIDES = { en: require('./guides-en.cjs'), lt: require('./guides-lt.cjs'),
 const GUIDES2 = require('./guides2.cjs');
 LANGS.forEach(l => Object.assign(GUIDES[l], GUIDES2[l]));
 const BIZ = { en: require('./biz-en.cjs'), lt: require('./biz-lt.cjs'), ru: require('./biz-ru.cjs') };
-const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices', ireland: 'construction-costs-ireland', abroad: 'estimates-abroad' };
+const BIZ_MORE = require('./biz-more.cjs');
+LANGS.forEach(l => Object.assign(BIZ[l], BIZ_MORE[l]));
+const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices', ireland: 'construction-costs-ireland', abroad: 'estimates-abroad', boq: 'bill-of-quantities', bathroom: 'bathroom-renovation-cost', tiling: 'tiling-cost', rewiring: 'rewiring-cost', doors: 'internal-door-fitting-cost' };
 const RATES = require('./rates.cjs');
-const BORDER = ['template', 'prices', 'ireland', 'abroad', 'estimate', 'markup', 'hourly', 'takeoff'];
+const BORDER = ['template', 'boq', 'prices', 'bathroom', 'tiling', 'rewiring', 'doors', 'ireland', 'abroad', 'estimate', 'markup', 'hourly', 'takeoff'];
 const FILES = { en: 'construction-estimate-template.xlsx', lt: 'samatos-pavyzdys.xlsx', ru: 'obrazec-smety.xlsx' };
 const GSLUG = { tile: 'how-to-tile', drywall: 'how-to-install-drywall', paint: 'how-to-paint-a-room', plaster: 'how-to-skim-coat-a-wall', concrete: 'how-to-pour-a-concrete-slab', floor: 'how-to-install-laminate-flooring', brick: 'how-to-lay-bricks-and-blocks', wallpaper: 'how-to-hang-wallpaper', level: 'how-to-level-a-floor', waterproof: 'how-to-waterproof-a-shower', render: 'how-to-plaster-a-wall', strip: 'how-to-remove-wallpaper' };
 const G = require('./guides-common.cjs');
@@ -263,7 +265,7 @@ ${alt}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 </head>
 <body>`;
 }
@@ -400,6 +402,8 @@ for (const l of LANGS) {
 
 // Vadovai: guides/ (EN), lt/guides/, ru/guides/
 const PUBLISHED = '2026-12-22';
+// Vėlesni rangovų puslapiai – sava data
+const BDATE = k => (BIZ_MORE.en[k] ? '2026-12-24' : PUBLISHED);
 function guidePage(key, l) {
   const d = GUIDES[l][key], c = COMMON[l], g = G[l], urlPath = `/guides/${GSLUG[key]}/`;
   const strip = x => String(x).replace(/<[^>]+>/g, '');
@@ -505,7 +509,7 @@ function bizPage(key, l) {
   const isCalc = !!CALCS[key];
   const main = isCalc
     ? { '@type': 'WebApplication', name: d.h1, url: SITE + pre(l) + urlPath, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: l, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: org }
-    : { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: l, datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: SITE + pre(l) + urlPath, image: SITE + `/img/g/b-${key}.jpg`, author: org, publisher: org };
+    : { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: l, datePublished: BDATE(key), dateModified: BDATE(key), mainEntityOfPage: SITE + pre(l) + urlPath, image: SITE + `/img/g/b-${key}.jpg`, author: org, publisher: org };
   const jsonld = { '@context': 'https://schema.org', '@graph': [main,
     { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
     crumbs(l, [[c.home, pre(l) + '/'], [b.nav, pre(l) + '/contractors/'], [d.h1, pre(l) + urlPath]])
@@ -569,7 +573,8 @@ for (const l of LANGS) {
   const file = path.join(ROOT, 'sitemap.xml');
   let x = fs.readFileSync(file, 'utf8').replace(/  <url>\s*<loc>[^<]*\/(?:guides|contractors|tools\/(?:self-leveling|waterproofing)-calculator)\/[\s\S]*?<\/url>\r?\n/g, '');
   const paths = ['/guides/', ...GORDER.map(k => `/guides/${GSLUG[k]}/`), '/contractors/', ...BORDER.map(k => `/contractors/${BSLUG[k]}/`), ...['level', 'waterproof'].map(k => `/tools/${CALCS[k].slug}/`)];
-  const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
+  const NEWURL = new Set(['/contractors/', ...Object.keys(BIZ_MORE.en).map(k => `/contractors/${BSLUG[k]}/`)]);
+  const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${NEWURL.has(u) ? '2026-12-24' : PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
   fs.writeFileSync(file, x.replace('</urlset>', add + '</urlset>'));
 }
 module.exports = { CALCS, ORDER, LANGS, pre, GSLUG };
