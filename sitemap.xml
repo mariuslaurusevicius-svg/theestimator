@@ -602,7 +602,7 @@
   </url>
   <url>
     <loc>https://theestimator.eu/contractors/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/"/>
@@ -610,7 +610,7 @@
   </url>
   <url>
     <loc>https://theestimator.eu/lt/contractors/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/"/>
@@ -618,7 +618,7 @@
   </url>
   <url>
     <loc>https://theestimator.eu/ru/contractors/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/"/>
@@ -649,6 +649,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/estimate-template/"/>
   </url>
   <url>
+    <loc>https://theestimator.eu/contractors/bill-of-quantities/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/bill-of-quantities/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/bill-of-quantities/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/bill-of-quantities/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/bill-of-quantities/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/bill-of-quantities/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/bill-of-quantities/"/>
+  </url>
+  <url>
     <loc>https://theestimator.eu/contractors/construction-labor-prices/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
@@ -671,6 +695,102 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/construction-labor-prices/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/construction-labor-prices/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/construction-labor-prices/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/contractors/bathroom-renovation-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/bathroom-renovation-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/bathroom-renovation-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/bathroom-renovation-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/bathroom-renovation-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/bathroom-renovation-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/bathroom-renovation-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/contractors/tiling-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/tiling-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/tiling-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/tiling-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/tiling-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/tiling-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/tiling-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/contractors/rewiring-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/rewiring-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/rewiring-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/rewiring-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/rewiring-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/rewiring-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/rewiring-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/contractors/internal-door-fitting-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/internal-door-fitting-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/internal-door-fitting-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/internal-door-fitting-cost/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/internal-door-fitting-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/internal-door-fitting-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/internal-door-fitting-cost/"/>
   </url>
   <url>
     <loc>https://theestimator.eu/contractors/construction-costs-ireland/</loc>

@@ -144,3 +144,6 @@ input[type=file]{padding:11px 12px}
 .prose table+.note{margin-top:10px}
 .tscroll{overflow-x:auto;max-width:100%}.tscroll table{min-width:520px;overflow-wrap:normal}
 .prose table+p{margin-top:14px}
+@media(max-width:520px){.wrapn td.n,.wrapn th.n{white-space:normal}}
+.fit4,.wrapn{margin-bottom:14px}
+@media(max-width:520px){.fit4 table{font-size:14px}.fit4 td,.fit4 th{padding:8px 4px}.fit4 th{font-size:12px}}
