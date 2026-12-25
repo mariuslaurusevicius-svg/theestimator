@@ -221,10 +221,11 @@ const GUIDES2 = require('./guides2.cjs');
 LANGS.forEach(l => Object.assign(GUIDES[l], GUIDES2[l]));
 const BIZ = { en: require('./biz-en.cjs'), lt: require('./biz-lt.cjs'), ru: require('./biz-ru.cjs') };
 const BIZ_MORE = require('./biz-more.cjs');
-LANGS.forEach(l => Object.assign(BIZ[l], BIZ_MORE[l]));
-const BSLUG = { estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices', ireland: 'construction-costs-ireland', abroad: 'estimates-abroad', boq: 'bill-of-quantities', bathroom: 'bathroom-renovation-cost', tiling: 'tiling-cost', rewiring: 'rewiring-cost', doors: 'internal-door-fitting-cost' };
+const BIZ_SERVICE = require('./biz-service.cjs');
+LANGS.forEach(l => Object.assign(BIZ[l], BIZ_MORE[l], BIZ_SERVICE[l]));
+const BSLUG = { service: 'construction-estimating-services', estimate: 'how-to-estimate-a-construction-job', template: 'estimate-template', markup: 'markup-margin-calculator', hourly: 'hourly-rate-calculator', takeoff: 'quantity-takeoff', prices: 'construction-labor-prices', ireland: 'construction-costs-ireland', abroad: 'estimates-abroad', boq: 'bill-of-quantities', bathroom: 'bathroom-renovation-cost', tiling: 'tiling-cost', rewiring: 'rewiring-cost', doors: 'internal-door-fitting-cost' };
 const RATES = require('./rates.cjs');
-const BORDER = ['template', 'boq', 'prices', 'bathroom', 'tiling', 'rewiring', 'doors', 'ireland', 'abroad', 'estimate', 'markup', 'hourly', 'takeoff'];
+const BORDER = ['service', 'template', 'boq', 'prices', 'bathroom', 'tiling', 'rewiring', 'doors', 'ireland', 'abroad', 'estimate', 'markup', 'hourly', 'takeoff'];
 const FILES = { en: 'construction-estimate-template.xlsx', lt: 'samatos-pavyzdys.xlsx', ru: 'obrazec-smety.xlsx' };
 const GSLUG = { tile: 'how-to-tile', drywall: 'how-to-install-drywall', paint: 'how-to-paint-a-room', plaster: 'how-to-skim-coat-a-wall', concrete: 'how-to-pour-a-concrete-slab', floor: 'how-to-install-laminate-flooring', brick: 'how-to-lay-bricks-and-blocks', wallpaper: 'how-to-hang-wallpaper', level: 'how-to-level-a-floor', waterproof: 'how-to-waterproof-a-shower', render: 'how-to-plaster-a-wall', strip: 'how-to-remove-wallpaper' };
 const G = require('./guides-common.cjs');
@@ -290,12 +291,12 @@ ${withJs ? '<script src="/tools/calc.js?v=3"></script>\n' : ''}<!-- Cloudflare W
 </html>
 `;
 }
-function cta(l) {
+function cta(l, key) {
   const c = COMMON[l];
   return `<section class="band alt"><div class="wrap tool-cta">
   <h2>${c.ctaH}</h2>
   <p class="lead">${c.ctaP}</p>
-  <div class="cta"><a class="btn pri" href="${pre(l)}/#${ORD[l]}">${c.order}</a></div>
+  <div class="cta"><a class="btn pri" href="${pre(l)}/#${ORD[l]}">${c.order}</a>${key === 'service' ? '' : `<a class="btn" href="${pre(l)}/contractors/${BSLUG.service}/">${{ en: 'How the service works', lt: 'Kaip veikia paslauga', ru: 'Как работает услуга' }[l]}</a>`}</div>
 </div></section>`;
 }
 function crumbs(l, items) {
@@ -403,7 +404,7 @@ for (const l of LANGS) {
 // Vadovai: guides/ (EN), lt/guides/, ru/guides/
 const PUBLISHED = '2026-12-22';
 // Vėlesni rangovų puslapiai – sava data
-const BDATE = k => (BIZ_MORE.en[k] ? '2026-12-24' : PUBLISHED);
+const BDATE = k => (k === 'service' ? '2026-12-25' : BIZ_MORE.en[k] ? '2026-12-24' : PUBLISHED);
 function guidePage(key, l) {
   const d = GUIDES[l][key], c = COMMON[l], g = G[l], urlPath = `/guides/${GSLUG[key]}/`;
   const strip = x => String(x).replace(/<[^>]+>/g, '');
@@ -507,7 +508,9 @@ function bizPage(key, l) {
   const strip = x => String(x).replace(/<[^>]+>/g, '');
   const org = { '@type': 'Organization', name: 'The Estimator', url: SITE + '/' };
   const isCalc = !!CALCS[key];
-  const main = isCalc
+  const main = key === 'service'
+    ? { '@type': 'Service', name: d.h1, serviceType: 'Construction estimating', description: d.desc, url: SITE + pre(l) + urlPath, image: SITE + `/img/g/b-${key}.jpg`, audience: { '@type': 'BusinessAudience', name: { en: 'Builders and contractors', lt: 'Statybininkai ir rangovai', ru: 'Строители и подрядчики' }[l] }, provider: { '@type': 'ProfessionalService', name: 'The Estimator', url: SITE + '/', email: 'theestimator.eu@gmail.com', image: SITE + '/img/og.png', address: { '@type': 'PostalAddress', streetAddress: 'Marių g. 16-209a', postalCode: '52250', addressLocality: 'Kaunas', addressCountry: 'LT' } }, offers: BIZ_SERVICE.PRICE.map(([p, , from], i) => ({ '@type': 'Offer', name: d.offers[i], priceSpecification: { '@type': 'PriceSpecification', [from ? 'minPrice' : 'price']: String(p), priceCurrency: 'EUR', valueAddedTaxIncluded: false } })) }
+    : isCalc
     ? { '@type': 'WebApplication', name: d.h1, url: SITE + pre(l) + urlPath, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: l, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: org }
     : { '@type': 'Article', headline: d.h1, description: d.desc, inLanguage: l, datePublished: BDATE(key), dateModified: BDATE(key), mainEntityOfPage: SITE + pre(l) + urlPath, image: SITE + `/img/g/b-${key}.jpg`, author: org, publisher: org };
   const jsonld = { '@context': 'https://schema.org', '@graph': [main,
@@ -518,7 +521,7 @@ function bizPage(key, l) {
   const fill = h => RATES.fill(h, l).replace('{CALC}', () => widget(key, l)).replace('{TABLE}', () => bizTable(l)).replace('{FILE}', () => file);
   const pic = photo('b-' + key, d.alt, b.ai);
   // Skaičiuoklėse – pirma skaičiuoklė, nuotrauka po ja; kituose – nuotrauka viršuje.
-  const first = isCalc ? fill(d.secs[0][1]) + pic : (key === 'template' ? file : '') + pic;
+  const first = isCalc ? fill(d.secs[0][1]) + pic : (key === 'template' ? file : d.top || '') + pic;
   const rest = d.secs.slice(isCalc || key === 'template' ? 1 : 0);
   return head(l, d.title, d.desc, urlPath, jsonld, 'b-' + key) + '\n' + nav(l, urlPath) + `
 <main>
@@ -536,7 +539,7 @@ ${rest.map(([h, t], i) => `<section class="band${i % 2 ? '' : ' alt'}"><div clas
   <h2>${c.faq}</h2>
   ${d.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n  ')}
 </div></section>
-${cta(l)}
+${cta(l, key)}
 <section class="band"><div class="wrap">
   <h2>${b.more}</h2>
   <div class="trades pics">${bizCards(l, key)}</div>
@@ -573,8 +576,8 @@ for (const l of LANGS) {
   const file = path.join(ROOT, 'sitemap.xml');
   let x = fs.readFileSync(file, 'utf8').replace(/  <url>\s*<loc>[^<]*\/(?:guides|contractors|tools\/(?:self-leveling|waterproofing)-calculator)\/[\s\S]*?<\/url>\r?\n/g, '');
   const paths = ['/guides/', ...GORDER.map(k => `/guides/${GSLUG[k]}/`), '/contractors/', ...BORDER.map(k => `/contractors/${BSLUG[k]}/`), ...['level', 'waterproof'].map(k => `/tools/${CALCS[k].slug}/`)];
-  const NEWURL = new Set(['/contractors/', ...Object.keys(BIZ_MORE.en).map(k => `/contractors/${BSLUG[k]}/`)]);
-  const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${NEWURL.has(u) ? '2026-12-24' : PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
+  const NEWURL = new Set(['/contractors/', `/contractors/${BSLUG.service}/`, ...Object.keys(BIZ_MORE.en).map(k => `/contractors/${BSLUG[k]}/`)]);
+  const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${['/contractors/', `/contractors/${BSLUG.service}/`].includes(u) ? '2026-12-25' : NEWURL.has(u) ? '2026-12-24' : PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
   fs.writeFileSync(file, x.replace('</urlset>', add + '</urlset>'));
 }
 module.exports = { CALCS, ORDER, LANGS, pre, GSLUG };
