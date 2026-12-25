@@ -134,7 +134,7 @@ const CALCS = {
     slug: 'drywall-calculator',
     en: {
       title: 'Drywall Calculator – plasterboard sheets, screws, studs, tape',
-      desc: 'Free drywall (plasterboard) calculator: number of boards for walls, partitions and ceilings, plus screws, joint tape, compound, studs and track. Metric and imperial sheets.',
+      desc: 'Free drywall (plasterboard) calculator: boards for walls and ceilings, plus screws, tape, compound, studs and track. Metric and imperial sheets.',
       h1: 'Drywall (plasterboard) calculator', lead: 'How many boards, screws, how much tape and joint compound – and for a stud partition, how many studs and track. Pick the job, the board size and the number of layers.',
       mode: ['Job', [['wall', 'Wall lining (one side)'], ['part', 'Stud partition (boards both sides)'], ['ceil', 'Ceiling']]],
       fields: [f('L', '<span data-mode="wall">Wall length</span><span data-mode="ceil" hidden>Ceiling length</span>', '5', 'len'), f('H', '<span data-mode="wall">Wall height</span><span data-mode="ceil" hidden>Ceiling width</span>', '2.7', 'len'), f('open', 'Minus openings', '0', 'area'), f('waste', 'Waste, %', '10', '')],
