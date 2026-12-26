@@ -578,7 +578,10 @@ for (const l of LANGS) {
   const paths = ['/guides/', ...GORDER.map(k => `/guides/${GSLUG[k]}/`), '/contractors/', ...BORDER.map(k => `/contractors/${BSLUG[k]}/`), ...['level', 'waterproof'].map(k => `/tools/${CALCS[k].slug}/`)];
   const NEWURL = new Set(['/contractors/', `/contractors/${BSLUG.service}/`, ...Object.keys(BIZ_MORE.en).map(k => `/contractors/${BSLUG[k]}/`)]);
   const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${['/contractors/', `/contractors/${BSLUG.service}/`].includes(u) ? '2026-12-25' : NEWURL.has(u) ? '2026-12-24' : PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
-  fs.writeFileSync(file, x.replace('</urlset>', add + '</urlset>'));
+  const out = x.replace('</urlset>', add + '</urlset>');
+  fs.writeFileSync(file, out);
+  // Tas pats sąrašas paprastu tekstu: „Google“ sitemap.xml 2026-12-04–12-26 taip ir nenuskaitė („Nepavyko gauti“)
+  fs.writeFileSync(path.join(ROOT, 'pages.txt'), [...out.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).join('\n') + '\n');
 }
 module.exports = { CALCS, ORDER, LANGS, pre, GSLUG };
 console.log('Sugeneruota:', LANGS.length * (ORDER.length + 1), 'puslapiai');
