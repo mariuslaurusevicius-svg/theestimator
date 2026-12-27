@@ -241,6 +241,7 @@ const guideCards = l => GORDER.map(k => `<div>${thumb(k, `${pre(l)}/guides/${GSL
 const bizCards = (l, skip) => BORDER.filter(k => k !== skip).map(k => `<div>${thumb('b-' + k, `${pre(l)}/contractors/${BSLUG[k]}/`)}<h3><a href="${pre(l)}/contractors/${BSLUG[k]}/">${BIZ[l][k].h1}</a></h3><p>${BIZ[l][k].card}</p></div>`).join('');
 const BOARDS = [['1.2x2.5', '1200 × 2500 mm'], ['1.2x2.6', '1200 × 2600 mm'], ['1.2x2.7', '1200 × 2700 mm'], ['1.2x3', '1200 × 3000 mm'], ['1.2192x2.4384', '4 × 8 ft'], ['1.2192x3.048', '4 × 10 ft'], ['1.2192x3.6576', '4 × 12 ft']];
 
+const REV = require('./reviews.cjs')({ esc, pre });
 function head(l, title, desc, urlPath, jsonld, img) {
   const alt = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}${pre(x)}${urlPath}">`).join('\n');
   return `<!DOCTYPE html>
@@ -266,7 +267,7 @@ ${alt}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/style.css?v=17">
 </head>
 <body>`;
 }
@@ -284,7 +285,7 @@ function foot(l, withJs) {
   return `<footer class="band"><div class="wrap">
   <span>${c.seller}</span>
   <span>${c.contact} <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
-  <span><a href="${pre(l)}/privacy/">${c.privacy}</a> · <a href="${pre(l)}/terms/">${c.terms}</a></span>
+  <span><a href="${pre(l)}/privacy/">${c.privacy}</a> · <a href="${pre(l)}/terms/">${c.terms}</a> · <a href="${pre(l)}/reviews/">${REV.T[l].link}</a></span>
 </div></footer>
 ${withJs ? '<script src="/tools/calc.js?v=3"></script>\n' : ''}<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
@@ -571,13 +572,21 @@ for (const l of LANGS) {
   for (const k of BORDER) write(base + `contractors/${BSLUG[k]}/index.html`, bizPage(k, l));
 }
 
+// Atsiliepimai. Kol jų nėra, puslapis – tik forma: neindeksuojamas ir ne sitemap.xml.
+for (const l of LANGS) {
+  const u = '/reviews/', t = REV.T[l];
+  let h = head(l, t.title, t.desc, u, { '@context': 'https://schema.org', '@graph': [crumbs(l, [['The Estimator', pre(l) + '/'], [t.h1full, pre(l) + u]])] });
+  if (!REV.has) h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow">\n<link rel="canonical"');
+  write((l === 'en' ? '' : l + '/') + 'reviews/index.html', h + '\n' + nav(l, u) + '\n' + REV.main(l) + foot(l, false).replace('<!-- Cloudflare', '<script src="/reviews/review.js?v=1"></script>\n<!-- Cloudflare'));
+}
+
 // Vadovų, rangovų ir naujų skaičiuoklių adresai sitemap.xml (pakeičiami kaskart)
 {
   const file = path.join(ROOT, 'sitemap.xml');
-  let x = fs.readFileSync(file, 'utf8').replace(/  <url>\s*<loc>[^<]*\/(?:guides|contractors|tools\/(?:self-leveling|waterproofing)-calculator)\/[\s\S]*?<\/url>\r?\n/g, '');
-  const paths = ['/guides/', ...GORDER.map(k => `/guides/${GSLUG[k]}/`), '/contractors/', ...BORDER.map(k => `/contractors/${BSLUG[k]}/`), ...['level', 'waterproof'].map(k => `/tools/${CALCS[k].slug}/`)];
+  let x = fs.readFileSync(file, 'utf8').replace(/  <url>\s*<loc>[^<]*\/(?:guides|contractors|reviews|tools\/(?:self-leveling|waterproofing)-calculator)\/[\s\S]*?<\/url>\r?\n/g, '');
+  const paths = ['/guides/', ...GORDER.map(k => `/guides/${GSLUG[k]}/`), '/contractors/', ...BORDER.map(k => `/contractors/${BSLUG[k]}/`), ...['level', 'waterproof'].map(k => `/tools/${CALCS[k].slug}/`), ...(REV.has ? ['/reviews/'] : [])];
   const NEWURL = new Set(['/contractors/', `/contractors/${BSLUG.service}/`, ...Object.keys(BIZ_MORE.en).map(k => `/contractors/${BSLUG[k]}/`)]);
-  const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${['/contractors/', `/contractors/${BSLUG.service}/`].includes(u) ? '2026-12-25' : NEWURL.has(u) ? '2026-12-24' : PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
+  const add = paths.map(u => LANGS.map(l => `  <url>\n    <loc>${SITE}${pre(l)}${u}</loc>\n    <lastmod>${u === '/reviews/' ? REV.lastmod : ['/contractors/', `/contractors/${BSLUG.service}/`].includes(u) ? '2026-12-25' : NEWURL.has(u) ? '2026-12-24' : PUBLISHED}</lastmod>\n${LANGS.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${pre(a)}${u}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>\n  </url>\n`).join('')).join('');
   const out = x.replace('</urlset>', add + '</urlset>');
   fs.writeFileSync(file, out);
   // Tas pats sąrašas paprastu tekstu: „Google“ sitemap.xml 2026-12-04–12-26 taip ir nenuskaitė („Nepavyko gauti“)
@@ -609,5 +618,7 @@ for (const l of LANGS) {
 </div></section>`;
   const re = /<section class="band alt" id="tools">[\s\S]*?<\/section>/;
   if (!re.test(s)) throw new Error('Nerastas tools skyrius: ' + file);
-  fs.writeFileSync(file, s.replace(re, sec));
+  const rr = /<!-- reviews -->[\s\S]*?<!-- \/reviews -->/;
+  if (!rr.test(s)) throw new Error('Nerasta atsiliepimų vieta: ' + file);
+  fs.writeFileSync(file, s.replace(re, () => sec).replace(rr, () => `<!-- reviews -->${REV.home(l)}<!-- /reviews -->`));
 }
