@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отзывы клиентов и форма отзыва – The Estimator</title>
+<meta name="description" content="Работали с The Estimator? Поставьте оценку от 1 до 5 звёзд и расскажите, как всё прошло. Мы проверяем, что отзыв оставил настоящий клиент.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://theestimator.eu/ru/reviews/">
+<link rel="alternate" hreflang="en" href="https://theestimator.eu/reviews/">
+<link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/reviews/">
+<link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/reviews/">
+<link rel="alternate" hreflang="x-default" href="https://theestimator.eu/reviews/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Estimator">
+<meta property="og:url" content="https://theestimator.eu/ru/reviews/">
+<meta property="og:title" content="Отзывы клиентов и форма отзыва – The Estimator">
+<meta property="og:description" content="Работали с The Estimator? Поставьте оценку от 1 до 5 звёзд и расскажите, как всё прошло. Мы проверяем, что отзыв оставил настоящий клиент.">
+<meta property="og:image" content="https://theestimator.eu/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Estimator","item":"https://theestimator.eu/ru/"},{"@type":"ListItem","position":2,"name":"Отзывы клиентов","item":"https://theestimator.eu/ru/reviews/"}]}]}</script>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=17">
+</head>
+<body>
+<nav>
+  <a href="/ru/" style="text-decoration:none"><b>The Estimator</b></a>
+  <div><a href="/ru/">Вернуться на сайт</a><a href="/ru/tools/">Калькуляторы</a><a href="/ru/guides/">Инструкции</a><a href="/ru/contractors/">Подрядчикам</a><a href="/ru/#zakaz">Заказать смету</a></div>
+  <div class="lang"><a href="/reviews/" hreflang="en">EN</a><a href="/lt/reviews/" hreflang="lt">LT</a><a href="/ru/reviews/" hreflang="ru" aria-current="page">RU</a></div>
+</nav>
+<main>
+<section class="band"><div class="wrap">
+  <h1>Оставьте отзыв</h1>
+  
+  <p class="lead">Мы выполнили для вас работу? Выберите количество звёзд и напишите пару предложений: что мы сделали и как всё прошло. Регистрация не нужна.</p>
+  <form id="rf" novalidate data-msg="{&quot;stars&quot;:&quot;Выберите количество звёзд.&quot;,&quot;name&quot;:&quot;Укажите имя.&quot;,&quot;email&quot;:&quot;Укажите правильный адрес эл. почты.&quot;,&quot;text&quot;:&quot;Напишите отзыв.&quot;,&quot;ok&quot;:&quot;Отметьте согласие.&quot;,&quot;sending&quot;:&quot;Отправляем…&quot;}">
+    <fieldset class="starpick"><legend>Оценка</legend><label title="1 из 5 звёзд"><input type="radio" name="stars" value="1" aria-label="1 из 5 звёзд"><span aria-hidden="true">★</span></label><label title="2 из 5 звёзд"><input type="radio" name="stars" value="2" aria-label="2 из 5 звёзд"><span aria-hidden="true">★</span></label><label title="3 из 5 звёзд"><input type="radio" name="stars" value="3" aria-label="3 из 5 звёзд"><span aria-hidden="true">★</span></label><label title="4 из 5 звёзд"><input type="radio" name="stars" value="4" aria-label="4 из 5 звёзд"><span aria-hidden="true">★</span></label><label title="5 из 5 звёзд"><input type="radio" name="stars" value="5" aria-label="5 из 5 звёзд"><span aria-hidden="true">★</span></label></fieldset>
+    <div class="row2">
+      <label>Имя <small>(показывается на сайте)</small><input id="rname" autocomplete="name" maxlength="80" required></label>
+      <label>Компания или город <small>(необязательно, показывается на сайте)</small><input id="rplace" maxlength="80"></label>
+    </div>
+    <label>Что мы для вас делали?<select id="rjob"><option value="samata">Смета на строительство или ремонт</option><option value="patikra">Проверка моей сметы</option><option value="darbai">Строительные или ремонтные работы</option><option value="kita">Другое</option></select></label>
+    <label>Отзыв <small>(что мы сделали, как всё прошло)</small><textarea id="rtext" maxlength="2000" required></textarea></label>
+    <label>Эл. почта <small>(не показывается; та, с которой вы нам писали, чтобы мы нашли вашу работу)</small><input id="remail" type="email" autocomplete="email" required></label>
+    <input class="hp" id="rhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="chk"><input type="checkbox" id="rok" required><span>Я согласен(-на), чтобы моё имя, оценка и текст отзыва, включая переводы, были опубликованы на этом сайте. Согласие можно отозвать в любое время по эл. почте. <a href="/ru/privacy/">Политика конфиденциальности</a></span></label>
+    <p class="err" id="rerr" role="alert"></p>
+    <button class="btn pri" type="submit" id="rsend">Отправить отзыв</button>
+  </form>
+  <div class="done ok" id="rsent" role="status" hidden><h2 style="font-size:22px">Спасибо, мы получили ваш отзыв</h2><p>Мы проверим, что его оставил наш клиент, и опубликуем.</p></div>
+  <div class="done" id="rfail" hidden><h2 style="font-size:22px">Автоматически отправить не удалось</h2><p>Отправьте этот текст по электронной почте: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></p><pre id="rbody"></pre><div class="cta"><a class="btn pri" id="rmail" href="#">Открыть почтовую программу</a></div></div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Как мы проверяем отзывы</h2>
+  <ul class="list" style="max-width:760px"><li>Мы принимаем отзывы только от клиентов, для которых выполнили работу. Перед публикацией сверяем эл. почту и работу со своими записями.</li><li>Мы публикуем и положительные, и отрицательные отзывы и не меняем их содержание. Только переводим и можем добавить свой ответ.</li><li>Мы не публикуем оскорбления и персональные данные других людей.</li><li>Мы не платим за отзывы и ничего не предлагаем взамен.</li></ul>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <span>Услугу оказывает MB Tomeris, код предприятия 304221999, код НДС LT100021289416, Marių g. 16-209a, 52250 Kaunas, Литва</span>
+  <span>Контакты: <a href="mailto:theestimator.eu@gmail.com">theestimator.eu@gmail.com</a></span>
+  <span><a href="/ru/privacy/">Политика конфиденциальности</a> · <a href="/ru/terms/">Условия услуги</a> · <a href="/ru/reviews/">Оставить отзыв</a></span>
+</div></footer>
+<script src="/reviews/review.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aabeb5f81d04cf287729656627c03be"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
