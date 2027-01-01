@@ -602,7 +602,7 @@
   </url>
   <url>
     <loc>https://theestimator.eu/contractors/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/"/>
@@ -610,7 +610,7 @@
   </url>
   <url>
     <loc>https://theestimator.eu/lt/contractors/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/"/>
@@ -618,7 +618,7 @@
   </url>
   <url>
     <loc>https://theestimator.eu/ru/contractors/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/"/>
@@ -695,6 +695,30 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/kitchen-estimate-example/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/kitchen-estimate-example/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/kitchen-estimate-example/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/contractors/plumbing-estimate-example/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/plumbing-estimate-example/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/lt/contractors/plumbing-estimate-example/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/plumbing-estimate-example/"/>
+  </url>
+  <url>
+    <loc>https://theestimator.eu/ru/contractors/plumbing-estimate-example/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theestimator.eu/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://theestimator.eu/lt/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://theestimator.eu/ru/contractors/plumbing-estimate-example/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theestimator.eu/contractors/plumbing-estimate-example/"/>
   </url>
   <url>
     <loc>https://theestimator.eu/contractors/estimate-template/</loc>
